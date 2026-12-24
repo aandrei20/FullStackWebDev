@@ -68,7 +68,7 @@ sh install.sh
 ```
 
 **Ce face:** descarcă skillurile de la autorii lor și le pune în folderul `.claude/skills` al utilizatorului tău. Durează sub câteva minute. Nu atinge skillurile pe care le ai deja.
-**Ce trebuie să vezi:** la final, `Instalate: 102 din 102.` și `Gata.`
+**Ce trebuie să vezi:** la final, `Instalate: 103 din 103.` și `Gata.`
 **Dacă apare `Nimic de făcut.`:** sunt deja instalate.
 **Dacă apare „EROARE” la un nume:** de obicei a căzut internetul. Rulează aceeași comandă din nou; ce e instalat nu se reia.
 
@@ -78,7 +78,7 @@ Verifici:
 node scripts/stack.mjs verifica
 ```
 
-**Ce trebuie să vezi:** `102 skilluri verificate, 0 probleme`.
+**Ce trebuie să vezi:** `103 skilluri verificate, 0 probleme`.
 
 ## Pasul 4. Faci un folder gol pentru site
 
@@ -125,13 +125,20 @@ Cele opt blocuri:
 | 1. Plan | cerințe, buget, ordinea lucrurilor | ce intră și ce nu |
 | 2. Design | trei direcții vizuale, apoi una aleasă | direcția |
 | 3. Frontend | paginile, pe care le poți deschide | dacă arată cum vrei |
-| 4. Backend | formulare, conturi, plăți (dacă trebuie) | ce date strângi |
+| 4. Backend | formulare, conturi, plăți (dacă trebuie) | ce date strângi; **aprobi designul înainte de cod** |
 | 5. Teste | verificări automate | ce reparăm întâi |
 | 6. Securitate | raport cu probleme și reparații | – |
 | 7. Lansare | site-ul pregătit de publicare | când publici |
 | 8. După | copii de siguranță, alerte | cine răspunde |
 
-Uneori Claude îți cere să scrii tu o comandă, de exemplu `/frontend-fix`. Acelea schimbă mult cod, așa că pornesc doar din mâna ta.
+Claude pornește singur ce ține de fiecare bloc, inclusiv `backend-design`, `backend-build`, `write-tests`, `e2e-testing`, `bug-hunt` și `documentation`. Nu trebuie să le scrii. Se oprește în două feluri de momente:
+
+- **la designul de backend**, cu întrebarea „Aprobi designul backendului?”. Citești ce date se strâng și cine le vede, apoi răspunzi `da, îl aprob` sau spui ce schimbi. Până atunci nu se scrie cod;
+- **la finalul fiecărui bloc.**
+
+Câteva comenzi le scrii tu: `/pentest` (atacă aplicația), `/refactor`, `/frontend-fix` și `/security-fix` (schimbă mult cod). Claude îți spune când e rândul lor.
+
+**Dacă ai nevoie de conturi sau de date salvate**, planul alege între **Supabase** și **Firebase** și îți spune de ce. Dacă ai deja cont la unul dintre ele, spune asta de la început.
 
 ## Pasul 7. Vezi site-ul pe calculatorul tău
 
@@ -225,7 +232,7 @@ Sunt în ordinea în care le folosești. Nu trebuie să le ții minte: `/site` l
 
 | Ordine | Comanda | Ce face | Când |
 |---|---|---|---|
-| 1 | `/site` | Construiește un site cap-coadă, pe blocuri, cu audit la finalul fiecăruia. | Vrei un site de la zero și să fii condus pas cu pas |
+| 1 | `/site` | Construiește un site cap-coadă, pe blocuri. Pornește singur skillurile și auditurile și se oprește după fiecare bloc. | Vrei un site de la zero și să fii condus pas cu pas |
 | 2 | `/toolkit` | Arată ce rapoarte există, ce stare au și ce comandă urmează. Doar citește. | Nu mai știi unde ai rămas |
 | 3 | `/project-analysis` | Analizează un proiect existent: tehnologii, funcții, lipsuri, build și teste. Nu modifică nimic. | Ai deja un proiect și vrei să știi în ce stare e |
 | 4 | `/run-block` | Rulează audit, reparare și audit din nou, cel mult 3 cicluri. | Vrei ca un bloc de audituri să meargă singur |
@@ -299,82 +306,83 @@ Sunt în ordinea în care le folosești. Nu trebuie să le ții minte: `/site` l
 | 52 | `/backend-build` | Construiește backendul aprobat, cu teste, sau repară ce au găsit auditurile. | Designul e aprobat sau backendul are probleme de reparat |
 | 53 | `/backend-nextjs` | Backend în Next.js: Server Actions, Route Handlers, joburi, căutare Postgres, cache, API-uri externe, webhooks idempotente. | Scrii logică de server |
 | 54 | `/supabase` | Supabase: RLS, chei, Storage, Realtime, Auth, Edge Functions, CLI. Codul pentru conturi în Next.js: backend-nextjs. | Ai nevoie de conturi, login cu Google, fișiere, timp real |
-| 55 | `/supabase-postgres-best-practices` | Postgres rapid și sigur: indexuri, interogări lente, conexiuni, RLS eficient, blocări. | O interogare e lentă |
-| 56 | `/postgres-database-migration` | Migrări Postgres fără oprire și fără pierderi de date. | Schimbi structura unei baze care are deja date |
-| 57 | `/operare-date` | Backup și restaurare testată pentru Supabase, import și export CSV/Excel, rapoarte SQL. | Vrei copii de siguranță, import, export sau rapoarte |
-| 58 | `/payload` | CMS și panou de administrare cu Payload: colecții, acces, câmpuri, hook-uri. | Clientul vrea să schimbe singur textele și produsele |
-| 59 | `/stripe-best-practices` | Stripe: Checkout, abonamente, webhooks, portal client, taxe, chei restricționate, erori de integrare. | Încasezi cu cardul sau ai abonamente |
-| 60 | `/plati-romania` | Plăți în România: Stripe față de Netopia, lei, facturare și e-Factura, TVA, rambursări, SCA. | Încasezi în lei sau emiți facturi în România |
-| 61 | `/magazin-online` | Magazin online: produse, coș, stoc, comenzi, livrare în România, retur 14 zile, SEO de produs. | Vinzi produse |
-| 62 | `/resend` | Trimite și primește emailuri cu Resend: API, domeniu, webhooks, șabloane, erori. | Site-ul trimite emailuri |
-| 63 | `/react-email` | Șabloane de email în React: componente, stil, previzualizare, compatibilitate cu clienții de email. | Desenezi emailurile |
-| 64 | `/email-best-practices` | Livrabilitate și conformitate email: SPF, DKIM, DMARC, consimțământ, dezabonare, respingeri. | Emailurile ajung în spam |
-| 65 | `/ai-sdk` | AI SDK de la Vercel: streaming, unelte, ieșire structurată, chat în React, furnizori, costuri. | Vrei chat sau alte funcții AI în site |
-| 66 | `/upstash-ratelimit-js` | Limitarea cererilor cu Upstash: login, API, Server Actions; algoritmi, chei, răspuns 429. | Ai login, formulare publice sau ceva ce costă la fiecare cerere |
-| 67 | `/turnstile-spin` | Adaugă Cloudflare Turnstile (anti-spam) la formulare: widget, verificare pe server, test. | Primești spam prin formulare |
+| 55 | `/firebase` | Firebase: Auth, Firestore, Storage, Hosting, reguli de securitate, teste pe emulator. | Planul a ales Firebase: timp real, fără internet, aplicație de telefon sau proiect existent |
+| 56 | `/supabase-postgres-best-practices` | Postgres rapid și sigur: indexuri, interogări lente, conexiuni, RLS eficient, blocări. | O interogare e lentă |
+| 57 | `/postgres-database-migration` | Migrări Postgres fără oprire și fără pierderi de date. | Schimbi structura unei baze care are deja date |
+| 58 | `/operare-date` | Backup și restaurare testată pentru Supabase, import și export CSV/Excel, rapoarte SQL. | Vrei copii de siguranță, import, export sau rapoarte |
+| 59 | `/payload` | CMS și panou de administrare cu Payload: colecții, acces, câmpuri, hook-uri. | Clientul vrea să schimbe singur textele și produsele |
+| 60 | `/stripe-best-practices` | Stripe: Checkout, abonamente, webhooks, portal client, taxe, chei restricționate, erori de integrare. | Încasezi cu cardul sau ai abonamente |
+| 61 | `/plati-romania` | Plăți în România: Stripe față de Netopia, lei, facturare și e-Factura, TVA, rambursări, SCA. | Încasezi în lei sau emiți facturi în România |
+| 62 | `/magazin-online` | Magazin online: produse, coș, stoc, comenzi, livrare în România, retur 14 zile, SEO de produs. | Vinzi produse |
+| 63 | `/resend` | Trimite și primește emailuri cu Resend: API, domeniu, webhooks, șabloane, erori. | Site-ul trimite emailuri |
+| 64 | `/react-email` | Șabloane de email în React: componente, stil, previzualizare, compatibilitate cu clienții de email. | Desenezi emailurile |
+| 65 | `/email-best-practices` | Livrabilitate și conformitate email: SPF, DKIM, DMARC, consimțământ, dezabonare, respingeri. | Emailurile ajung în spam |
+| 66 | `/ai-sdk` | AI SDK de la Vercel: streaming, unelte, ieșire structurată, chat în React, furnizori, costuri. | Vrei chat sau alte funcții AI în site |
+| 67 | `/upstash-ratelimit-js` | Limitarea cererilor cu Upstash: login, API, Server Actions; algoritmi, chei, răspuns 429. | Ai login, formulare publice sau ceva ce costă la fiecare cerere |
+| 68 | `/turnstile-spin` | Adaugă Cloudflare Turnstile (anti-spam) la formulare: widget, verificare pe server, test. | Primești spam prin formulare |
 
 ### Blocul 5: Teste și calitate
 
 | Ordine | Comanda | Ce face | Când |
 |---|---|---|---|
-| 68 | `/frontend-audit` | Audit funcțional frontend: pagini, componente, formulare, navigare, build, lint. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
-| 69 | `/ui-ux-audit` | Audit UI/UX cu dovezi: ierarhie, stări, contrast, ținte tactile, axe-core. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
-| 70 | `/responsive-audit` | Verifică toate paginile la 9 lățimi, cu capturi: overflow, text tăiat, meniuri. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
-| 71 | `/feature-completeness-audit` | Caută funcții lipsă sau promise: acțiuni fără pereche, butoane moarte, stări fără ieșire. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
-| 72 | `/frontend-fix` | Repară problemele de frontend găsite de audituri. Nu atinge backendul. | Un audit de frontend a dat FAIL |
-| 73 | `/backend-audit` | Verifică backendul: endpointuri, validare, acces între conturi, RLS, migrări, teste. Raport cu STATUS. Nu modifică codul. | Blocul de backend e gata |
-| 74 | `/vitest` | Vitest: configurare, teste, înlocuiri, acoperire. | Scrii teste pentru funcții și componente |
-| 75 | `/write-tests` | Scrie teste unitare și de integrare pentru zonele importante. | Vrei teste pentru codul existent |
-| 76 | `/playwright-best-practices` | Teste Playwright: end-to-end, regresie vizuală, autentificare, teste instabile, CI, accesibilitate, canvas. | Scrii teste în browser |
-| 77 | `/playwright-cli` | Conduce un browser din terminal: deschide, apasă, completează, fotografiază. | Claude trebuie să deschidă site-ul și să se uite la el |
-| 78 | `/e2e-testing` | Scrie și rulează teste cap-coadă cu Playwright. | Vrei să testezi site-ul ca un vizitator |
-| 79 | `/bug-hunt` | Caută bug-uri reproductibile: cazuri-limită, dublu-click, rețea lentă. | Vrei să găsești bug-uri înaintea clienților |
-| 80 | `/diagnosing-bugs` | Găsește cauza unui bug: reproducere, ipoteze, dovadă, test. | Ai un bug și nu știi de unde vine |
-| 81 | `/k6` | Teste de încărcare cu k6: scenarii, praguri, browser. Doar pe sisteme proprii. | Aștepți mult trafic |
-| 82 | `/audit-calitate` | Audit de calitate pe tot codul: complexitate, duplicare, cod mort, tipuri, erori. Raport cu STATUS. Nu modifică codul. | Blocul de teste e gata |
-| 83 | `/refactor` | Îmbunătățește structura codului fără să schimbe ce face. | Codul merge, dar e greu de schimbat |
+| 69 | `/frontend-audit` | Audit funcțional frontend: pagini, componente, formulare, navigare, build, lint. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
+| 70 | `/ui-ux-audit` | Audit UI/UX cu dovezi: ierarhie, stări, contrast, ținte tactile, axe-core. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
+| 71 | `/responsive-audit` | Verifică toate paginile la 9 lățimi, cu capturi: overflow, text tăiat, meniuri. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
+| 72 | `/feature-completeness-audit` | Caută funcții lipsă sau promise: acțiuni fără pereche, butoane moarte, stări fără ieșire. Raport cu STATUS. Nu modifică codul. | Blocul de frontend e gata |
+| 73 | `/frontend-fix` | Repară problemele de frontend găsite de audituri. Nu atinge backendul. | Un audit de frontend a dat FAIL |
+| 74 | `/backend-audit` | Verifică backendul: endpointuri, validare, acces între conturi, RLS, migrări, teste. Raport cu STATUS. Nu modifică codul. | Blocul de backend e gata |
+| 75 | `/vitest` | Vitest: configurare, teste, înlocuiri, acoperire. | Scrii teste pentru funcții și componente |
+| 76 | `/write-tests` | Scrie teste unitare și de integrare pentru zonele importante. | Vrei teste pentru codul existent |
+| 77 | `/playwright-best-practices` | Teste Playwright: end-to-end, regresie vizuală, autentificare, teste instabile, CI, accesibilitate, canvas. | Scrii teste în browser |
+| 78 | `/playwright-cli` | Conduce un browser din terminal: deschide, apasă, completează, fotografiază. | Claude trebuie să deschidă site-ul și să se uite la el |
+| 79 | `/e2e-testing` | Scrie și rulează teste cap-coadă cu Playwright. | Vrei să testezi site-ul ca un vizitator |
+| 80 | `/bug-hunt` | Caută bug-uri reproductibile: cazuri-limită, dublu-click, rețea lentă. | Vrei să găsești bug-uri înaintea clienților |
+| 81 | `/diagnosing-bugs` | Găsește cauza unui bug: reproducere, ipoteze, dovadă, test. | Ai un bug și nu știi de unde vine |
+| 82 | `/k6` | Teste de încărcare cu k6: scenarii, praguri, browser. Doar pe sisteme proprii. | Aștepți mult trafic |
+| 83 | `/audit-calitate` | Audit de calitate pe tot codul: complexitate, duplicare, cod mort, tipuri, erori. Raport cu STATUS. Nu modifică codul. | Blocul de teste e gata |
+| 84 | `/refactor` | Îmbunătățește structura codului fără să schimbe ce face. | Codul merge, dar e greu de schimbat |
 
 ### Blocul 6: Securitate
 
 | Ordine | Comanda | Ce face | Când |
 |---|---|---|---|
-| 84 | `/security-audit` | Audit de securitate pe cod: Semgrep, dependențe, secrete, OWASP, verificarea falsurilor. Raport cu STATUS. Nu modifică codul. | Înainte de lansare și după schimbări la login sau plăți |
-| 85 | `/dependency-audit` | Verifică dependențele: vulnerabilități exploatabile, pachete abandonate, lanț de aprovizionare, actualizări sigure. | Lunar și înainte de lansare |
-| 86 | `/secrets-audit` | Caută chei și parole în cod și istoricul Git cu Betterleaks, apoi rotire și curățare. Nu afișează valorile. | Înainte de primul push și înainte de lansare |
-| 87 | `/pentest` | Încearcă să spargă aplicația ta, doar local sau pe staging. | Aplicația rulează local sau pe staging |
-| 88 | `/security-fix` | Repară vulnerabilitățile confirmate, cu test pentru fiecare. | Un audit de securitate a dat FAIL |
+| 85 | `/security-audit` | Audit de securitate pe cod: Semgrep, dependențe, secrete, OWASP, verificarea falsurilor. Raport cu STATUS. Nu modifică codul. | Înainte de lansare și după schimbări la login sau plăți |
+| 86 | `/dependency-audit` | Verifică dependențele: vulnerabilități exploatabile, pachete abandonate, lanț de aprovizionare, actualizări sigure. | Lunar și înainte de lansare |
+| 87 | `/secrets-audit` | Caută chei și parole în cod și istoricul Git cu Betterleaks, apoi rotire și curățare. Nu afișează valorile. | Înainte de primul push și înainte de lansare |
+| 88 | `/pentest` | Încearcă să spargă aplicația ta, doar local sau pe staging. | Aplicația rulează local sau pe staging |
+| 89 | `/security-fix` | Repară vulnerabilitățile confirmate, cu test pentru fiecare. | Un audit de securitate a dat FAIL |
 
 ### Blocul 7: Lansare
 
 | Ordine | Comanda | Ce face | Când |
 |---|---|---|---|
-| 89 | `/hosting-domenii` | Alege hostingul gratuit sau plătit, domenii și DNS, scalare, costuri. Pași pentru Vercel și Cloudflare. | Alegi unde stă site-ul și ce domeniu are |
-| 90 | `/cloudflare` | Platforma Cloudflare: Workers, R2, D1, KV, Queues, Durable Objects, Wrangler, limite și prețuri. | Găzduiești pe Cloudflare |
-| 91 | `/docker` | Docker: Dockerfile în etape pentru Next.js, compose pentru dezvoltare, imagini mici și sigure. | Ai server propriu sau vrei același mediu peste tot |
-| 92 | `/ci-cd-and-automation` | Verificări și publicare automate cu GitHub Actions. | Vrei ca testele să ruleze singure la fiecare modificare |
-| 93 | `/observability-and-instrumentation` | Loguri structurate, măsurători și alerte utile. | Vrei să știi ce se întâmplă în producție |
-| 94 | `/sentry-get-started` | Instalează Sentry în Next.js: erori, source maps, alerte, confidențialitate, plan gratuit. | Vrei să afli de erori înaintea clienților |
-| 95 | `/seo` | SEO: structură, meta, canonical, sitemap, hreflang, conținut, linkuri interne, diagnostic de trafic. Auditul cu STATUS e /seo-audit. | Vrei să apari în Google |
-| 96 | `/schema` | Date structurate JSON-LD: Organization, Product, Article, FAQ, Breadcrumb, validare. | Vrei rezultate bogate în Google: preț, stele, întrebări |
-| 97 | `/core-web-vitals` | Repară LCP, INP și CLS, cele trei măsurători de viteză ale Google. | Lighthouse arată roșu sau portocaliu |
-| 98 | `/next-performance` | Diagnostic pentru pagini Next.js lente: server, cache sau browser. Pornește de la o măsurătoare. | O pagină Next.js e lentă |
-| 99 | `/next-bundle-optimizer` | Găsește și micșorează JavaScriptul trimis în browser. | Site-ul descarcă prea mult JavaScript |
-| 100 | `/legal-ro` | Legal în România: GDPR, cookie-uri, termeni, politici, ANPC, licențe de cod, fonturi și imagini. Nu înlocuiește un avocat. | Înainte de lansare |
-| 101 | `/analytics-fara-cookies` | Analytics fără cookie-uri cu Umami: evenimente, obiective, pâlnii, legătura cu GDPR. | Vrei să vezi câți oameni intră |
-| 102 | `/documentation` | Scrie README și documentația, verificând fiecare comandă. | Proiectul e aproape gata |
-| 103 | `/performance-audit` | Audit de performanță pe build de producție: Lighthouse, Core Web Vitals, bundle, API, DB. Raport cu STATUS. Nu modifică codul. | Înainte de lansare |
-| 104 | `/seo-audit` | Audit SEO tehnic cu dovezi: meta, sitemap, robots, date structurate, indexare. Raport cu STATUS. Nu modifică codul. | Înainte de lansare |
-| 105 | `/production-audit` | Verdict final înainte de lansare: reverifică build, teste, scanări, Lighthouse și toate rapoartele. Nu modifică codul. | Ultimul pas înainte de publicare |
+| 90 | `/hosting-domenii` | Alege hostingul gratuit sau plătit, domenii și DNS, scalare, costuri. Pași pentru Vercel și Cloudflare. | Alegi unde stă site-ul și ce domeniu are |
+| 91 | `/cloudflare` | Platforma Cloudflare: Workers, R2, D1, KV, Queues, Durable Objects, Wrangler, limite și prețuri. | Găzduiești pe Cloudflare |
+| 92 | `/docker` | Docker: Dockerfile în etape pentru Next.js, compose pentru dezvoltare, imagini mici și sigure. | Ai server propriu sau vrei același mediu peste tot |
+| 93 | `/ci-cd-and-automation` | Verificări și publicare automate cu GitHub Actions. | Vrei ca testele să ruleze singure la fiecare modificare |
+| 94 | `/observability-and-instrumentation` | Loguri structurate, măsurători și alerte utile. | Vrei să știi ce se întâmplă în producție |
+| 95 | `/sentry-get-started` | Instalează Sentry în Next.js: erori, source maps, alerte, confidențialitate, plan gratuit. | Vrei să afli de erori înaintea clienților |
+| 96 | `/seo` | SEO: structură, meta, canonical, sitemap, hreflang, conținut, linkuri interne, diagnostic de trafic. Auditul cu STATUS e /seo-audit. | Vrei să apari în Google |
+| 97 | `/schema` | Date structurate JSON-LD: Organization, Product, Article, FAQ, Breadcrumb, validare. | Vrei rezultate bogate în Google: preț, stele, întrebări |
+| 98 | `/core-web-vitals` | Repară LCP, INP și CLS, cele trei măsurători de viteză ale Google. | Lighthouse arată roșu sau portocaliu |
+| 99 | `/next-performance` | Diagnostic pentru pagini Next.js lente: server, cache sau browser. Pornește de la o măsurătoare. | O pagină Next.js e lentă |
+| 100 | `/next-bundle-optimizer` | Găsește și micșorează JavaScriptul trimis în browser. | Site-ul descarcă prea mult JavaScript |
+| 101 | `/legal-ro` | Legal în România: GDPR, cookie-uri, termeni, politici, ANPC, licențe de cod, fonturi și imagini. Nu înlocuiește un avocat. | Înainte de lansare |
+| 102 | `/analytics-fara-cookies` | Analytics fără cookie-uri cu Umami: evenimente, obiective, pâlnii, legătura cu GDPR. | Vrei să vezi câți oameni intră |
+| 103 | `/documentation` | Scrie README și documentația, verificând fiecare comandă. | Proiectul e aproape gata |
+| 104 | `/performance-audit` | Audit de performanță pe build de producție: Lighthouse, Core Web Vitals, bundle, API, DB. Raport cu STATUS. Nu modifică codul. | Înainte de lansare |
+| 105 | `/seo-audit` | Audit SEO tehnic cu dovezi: meta, sitemap, robots, date structurate, indexare. Raport cu STATUS. Nu modifică codul. | Înainte de lansare |
+| 106 | `/production-audit` | Verdict final înainte de lansare: reverifică build, teste, scanări, Lighthouse și toate rapoartele. Nu modifică codul. | Ultimul pas înainte de publicare |
 
 ### Blocul 8: După lansare
 
 | Ordine | Comanda | Ce face | Când |
 |---|---|---|---|
-| 106 | `/operare` | Incidente, mentenanță și actualizări: runbook, postmortem, uptime, revenire, calendar lunar. | Site-ul e publicat |
-| 107 | `/launch` | Plan de lansare și marketing: canale, calendar, listă de verificare, după lansare. | Anunți site-ul |
-| 108 | `/ab-testing` | Teste A/B: ipoteză, mărimea eșantionului, durată, interpretare, greșeli statistice. | Ai destui vizitatori ca să compari două variante |
-| 109 | `/predare-client` | Predare către client: conturi, acces, documente, instruire, garanție, facturare, listă finală. | Site-ul e pentru altcineva |
-| 110 | `/skill-creator` | Creează și testează skilluri noi pentru Claude Code. | Vrei un skill al tău |
-| 111 | `/actualizeaza-stack` | Caută versiuni și skilluri mai bune, propune schimbări, aplică după confirmare. | O dată la 2-3 luni |
+| 107 | `/operare` | Incidente, mentenanță și actualizări: runbook, postmortem, uptime, revenire, calendar lunar. | Site-ul e publicat |
+| 108 | `/launch` | Plan de lansare și marketing: canale, calendar, listă de verificare, după lansare. | Anunți site-ul |
+| 109 | `/ab-testing` | Teste A/B: ipoteză, mărimea eșantionului, durată, interpretare, greșeli statistice. | Ai destui vizitatori ca să compari două variante |
+| 110 | `/predare-client` | Predare către client: conturi, acces, documente, instruire, garanție, facturare, listă finală. | Site-ul e pentru altcineva |
+| 111 | `/skill-creator` | Creează și testează skilluri noi pentru Claude Code. | Vrei un skill al tău |
+| 112 | `/actualizeaza-stack` | Caută versiuni și skilluri mai bune, propune schimbări, aplică după confirmare. | O dată la 2-3 luni |
 
 <!-- /tabel -->

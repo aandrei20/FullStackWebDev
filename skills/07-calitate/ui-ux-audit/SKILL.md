@@ -1,7 +1,6 @@
 ---
 name: ui-ux-audit
 description: "Audit UI/UX cu dovezi: ierarhie, stări, contrast, ținte tactile, axe-core. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /ui-ux-audit

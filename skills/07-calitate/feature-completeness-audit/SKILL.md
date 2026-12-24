@@ -1,7 +1,6 @@
 ---
 name: feature-completeness-audit
 description: "Caută funcții lipsă sau promise: acțiuni fără pereche, butoane moarte, stări fără ieșire. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /feature-completeness-audit

@@ -20,7 +20,10 @@ Mergi prin 8 blocuri, în ordine. La finalul fiecăruia: audit, rezumat, **oprir
 5. Vorbești pe înțelesul unui începător. Când utilizatorul trebuie să facă ceva (cont, cheie, domeniu), dai pașii exacți și ce trebuie să vadă.
 6. Cheile nu se scriu în conversație. Utilizatorul le pune singur în `.env.local`.
 7. Commit și push doar când le cere. Operațiile care șterg date și migrările pe baza reală cer confirmare.
-8. **Comenzile marcate cu ✋ le scrie utilizatorul**: modifică mult cod sau atacă aplicația, deci pornesc doar din mâna lui. Îi dai comanda exactă și aștepți.
+8. **Comenzile marcate cu ▶ le pornești tu**, cu unealta Skill, fără să ceri utilizatorului să le tasteze: `backend-design`, `backend-build`, `write-tests`, `e2e-testing`, `bug-hunt`, `documentation`. Dacă un skill îți spune „cere-mi să rulez” una dintre ele sau un audit, aici înseamnă că îl pornești tu, în aceeași sesiune.
+9. **Comenzile marcate cu ✋ le scrie utilizatorul**: `/pentest`, `/refactor`, `/frontend-fix`, `/security-fix`, `/project-analysis`. Îi dai comanda exactă și aștepți. Nu le înlocuiești cu pașii lor făcuți de mână.
+10. **Două opriri nu se sar niciodată**, nici dacă utilizatorul a spus la început „fă tot singur”: aprobarea designului de backend și sfârșitul fiecărui bloc. Oprire înseamnă că îți închei mesajul cu întrebarea și nu mai chemi nicio unealtă.
+11. **Între ele nu adaugi alte opriri.** Construcția, testele, auditurile și reparațiile cu ▶ ale unui bloc merg una după alta, fără „continui?”. Te oprești la mijloc doar pentru o comandă ✋, pentru o confirmare de la regula 7 sau când lipsește ceva ce numai utilizatorul poate da.
 
 ## Starea
 
@@ -46,7 +49,7 @@ Dacă `docs/site.md` există, îl citești și continui de acolo. Dacă proiectu
 | `customer-research` | cine sunt vizitatorii și ce vor |
 | `competitor-profiling` | 3-5 concurenți reali |
 | `product-marketing` | poziționarea, contextul pentru toate textele |
-| `planificare` | arhitectură, stack, costuri, estimare, `docs/plan.md` |
+| `planificare` | arhitectură, stack, **Supabase sau Firebase**, costuri, estimare, `docs/plan.md` |
 | `planning-and-task-breakdown` | sarcini mici, în ordine |
 | `git-workflow-and-versioning` | repo, ramuri, cum se salvează lucrul |
 | `documentation-and-adrs` | deciziile greu de întors |
@@ -104,15 +107,18 @@ Dacă proiectul nu are încă `package.json`, îl creezi acum, după „Proiect 
 
 Se sare la un site fără formulare, conturi și conținut editabil.
 
+Furnizorul e cel din `docs/plan.md`. Încarci **doar** skillurile lui. Dacă planul nu îl numește, îl alegi acum cu `planificare` și treci alegerea în design, unde o aprobă utilizatorul.
+
 | Skill | Pentru |
 |---|---|
-| `design-postgres-tables` | schema |
+| `design-postgres-tables` | schema, pe Supabase sau alt Postgres |
 | `api-and-interface-design` | contractul API-ului |
 | `graphql-schema` | doar dacă s-a ales GraphQL și e instalat |
 | `backend-nextjs` | Server Actions, conturi, login cu Google, timp real, joburi, webhooks, căutare, cache |
-| `supabase` | RLS, fișiere, chei, Edge Functions |
-| `supabase-postgres-best-practices` | indexuri, interogări |
-| `postgres-database-migration`, `operare-date` | migrări, backup, import, export, rapoarte |
+| `supabase` | dacă s-a ales Supabase: RLS, fișiere, chei, Edge Functions |
+| `supabase-postgres-best-practices` | pe Postgres: indexuri, interogări |
+| `postgres-database-migration`, `operare-date` | pe Postgres: migrări, backup, import, export, rapoarte |
+| `firebase` | dacă s-a ales Firebase: Auth, Firestore, Storage, reguli de securitate, sesiuni, teste pe emulator |
 | `payload` | dacă clientul își editează singur conținutul |
 | `stripe-best-practices`, `plati-romania` | dacă are plăți sau abonamente |
 | `magazin-online` | dacă vinde produse |
@@ -120,13 +126,14 @@ Se sare la un site fără formulare, conturi și conținut editabil.
 | `ai-sdk` | dacă are funcții AI |
 | `upstash-ratelimit-js`, `turnstile-spin` | formulare publice, login, orice costă bani |
 
-Ordinea, cu comenzile scrise de utilizator:
+Ordinea:
 
-1. ✋ `/backend-design` scrie `docs/backend/design.md`. Îl explici pe scurt: ce date se strâng și cine ce vede. **Aștepți aprobarea.**
-2. ✋ `/backend-build` construiește ce s-a aprobat, folosind skillurile din tabel.
+1. ▶ `backend-design` scrie `docs/backend/design.md`, cu prima linie `APROBAT: nu`. Îl explici pe scurt: ce date se strâng și cine ce vede.
+2. **Oprire.** Închei cu: „Aprobi designul backendului?” și aștepți răspunsul. Până atunci nu pornești `backend-build`, nu scrii cod și nu schimbi linia `APROBAT`. La „schimbă X”, refaci designul și întrebi din nou.
+3. ▶ `backend-build`, după un „da” clar, construiește ce s-a aprobat, folosind skillurile din tabel.
 
 **Audit:** `backend-audit`.
-**La FAIL:** ✋ `/backend-build`, modul reparare, apoi auditul din nou.
+**La FAIL:** ▶ `backend-build`, modul reparare, apoi auditul din nou.
 
 ## Blocul 5: Teste și calitate
 
@@ -137,7 +144,7 @@ Ordinea, cu comenzile scrise de utilizator:
 | `diagnosing-bugs` | orice bug fără cauză clară |
 | `k6` | dacă aștepți trafic mare; numai local sau pe staging |
 
-✋ Utilizatorul scrie, pe rând: `/write-tests`, `/e2e-testing`, `/bug-hunt`.
+Pe rând: ▶ `write-tests`, ▶ `e2e-testing`, ▶ `bug-hunt`. Ce găsesc se repară înainte de audit: `[backend]` cu ▶ `backend-build`, modul reparare; `[frontend]` cu ✋ `/frontend-fix`. Apoi reiei testul care a picat.
 
 **Audit:** `audit-calitate`.
 **La FAIL:** ✋ `/refactor`, apoi auditul din nou.
@@ -161,7 +168,7 @@ Ordinea, cu comenzile scrise de utilizator:
 | Skill | Pentru |
 |---|---|
 | `hosting-domenii` | hosting, domeniu, DNS, costuri |
-| `cloudflare`, `docker` | dacă s-au ales |
+| `cloudflare`, `docker`, `firebase` (Hosting, App Hosting) | dacă s-au ales |
 | `ci-cd-and-automation` | verificări automate la fiecare modificare |
 | `observability-and-instrumentation`, `sentry-get-started` | loguri, erori |
 | `seo`, `schema` | căutare |
@@ -169,9 +176,10 @@ Ordinea, cu comenzile scrise de utilizator:
 | `legal-ro` | GDPR, cookie-uri, termeni, licențe |
 | `analytics-fara-cookies` | măsurare |
 
-✋ `/documentation`.
+▶ `documentation`.
 
 **Audit:** `performance-audit`, `seo-audit`, apoi `production-audit`, ultimul.
+**La FAIL:** `[backend]` cu ▶ `backend-build`, modul reparare; `[frontend]` cu ✋ `/frontend-fix`; apoi auditul din nou.
 **Oprire:** publicarea se face doar după „VERDICT: GATA DE PRODUCȚIE” și confirmarea utilizatorului. După publicare verifici site-ul real de pe telefon: pagini, formular, plată, email.
 
 ## Blocul 8: După lansare
@@ -190,11 +198,11 @@ Ordinea, cu comenzile scrise de utilizator:
 
 ## La finalul fiecărui bloc
 
-1. Propui un commit înainte de audituri, ca rapoartele să poată fi legate de o versiune a codului. Dacă utilizatorul nu vrea, continui și îi spui că auditurile se vor relua la final.
-2. Rulezi auditurile blocului. Un STATUS altul decât PASS nu se ascunde.
+1. **Commitul nu oprește blocul.** La finalul blocului 1 întrebi o singură dată: „Fac câte un commit înaintea auditurilor fiecărui bloc?” și scrii răspunsul în `docs/site.md`, la „Decizii”. Cu „da”, îl faci și continui. Cu „nu” sau fără un răspuns notat, continui direct cu auditurile și propui commitul în mesajul de la pasul 4; rapoartele fără commit se reiau înainte de lansare.
+2. Rulezi auditurile blocului. Un STATUS altul decât PASS nu se ascunde. Compari `git status --short` dinainte și de după fiecare audit: un audit scrie doar raportul lui, în `docs/audit/`.
 3. Actualizezi `docs/site.md`.
 4. Scrii utilizatorului: ce s-a făcut, ce a găsit auditul, ce a rămas, ce are el de făcut, ce urmează.
-5. Închei cu: **„Trecem la blocul N?”** și aștepți.
+5. Închei cu: **„Trecem la blocul N?”** și aștepți. Îi spui și că poate continua într-o sesiune nouă, cu `/site continuă`; după un bloc lung e varianta mai sigură.
 
 Cel mult 3 cicluri audit-reparare. Dacă rămân probleme High, cauza e de design: o discuți cu utilizatorul.
 

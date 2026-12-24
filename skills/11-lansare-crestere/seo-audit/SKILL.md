@@ -1,7 +1,6 @@
 ---
 name: seo-audit
 description: "Audit SEO tehnic cu dovezi: meta, sitemap, robots, date structurate, indexare. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /seo-audit

@@ -1,7 +1,6 @@
 ---
 name: responsive-audit
 description: "Verifică toate paginile la 9 lățimi, cu capturi: overflow, text tăiat, meniuri. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /responsive-audit

@@ -1,7 +1,6 @@
 ---
 name: security-audit
 description: "Audit de securitate pe cod: Semgrep, dependențe, secrete, OWASP, verificarea falsurilor. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /security-audit

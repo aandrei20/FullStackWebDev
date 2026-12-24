@@ -14,7 +14,7 @@
   {
    "nume": "site",
    "bloc": 0,
-   "ce": "Construiește un site cap-coadă, pe blocuri, cu audit la finalul fiecăruia.",
+   "ce": "Construiește un site cap-coadă, pe blocuri. Pornește singur skillurile și auditurile și se oprește după fiecare bloc.",
    "cand": "Vrei un site de la zero și să fii condus pas cu pas"
   },
   {
@@ -334,6 +334,12 @@
    "bloc": 4,
    "ce": "Supabase: RLS, chei, Storage, Realtime, Auth, Edge Functions, CLI. Codul pentru conturi în Next.js: backend-nextjs.",
    "cand": "Ai nevoie de conturi, login cu Google, fișiere, timp real"
+  },
+  {
+   "nume": "firebase",
+   "bloc": 4,
+   "ce": "Firebase: Auth, Firestore, Storage, Hosting, reguli de securitate, teste pe emulator.",
+   "cand": "Planul a ales Firebase: timp real, fără internet, aplicație de telefon sau proiect existent"
   },
   {
    "nume": "supabase-postgres-best-practices",
@@ -718,8 +724,11 @@
    "categorie": "Planificare",
    "element": "Alegerea stack-ului",
    "skill": "planificare",
-   "altele": [],
-   "unealta": "Next.js 16 + TypeScript + Tailwind + Supabase",
+   "altele": [
+    "supabase",
+    "firebase"
+   ],
+   "unealta": "Next.js 16 + TypeScript + Tailwind + Supabase sau Firebase",
    "tutorial": "primul-site"
   },
   {
@@ -968,9 +977,10 @@
    "element": "Autentificare",
    "skill": "supabase",
    "altele": [
-    "backend-nextjs"
+    "backend-nextjs",
+    "firebase"
    ],
-   "unealta": "Supabase Auth",
+   "unealta": "Supabase Auth sau Firebase Auth",
    "tutorial": "autentificare-si-plati"
   },
   {
@@ -980,9 +990,10 @@
    "skill": "backend-nextjs",
    "altele": [
     "supabase",
-    "backend-audit"
+    "backend-audit",
+    "firebase"
    ],
-   "unealta": "verificare pe server + RLS",
+   "unealta": "verificare pe server + RLS sau reguli Firebase",
    "tutorial": "backend-si-baza-de-date"
   },
   {
@@ -990,8 +1001,10 @@
    "categorie": "Backend",
    "element": "Fișiere și media",
    "skill": "supabase",
-   "altele": [],
-   "unealta": "Supabase Storage",
+   "altele": [
+    "firebase"
+   ],
+   "unealta": "Supabase Storage sau Firebase Storage",
    "tutorial": "backend-si-baza-de-date"
   },
   {
@@ -1000,9 +1013,10 @@
    "element": "Timp real",
    "skill": "supabase",
    "altele": [
-    "backend-nextjs"
+    "backend-nextjs",
+    "firebase"
    ],
-   "unealta": "Supabase Realtime",
+   "unealta": "Supabase Realtime sau Firestore",
    "tutorial": "backend-si-baza-de-date"
   },
   {
@@ -1051,9 +1065,10 @@
    "element": "SQL și NoSQL",
    "skill": "supabase-postgres-best-practices",
    "altele": [
-    "design-postgres-tables"
+    "design-postgres-tables",
+    "firebase"
    ],
-   "unealta": "Postgres, jsonb",
+   "unealta": "Postgres, jsonb; Firestore",
    "tutorial": "backend-si-baza-de-date"
   },
   {
@@ -1158,9 +1173,10 @@
    "element": "Social login",
    "skill": "supabase",
    "altele": [
-    "backend-nextjs"
+    "backend-nextjs",
+    "firebase"
    ],
-   "unealta": "Supabase Auth (Google, GitHub)",
+   "unealta": "Supabase Auth sau Firebase Auth (Google, GitHub)",
    "tutorial": "autentificare-si-plati"
   },
   {
@@ -1317,7 +1333,8 @@
    "element": "Hosting",
    "skill": "hosting-domenii",
    "altele": [
-    "cloudflare"
+    "cloudflare",
+    "firebase"
    ],
    "unealta": "Vercel Hobby (necomercial), Cloudflare Workers (comercial, static)",
    "tutorial": "publicare-si-domeniu"

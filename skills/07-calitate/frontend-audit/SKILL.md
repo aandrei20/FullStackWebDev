@@ -1,7 +1,6 @@
 ---
 name: frontend-audit
 description: "Audit funcțional frontend: pagini, componente, formulare, navigare, build, lint. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /frontend-audit

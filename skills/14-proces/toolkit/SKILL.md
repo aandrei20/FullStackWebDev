@@ -35,7 +35,7 @@ Dacă `$ARGUMENTS` e un bloc, arată doar acel bloc. Nu modifica fișiere și nu
 
 ## Trei moduri de lucru
 
-- **Site nou, ghidat:** `/site` trece prin planificare, design, construcție, audit și lansare.
+- **Site nou, ghidat:** `/site` trece prin planificare, design, construcție, audit și lansare. Pornește singur `backend-design`, `backend-build`, `write-tests`, `e2e-testing`, `bug-hunt` și `documentation`; se oprește la aprobarea designului de backend și după fiecare bloc.
 - **Manual:** rulezi tu fiecare comandă din tabel, preferabil auditul într-o sesiune nouă.
 - **Automat, pe bloc:** `/run-block <bloc>` face audit, reparare și audit din nou, cel mult 3 cicluri. Se oprește la aprobarea arhitecturii și nu rulează `/pentest`.
 

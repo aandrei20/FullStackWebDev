@@ -2,6 +2,19 @@
 
 Ai nevoie de backend dacă site-ul **ține minte** ceva: mesaje, conturi, comenzi, articole. Un site de prezentare fără formular nu are nevoie.
 
+> Lucrezi cu `/site`? Pașii 2, 3 și 8 pornesc singuri. Tu aprobi designul. Comenzile de mai jos îți trebuie când lucrezi fără `/site`.
+
+## Supabase sau Firebase?
+
+Amândouă îți dau conturi, bază de date, fișiere și timp real. Folosești **una singură**. `/planificare` alege după proiect; pe scurt:
+
+| Alegi | Când |
+|---|---|
+| **Supabase** | comenzi, rezervări, stoc, rapoarte, magazin, panou de administrare; datele de cont trebuie să stea în UE |
+| **Firebase** | chat sau liste comune care merg și fără internet; ai și aplicație de telefon; ai deja proiect Firebase |
+
+Nu ești sigur? Supabase. Urmează pasul 1. Pentru Firebase, pasul [1b](#1b-cont-și-proiect-firebase).
+
 ## 1. Cont și proiect Supabase
 
 Supabase îți dă bază de date Postgres, conturi de utilizator, fișiere și timp real. Planul gratuit ajunge la început, dar **nu are copii de siguranță** și oprește proiectele nefolosite.
@@ -17,6 +30,32 @@ Supabase îți dă bază de date Postgres, conturi de utilizator, fișiere și t
 | adresa proiectului, cheia `publishable` | da |
 | cheia `secret`, parola bazei | **niciodată** |
 
+## 1b. Cont și proiect Firebase
+
+1. https://console.firebase.google.com → te conectezi cu Google → **Create a project**.
+2. **Firestore Database** → **Create database** → ediția **Standard**, locația **europe-west3 (Frankfurt)**, **production mode**. Locația nu se mai poate schimba. Nu alegi „test mode”: lasă baza deschisă oricui.
+3. **Authentication** → **Get started** → pornești **Email/Password** și, dacă vrei, **Google**.
+4. **Project settings** → **Your apps** → iconița web: vezi configurarea aplicației. O copiezi în `.env.local`, după numele din `.env.example`.
+
+Ceri: `/firebase notițe private pentru fiecare utilizator, cu reguli și teste`.
+
+| Valoare | Poate ajunge în browser? |
+|---|---|
+| `apiKey`, `projectId` și restul configurării web | da; protecția o dau **regulile de securitate** |
+| fișierul contului de serviciu (Service accounts → Generate new private key) | **niciodată** |
+
+**Ce costă:** conturile, baza mică și un site static intră în planul gratuit, Spark. **Fișierele încărcate, publicarea pe Firebase a unei aplicații Next.js și copiile de siguranță programate cer planul Blaze**, cu card. Site-ul Next.js poate sta și la alt hosting, cu datele în Firebase. Înainte să treci pe Blaze pui o alertă de buget. Alerta te anunță, nu oprește cheltuiala.
+
+**De știut:** Firebase prelucrează datele de cont numai în Statele Unite. Se scrie în politica de confidențialitate ([Legal](legal.md)).
+
+**Testele de reguli** rulează pe calculatorul tău și cer Java 25 sau mai nou (https://adoptium.net):
+
+```
+npx firebase-tools emulators:exec --project demo-test --only auth,firestore,storage "npm test"
+```
+
+**Trebuie să vezi** testele trecute. Mesajele `PERMISSION_DENIED` din timpul rulării sunt încercările refuzate, adică ce vrei.
+
 ## 2. Designul, înainte de cod
 
 ```
@@ -27,7 +66,7 @@ Supabase îți dă bază de date Postgres, conturi de utilizator, fișiere și t
 **Ce verifici tu:** ce date strângi (cât mai puține) și **cine ce vede**. Întrebarea bună: „poate un client să vadă comanda altuia?”
 Dacă e bine, răspunzi că îl aprobi.
 
-Pe dedesubt: `/design-postgres-tables` pentru tabele, `/api-and-interface-design` pentru API-ul REST. GraphQL are sens doar când mai multe aplicații cer aceleași date în forme diferite; atunci instalezi `/graphql-schema` (opțional).
+Pe dedesubt: `/design-postgres-tables` pentru tabele (la Firebase, colecțiile și regulile vin din `/firebase`), `/api-and-interface-design` pentru API-ul REST. GraphQL are sens doar când mai multe aplicații cer aceleași date în forme diferite; atunci instalezi `/graphql-schema` (opțional).
 
 ## 3. Construcția
 
@@ -56,6 +95,8 @@ Lucrează în pași mici și scrie teste. `/backend-nextjs` ține regulile: logi
 `/payload` înseamnă și CMS, și **panou de administrare**: produse, articole, imagini, conturi de redactor.
 
 ## 5. Schimbări în baza de date
+
+Secțiunile 5, 6 și 7 sunt pentru Supabase. Pe Firebase nu există migrări SQL: ceri `/firebase` pentru indexuri, copii de siguranță și schimbarea formei datelor.
 
 Baza se schimbă prin **migrări**: fișiere numerotate care descriu fiecare modificare. Ceri: „adaugă telefon la clienți, cu migrare”. `/postgres-database-migration` știe cum se schimbă un tabel mare fără să oprească site-ul.
 
@@ -95,6 +136,8 @@ O copie nerestaurată niciodată e o speranță. Ceri: „hai să facem restaura
 | „Invalid API key” | cheie copiată greșit sau din alt proiect; repornești `npm run dev` după ce schimbi `.env.local` |
 | merge local, nu merge publicat | variabilele nu sunt puse și la hosting |
 | proiectul Supabase scrie „Paused” | a stat nefolosit; îl repornești din panou |
+| Firebase: `PERMISSION_DENIED` | regulile refuză; ceri `/firebase de ce e refuzată citirea asta?`. Nu pui `if true` |
+| Firebase: „requires an index” | mesajul are un link care creează indexul; ceri să fie trecut și în `firestore.indexes.json` |
 | `supabase start` cere Docker | baza locală are nevoie de Docker Desktop pornit |
 
 Mai departe: [Autentificare și plăți](autentificare-si-plati.md).

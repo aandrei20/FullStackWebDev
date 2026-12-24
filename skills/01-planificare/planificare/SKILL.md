@@ -14,6 +14,7 @@ Rezultatul e un document pe care îl înțelege și cineva care nu programează.
    - E comercial? (exclude planuri gratuite, vezi `hosting-domenii`)
    - Are conturi de utilizator? Are plăți? Ce date personale păstrează?
    - Cine schimbă textele și pozele după lansare și cât de des?
+   - Ai deja un cont sau un proiect Supabase, Firebase ori Google Cloud? Există sau urmează o aplicație de telefon?
    - Câte limbi? Câți vizitatori, aproximativ? Cine plătește hostingul?
 3. **Alegi stack-ul** din tabel, cu motiv pentru fiecare bucată.
 4. **Notezi riscurile** și estimezi.
@@ -27,12 +28,31 @@ E un punct de pornire, nu o regulă. Proiectul existent își păstrează tehnol
 |---|---|---|
 | Prezentare, portofoliu, pagină de campanie | Next.js cu pagini statice | bază de date, login, CMS |
 | Firmă sau blog, textele le schimbă clientul | Next.js + Payload | aplicație separată de admin |
-| Aplicație cu conturi | Next.js + Supabase (Postgres, Auth, Storage) + Drizzle | server separat, microservicii |
+| Aplicație cu conturi | Next.js + Supabase (Postgres, Auth, Storage) + Drizzle, sau Next.js + Firebase, după tabelul de mai jos | server separat, microservicii |
 | Magazin | `magazin-online` | platformă separată, până apar mai multe depozite sau regiuni |
 | Joc | `phaser` | bază de date, dacă nu există clasament |
 | Extensie de browser | `chrome-extension`, `wxt-docs` | Next.js |
 
-**Arhitectura implicită:** o singură aplicație, componente pe server, un singur strat prin care se citesc datele, un singur Postgres. Se desparte ceva abia când există un motiv măsurat: alt ritm de publicare, altă echipă, încărcare care îneacă restul.
+### Supabase sau Firebase
+
+Alegi una, pentru tot proiectul, și o scrii la „Decizii”, cu motivul. Nu le combini: ar însemna două feluri de conturi și două seturi de reguli de acces.
+
+| Ce are proiectul | Supabase | Firebase |
+|---|---|---|
+| comenzi, facturi, stoc, rezervări, rapoarte, căutare în text | **da**: SQL, legături, tranzacții | se poate, cu mult cod în plus |
+| magazin cu `magazin-online` sau CMS cu `payload` | **da** | nu: ambele presupun SQL în acest stack |
+| chat, tablou comun, prezență, listă care merge și fără internet | da pentru timp real; fără internet, de construit | **da**: sincronizarea fără internet e inclusă în SDK |
+| aplicație de telefon (Flutter, Android, iOS) pe aceleași date | da | **da**, plus notificări și raportare de erori |
+| datele de cont trebuie să rămână în UE | **da**, cu regiune din UE | nu: Firebase Authentication prelucrează numai în SUA |
+| fișiere încărcate de utilizatori, fără card | **da**, în limita planului gratuit | nu: Storage cere planul Blaze |
+| cost | plan fix, plus depășiri | pe document citit; pe Blaze, Firestore și Storage au doar alerte de buget, nu plafon |
+| utilizatorul are deja proiectul acolo sau îl cere explicit | îl păstrezi | îl păstrezi |
+
+**Cum hotărăști:** o condiție de „nu” care se aplică exclude varianta. Dacă rămân amândouă, câștigă coloana cu mai multe **da** îngroșate pentru cerințele din spec. La egalitate: Supabase, pentru că datele în SQL se exportă și se mută mai ușor. Spui utilizatorului alegerea și motivul într-o propoziție și ce ar pierde cu cealaltă.
+
+Detalii: `supabase`, `firebase`.
+
+**Arhitectura implicită:** o singură aplicație, componente pe server, un singur strat prin care se citesc datele, o singură bază de date. Se desparte ceva abia când există un motiv măsurat: alt ritm de publicare, altă echipă, încărcare care îneacă restul.
 
 **Compatibilități de verificat înainte de alegere:**
 - Payload acceptă doar anumite versiuni de Next.js: `npm view @payloadcms/next peerDependencies`.

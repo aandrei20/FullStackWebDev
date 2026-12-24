@@ -19,7 +19,9 @@ Caută mesajul tău cu Ctrl + F. Dacă nu e aici, copiază mesajul **întreg** �
 | Problemă | Rezolvare |
 |---|---|
 | scriu `/` și nu văd skillurile | închizi Claude Code cu `/exit` și îl pornești din nou; apoi `node scripts/stack.mjs verifica` |
-| Claude spune că nu poate porni singur `/frontend-fix` sau alt skill | normal: cele care schimbă mult cod pornesc doar scrise de tine |
+| Claude spune că nu poate porni singur `/frontend-fix` sau alt skill | normal: `/pentest`, `/refactor`, `/frontend-fix`, `/security-fix`, `/project-analysis`, `/run-block` și `/actualizeaza-stack` pornesc doar scrise de tine |
+| `/site` îmi cere să scriu `/backend-design`, `/write-tests` sau `/documentation` | ai o versiune veche; [actualizezi skillurile](actualizare.md#2-skillurile-la-versiunea-publicată-aici) |
+| `/site` s-a oprit după designul de backend | normal: așteaptă aprobarea ta. Răspunzi `da, îl aprob` sau spui ce schimbi |
 | Claude nu folosește skill-ul potrivit | îl ceri pe nume: „folosește `/better-layout`” |
 | un skill cere alt skill, care lipsește | e probabil opțional: `node scripts/stack.mjs instaleaza --doar nume` |
 | `Unknown command` | nume scris greșit; `node scripts/stack.mjs lista` |

@@ -1,7 +1,6 @@
 ---
 name: write-tests
-description: "Scrie teste unitare și de integrare cu framework-ul existent: logică de business, validări, componente, hooks, API cu bază de test. Nu schimbă codul aplicației."
-disable-model-invocation: true
+description: "Scrie teste unitare și de integrare cu framework-ul existent: logică de business, validări, componente, hooks, API cu bază de test. Nu schimbă codul aplicației. Pornește doar din /site sau la cererea mea."
 ---
 
 # /write-tests
@@ -14,7 +13,7 @@ disable-model-invocation: true
  3. Prioritizează după risc: logica de business, validările, autentificarea și autorizarea, calculele, transformările de date, hooks și componente cu logică, handlere de API.
  4. Scrie teste care verifică **comportamentul**, nu implementarea: caz normal, cazuri-limită (gol, foarte mare, caractere speciale), erori, acces neautorizat.
  5. Teste de integrare: API cu baza de date de test, fluxuri de autentificare, formular către API. Folosește exclusiv date de test.
- 6. **Baza de test** e un Postgres adevărat, nu un mock: PGlite (`@electric-sql/pglite`) pentru interogări, constrângeri și migrări, fără Docker; Supabase local pentru RLS, Auth și Storage. Fiecare test pornește curat (tranzacție anulată sau bază nouă).
+ 6. **Baza de test** e un Postgres adevărat, nu un mock: PGlite (`@electric-sql/pglite`) pentru interogări, constrângeri și migrări, fără Docker; Supabase local pentru RLS, Auth și Storage. Pe Firebase: emulatorul, cu testele de reguli din skill-ul `firebase`. Fiecare test pornește curat (tranzacție anulată sau bază nouă).
     - **Server Actions:** le chemi ca funcții, cu sesiunea înlocuită; testezi fără sesiune, cu alt utilizator, cu date greșite.
     - **Webhooks:** corp semnat corect, semnătură greșită, același eveniment de două ori, două livrări cu `Promise.all`.
     - **Servicii externe:** înlocuite cu MSW; testezi și 500, 429 și lipsa răspunsului.

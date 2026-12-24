@@ -18,7 +18,7 @@ Pentru Next.js 16. Pe un proiect existent respecți structura lui. Documentația
 | cache și reîmprospătare | [references/cache.md](references/cache.md) |
 | apeluri către alte servicii | [references/api-externe.md](references/api-externe.md) |
 
-Schema bazei: `design-postgres-tables`. Forma API-ului: `api-and-interface-design`. RLS și fișiere: `supabase`.
+Schema bazei: `design-postgres-tables`. Forma API-ului: `api-and-interface-design`. RLS și fișiere: `supabase`. Exemplele de aici sunt pe Supabase; pe Firebase rămân ordinea și regulile, iar sesiunea și fișierele vin din `firebase`.
 
 ## Server Action sau Route Handler
 

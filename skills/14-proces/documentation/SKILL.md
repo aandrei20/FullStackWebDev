@@ -1,7 +1,6 @@
 ---
 name: documentation
-description: "Creează documentația tehnică reală a proiectului (README și docs): instalare, variabile de mediu, comenzi, teste, API, deployment. Verifică fiecare comandă."
-disable-model-invocation: true
+description: "Creează documentația tehnică reală a proiectului (README și docs): instalare, variabile de mediu, comenzi, teste, API, deployment. Verifică fiecare comandă. Pornește doar din /site sau la cererea mea."
 ---
 
 # /documentation

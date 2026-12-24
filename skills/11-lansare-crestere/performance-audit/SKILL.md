@@ -1,7 +1,6 @@
 ---
 name: performance-audit
 description: "Audit de performanță pe build de producție: Lighthouse, Core Web Vitals, bundle, API, DB. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /performance-audit

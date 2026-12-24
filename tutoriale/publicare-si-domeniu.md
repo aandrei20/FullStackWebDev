@@ -9,6 +9,7 @@
 | proiect personal | Vercel Hobby | 0 |
 | comercial, pagini fixe | Cloudflare Workers | 0, în limitele planului gratuit |
 | comercial, aplicație completă | Vercel Pro | 20 USD pe utilizator pe lună |
+| proiect care folosește deja Firebase | Firebase Hosting (static) sau App Hosting (Next.js) | static: 0, până la 10 GB și 360 MB pe zi; App Hosting: planul Blaze, după consum |
 | server propriu | VPS cu Docker | prețul serverului și timpul tău |
 
 Prețuri verificate în decembrie 2026. Pentru cazul tău: `/hosting-domenii site de firmă, cu formular, 2000 de vizite pe lună`.
@@ -34,6 +35,16 @@ Prețuri verificate în decembrie 2026. Pentru cazul tău: `/hosting-domenii sit
 ```
 
 Prima dată, `npx wrangler login` deschide browserul. **Trebuie să vezi** o adresă `.workers.dev`. Tot aici ai spațiu pentru fișiere (R2) și cozi. O aplicație Next.js cu multă logică pe server poate depăși limitele planului gratuit: skill-ul verifică înainte.
+
+### Firebase Hosting
+
+Are sens dacă ai ales deja Firebase pentru date.
+
+```
+/firebase publică site-ul static pe Hosting, întâi pe un canal de probă
+```
+
+Conectarea o faci tu, în al doilea terminal: `npx firebase-tools login`. **Trebuie să vezi** întâi o adresă de probă, apoi, după ce confirmi, una `.web.app`. O aplicație Next.js cu logică pe server merge pe **App Hosting**, care cere planul Blaze: pui înainte o alertă de buget.
 
 ## 4. Domeniul
 

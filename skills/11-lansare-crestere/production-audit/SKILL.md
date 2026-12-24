@@ -1,7 +1,6 @@
 ---
 name: production-audit
 description: "Verdict final înainte de lansare: reverifică build, teste, scanări, Lighthouse și toate rapoartele. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /production-audit
@@ -13,7 +12,7 @@ disallowed-tools: Edit
     - Stabilești ce blocuri se aplică. Un bloc sărit cu motiv în `docs/site.md` (de exemplu backend, la un site fără formulare și conturi) **nu** e o constatare. Verifici în cod că motivul e adevărat.
     - La blocurile care se aplică, un raport lipsă, `FAIL` sau `INCOMPLET` este High.
     - Vechimea: un raport e depășit doar dacă s-a schimbat cod după el: `git diff --name-only <Commit> -- . ":(exclude)docs" ":(exclude)*.md"` arată fișiere sau `git status --short` arată fișiere noi, necomise. Un raport cu „fără git” sau cu un commit care nu mai există e depășit, pentru că nu ai cu ce compara. Commiturile care ating doar documentația nu contează.
-    - La un raport depășit, rulezi din nou auditul acela acum (cele care nu modifică nimic pot porni de aici) sau, pentru `/pentest`, `/write-tests`, `/e2e-testing` și `/bug-hunt`, îmi ceri să îl pornesc eu dacă fișierele schimbate țin de el. Rămâne High doar ce nu a fost reverificat.
+    - La un raport depășit, rulezi din nou auditul acela acum (cele care nu modifică nimic pot porni de aici) sau, dacă fișierele schimbate țin de ele: pe `/pentest` îmi ceri mereu să îl pornesc eu; pe `/write-tests`, `/e2e-testing` și `/bug-hunt` le pornești tu când auditul rulează din `/site`, altfel îmi ceri să le pornesc eu. Rămâne High doar ce nu a fost reverificat.
  2. **Reverificare proaspătă**, pe codul curent:
     - instalare curată din lockfile (`npm ci` sau echivalent), build de producție, lint, verificare de tipuri;
     - toate testele, inclusiv e2e;

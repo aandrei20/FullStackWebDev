@@ -10,11 +10,17 @@ Aici greșelile costă. Lucrezi în **mod de test** până la final și nu sari 
 /supabase conturi cu email și parolă, confirmare pe email și resetare
 ```
 
-Parolele le ține Supabase, nu tu.
+Pe Firebase:
+
+```
+/firebase conturi cu email și parolă, confirmare pe email, resetare și sesiune pe server
+```
+
+Parolele le ține Supabase sau Firebase, nu tu.
 
 **Verifici:** cont nou, email de confirmare, parolă greșită, resetare, ieșire din cont. Apoi intri direct pe o pagină privată fără să fii conectat: trebuie să te trimită la login.
 
-### Conectare cu Google
+### Conectare cu Google, pe Supabase
 
 1. https://console.cloud.google.com → proiect nou → **APIs & Services** → **OAuth consent screen**: numele aplicației și emailul tău.
 2. **Credentials** → **Create credentials** → **OAuth client ID** → **Web application**.
@@ -23,6 +29,14 @@ Parolele le ține Supabase, nu tu.
 5. Ceri: `/supabase adaugă butonul de conectare cu Google`.
 
 **Dacă apare `redirect_uri_mismatch`:** adresa de la pasul 3 diferă, chiar și printr-un singur caracter.
+
+### Conectare cu Google, pe Firebase
+
+1. https://console.firebase.google.com → proiectul tău → **Authentication** → **Sign-in method** → **Google** → pornești și alegi emailul de contact.
+2. **Settings** → **Authorized domains**: adaugi domeniul site-ului, fără `https://` și fără port.
+3. Ceri: `/firebase adaugă butonul de conectare cu Google`.
+
+**Dacă fereastra se închide imediat, cu `auth/unauthorized-domain`:** lipsește domeniul de la pasul 2.
 
 ### Emailuri
 

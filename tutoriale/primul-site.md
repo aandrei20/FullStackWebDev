@@ -30,7 +30,7 @@ Claude scrie cerințele cu `/spec-driven-development`, apoi planul cu `/planific
 
 Pentru o firmă care concurează cu altele, cere și cercetare: `/customer-research` (ce spun oamenii în recenzii) și `/competitor-profiling` cu adresele a două sau trei cafenele din oraș.
 
-`/planificare` alege arhitectura și tehnologiile (de obicei Next.js pentru interfață și Supabase dacă ai date de salvat), estimează timpul cu trei valori (bine, probabil, rău) și notează riscurile. `/planning-and-task-breakdown` împarte totul în sarcini mici, în `docs/`.
+`/planificare` alege arhitectura și tehnologiile (de obicei Next.js pentru interfață, iar dacă ai date de salvat, Supabase sau Firebase, cu motivul alegerii), estimează timpul cu trei valori (bine, probabil, rău) și notează riscurile. `/planning-and-task-breakdown` împarte totul în sarcini mici, în `docs/`.
 
 **Trebuie să vezi** `docs/spec.md`, `docs/plan.md` și `docs/site.md`. Răspunzi `da, mergem mai departe`.
 

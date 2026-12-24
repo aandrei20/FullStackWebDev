@@ -1,7 +1,6 @@
 ---
 name: audit-calitate
 description: "Audit de calitate pe tot codul: complexitate, duplicare, cod mort, tipuri, erori. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /audit-calitate

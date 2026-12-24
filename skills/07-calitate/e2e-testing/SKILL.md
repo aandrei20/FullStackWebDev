@@ -1,7 +1,6 @@
 ---
 name: e2e-testing
-description: "Teste end-to-end cu Playwright, ca un utilizator real: înregistrare, login, navigare, formulare, CRUD, pagini protejate, scenarii negative, capturi la eșec."
-disable-model-invocation: true
+description: "Teste end-to-end cu Playwright, ca un utilizator real: înregistrare, login, navigare, formulare, CRUD, pagini protejate, scenarii negative. Pornește doar din /site sau la cererea mea."
 ---
 
 # /e2e-testing

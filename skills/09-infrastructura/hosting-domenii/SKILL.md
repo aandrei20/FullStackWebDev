@@ -23,9 +23,10 @@ Un site de firmă, un magazin, un site făcut contra cost pentru un client sau u
 | Vercel Hobby | 100 GB transfer, 1 milion de apeluri de funcții pe lună, 100 de publicări pe zi, loguri o oră | **nu** | 20 USD pe utilizator pe lună |
 | Cloudflare Workers | 100.000 de cereri pe zi, 10 ms de procesor pe cerere, fișiere statice nelimitat | nu am găsit o interdicție; fără date de card colectate pe site | 5 USD pe lună |
 | Netlify Free | 300 de credite pe lună; o publicare consumă 15 | nespecificat pe pagina de prețuri | 9 USD pe lună |
+| Firebase Hosting | 10 GB, 360 MB transfer pe zi; doar site static | nespecificat pe pagina de prețuri | Blaze, plată după consum; App Hosting (Next.js) cere Blaze |
 | Coolify | programul e gratuit; ai nevoie de un server cu 2 CPU, 2 GB RAM | da | prețul serverului |
 
-Le reverifici înainte de o decizie: https://vercel.com/docs/plans/hobby · https://developers.cloudflare.com/workers/platform/limits/ · https://www.netlify.com/pricing/
+Le reverifici înainte de o decizie: https://vercel.com/docs/plans/hobby · https://developers.cloudflare.com/workers/platform/limits/ · https://www.netlify.com/pricing/ · https://firebase.google.com/pricing
 
 ## Publicare pe Vercel
 
@@ -42,6 +43,10 @@ Revenirea la versiunea anterioară: Deployments → versiunea bună → Instant 
 Un site static: `output: "export"` în `next.config.ts`, apoi `npx wrangler deploy` cu `assets.directory` spre `out`.
 
 O aplicație Next.js: `vinext` (https://github.com/cloudflare/vinext) sau `@opennextjs/cloudflare`. Verifici înainte lista funcțiilor nesuportate: la decembrie 2026, `vinext` nu avea Cache Components și nici optimizarea imaginilor și fonturilor la build. Limita de 10 ms de procesor pe planul gratuit se atinge ușor la pagini generate pe server. Detalii: `cloudflare`.
+
+## Publicare pe Firebase
+
+Are sens când proiectul folosește deja Firebase. Site static: Hosting. Next.js cu logică pe server: App Hosting, cu planul Blaze și o alertă de buget. Pașii: `firebase`.
 
 ## Domeniul
 

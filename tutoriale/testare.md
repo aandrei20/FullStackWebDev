@@ -2,6 +2,8 @@
 
 Un test e o verificare pe care calculatorul o repetă de fiecare dată. Îl scrii o dată și afli imediat când o modificare strică altceva.
 
+Cu `/site`, testele, vânătoarea de bug-uri și auditul de calitate pornesc singure în blocul 5. Comenzile de mai jos îți trebuie când lucrezi fără el.
+
 ## Ce fel de teste
 
 | Fel | Întrebarea | Skill |

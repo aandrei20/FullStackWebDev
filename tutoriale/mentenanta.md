@@ -34,6 +34,8 @@ Cont pe https://sentry.io. **Verifici** cu o eroare de probă: trebuie să apar�
 /operare-date backup zilnic
 ```
 
+Pe Firebase: `/firebase copie de siguranță zilnică pentru Firestore` (cere planul Blaze).
+
 Apoi restaurarea de probă. Fără ea nu știi dacă ai o copie.
 
 ## Calendar
@@ -65,7 +67,7 @@ Ordinea: **1.** revii la versiunea anterioară (Vercel: Instant Rollback) **2.**
 
 ## Documentația
 
-`/documentation` scrie README-ul și verifică fiecare comandă din el. `/documentation-and-adrs` notează **de ce** ai ales ceva, ca să nu refaci aceeași discuție peste un an.
+`/documentation` scrie README-ul și verifică fiecare comandă din el; în `/site` pornește singur, în blocul 7. `/documentation-and-adrs` notează **de ce** ai ales ceva, ca să nu refaci aceeași discuție peste un an.
 
 ## Predarea către client
 

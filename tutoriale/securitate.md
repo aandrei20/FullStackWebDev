@@ -5,7 +5,7 @@ Nu există site „100% sigur”. Există site-uri la care ai închis ușile cun
 ## Regulile de bază
 
 1. Cheile stau în `.env.local` și la hosting. Niciodată în cod, în conversație sau în capturi de ecran.
-2. Parolă diferită la fiecare serviciu și autentificare în doi pași la GitHub, hosting, domeniu, Supabase, Stripe.
+2. Parolă diferită la fiecare serviciu și autentificare în doi pași la GitHub, hosting, domeniu, Supabase sau Firebase, Stripe.
 3. Nu testezi niciodată un site care nu e al tău.
 
 ## 1. Chei uitate în cod
@@ -29,6 +29,14 @@ Pe GitHub, la repo → Settings → Advanced Security, pornești **Secret Protec
 Rulează Semgrep, verifică dependențele și secretele, apoi trece manual prin OWASP Top 10. Fiecare problemă e confirmată sau marcată „de verificat”.
 
 **Trebuie să vezi** raportul în `docs/audit/security/security-audit.md`. `STATUS: INCOMPLET` înseamnă că lipsește o unealtă, nu că e bine: raportul îți spune care. Comenzile de instalare sunt în tutorialul sistemului tău.
+
+**Folosești Firebase?** Regulile de securitate sunt singurul lucru dintre internet și baza ta:
+
+```
+/firebase verifică regulile Firestore și Storage și testează-le cu doi utilizatori
+```
+
+**Trebuie să vezi** teste în care al doilea utilizator e refuzat la citire, listare, modificare și ștergere.
 
 ## 3. Pachetele
 

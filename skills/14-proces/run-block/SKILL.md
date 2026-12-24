@@ -38,18 +38,20 @@ Fiecare comandă pornește ca proces separat, prin Bash, cu o listă de comenzi 
 mkdir -p docs/audit/run-block-logs
 printf '%s' '/frontend-audit' | claude -p --permission-mode acceptEdits --output-format text \
   --allowedTools "Read,Glob,Grep,Write,Edit,Skill,Bash(npm ci),Bash(npm --version),Bash(npm run *),Bash(npm test *),Bash(npm audit *),Bash(npm ls *),Bash(npx tsc *),Bash(npx eslint *),Bash(npx playwright *),Bash(npx playwright-cli *),Bash(npx vitest *),Bash(npx lighthouse *),Bash(npx knip *),Bash(curl http://localhost*),Bash(curl -s http://localhost*),Bash(semgrep scan *),Bash(osv-scanner scan *),Bash(betterleaks git . --validate=false --analyze=false --redact *),Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git rev-parse *),Bash(ls *),Bash(mkdir -p docs/*),Bash(mkdir -p .security/*)" \
-  --disallowedTools "Bash(git push *),Bash(git reset *),Bash(git commit *),Bash(rm -rf *),Bash(npx supabase db push *),Bash(npx supabase link *),Bash(npx supabase * --linked*)" \
+  --disallowedTools "Bash(git push *),Bash(git reset *),Bash(git commit *),Bash(rm -rf *),Bash(npx supabase db push *),Bash(npx supabase link *),Bash(npx supabase * --linked*),Bash(npx firebase-tools deploy *),Bash(npx firebase-tools login *)" \
   > docs/audit/run-block-logs/2026-01-31-frontend-frontend-audit-1.log 2>&1
 ```
 
 Comanda intră prin `printf … | claude -p`, nu ca argument: pe Windows, Git Bash transformă un argument care începe cu `/` în cale (`C:/Program Files/Git/frontend-audit`) și auditul nu mai pornește.
 
+**La audituri** (`*-audit`, `/audit-calitate`, `/bug-hunt`, `/project-analysis`) scoți `Edit` din `--allowedTools` și îl adaugi la `--disallowedTools`: un audit nu repară nimic.
+
 La lista de bază adaugi doar ce cere blocul:
 
 | Bloc | Adaugi la `--allowedTools` |
 |---|---|
-| backend | `Bash(npm install *)`, `Bash(npx drizzle-kit generate *)`, `Bash(npx supabase init *)`, `Bash(npx supabase start *)`, `Bash(npx supabase status *)`, `Bash(npx supabase migration new *)`, `Bash(npx supabase db reset --local *)`, `Bash(npx supabase db advisors --local *)`, `Bash(npx supabase test *)` |
-| testare | `Bash(npm install -D *)` |
+| backend | `Bash(npm install *)`, `Bash(npx drizzle-kit generate *)`, `Bash(npx supabase init *)`, `Bash(npx supabase start *)`, `Bash(npx supabase status *)`, `Bash(npx supabase migration new *)`, `Bash(npx supabase db reset --local *)`, `Bash(npx supabase db advisors --local *)`, `Bash(npx supabase test *)`; pe Firebase: `Bash(npx firebase-tools emulators:exec --project demo-test --only auth,firestore,storage "npm test")`, exact așa: comanda din ghilimele poate fi orice |
+| testare | `Bash(npm install -D *)`; pe Firebase, aceeași comandă exactă ca la backend |
 | securitate | nimic. Dacă `/security-fix` trebuie să schimbe versiunea unui pachet, se oprește și mă întreabă: actualizarea o confirm eu |
 | frontend, calitate, lansare | nimic; dacă o reparare cere un pachet nou, se oprește și mă întreabă |
 

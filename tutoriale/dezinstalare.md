@@ -16,7 +16,7 @@ node scripts/stack.mjs dezinstaleaza
 
 **Ce face:** șterge doar folderele puse de instalator și nemodificate.
 **Ce nu atinge:** skillurile tale, cele modificate de tine, setările, pluginurile, proiectele.
-**Trebuie să vezi** `Scoase: 102.` Dacă apare și `Păstrate, pentru că le-ai modificat`, le ștergi manual, dacă nu îți mai trebuie: sunt în `~/.claude/skills/<nume>` (pe Windows, `C:\Users\<nume>\.claude\skills`).
+**Trebuie să vezi** `Scoase: 103.` Dacă apare și `Păstrate, pentru că le-ai modificat`, le ștergi manual, dacă nu îți mai trebuie: sunt în `~/.claude/skills/<nume>` (pe Windows, `C:\Users\<nume>\.claude\skills`).
 
 ## Doar o parte
 

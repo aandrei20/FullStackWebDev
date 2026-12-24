@@ -1,8 +1,6 @@
 ---
 name: bug-hunt
-description: "Caută activ bug-uri reproductibile și regresii în frontend, backend, API și fluxuri: cazuri-limită, stare, validări, erori. Nu modifică codul."
-disable-model-invocation: true
-disallowed-tools: Edit
+description: "Caută activ bug-uri reproductibile și regresii în frontend, backend, API și fluxuri: cazuri-limită, stare, validări, erori. Nu modifică codul. Pornește doar din /site sau la cererea mea."
 ---
 
 # /bug-hunt

@@ -1,7 +1,6 @@
 ---
 name: backend-audit
 description: "Verifică backendul: endpointuri, validare, acces între conturi, RLS, migrări, teste. Raport cu STATUS. Nu modifică codul."
-disallowed-tools: Edit
 ---
 
 # /backend-audit
@@ -23,7 +22,8 @@ disallowed-tools: Edit
  6. **Next.js:** cheamă fiecare Server Action direct, prin POST, fără sesiune și cu sesiunea altui utilizator. Verificarea din pagină sau din `proxy.ts` nu e o apărare.
  7. **Webhooks:** semnătură greșită (400), același eveniment de două ori și două livrări simultane: un singur efect.
  8. **RLS** (Supabase): pornit pe fiecare tabel din schemele expuse, cu politici testate cu două conturi. `npx supabase db advisors --local` nu are erori. Codul care folosește o conexiune directă trece peste RLS, deci verifică proprietarul în fiecare interogare.
- 9. Lista endpoint-urilor din cod comparată cu cea din design: endpoint-uri lipsă sau nedocumentate.
+ 9. **Reguli Firebase** (Firestore și Storage): testele de reguli trec pe emulator, cu două conturi și un vizitator, la citire, listare, creare, modificare și ștergere. Evaluezi regulile cu lista din skill-ul `firebase` (`firebase-security-rules-auditor`); scor 1 sau 2 înseamnă cel puțin High. Admin SDK trece peste reguli, deci verifici proprietarul în fiecare acces de pe server.
+ 10. Lista endpoint-urilor din cod comparată cu cea din design: endpoint-uri lipsă sau nedocumentate.
 
  ## Reguli
 - Auditul nu modifică niciun fișier al proiectului. Singurul fișier scris este raportul.

@@ -1,6 +1,6 @@
 # FullStackWebDev
 
-Un set de 111 skilluri pentru Claude Code, cu care construiești un site complet: plan, design, frontend cu animații și 3D, backend, teste, securitate, lansare. Totul e explicat în română, pentru cineva care pornește de la zero.
+Un set de 112 skilluri pentru Claude Code, cu care construiești un site complet: plan, design, frontend cu animații și 3D, backend, teste, securitate, lansare. Totul e explicat în română, pentru cineva care pornește de la zero.
 
 **Nu ai mai făcut niciodată un site? Începe cu [GHID.md](GHID.md).**
 
@@ -9,7 +9,7 @@ Un set de 111 skilluri pentru Claude Code, cu care construiești un site complet
 Un fișier cu instrucțiuni și exemple pe care Claude Code îl citește când are nevoie. Îl chemi scriind `/` și numele lui, de exemplu `/site`. O parte pornesc și singure, când subiectul se potrivește.
 
 - **42 sunt scrise sau adaptate aici**, în folderul [`skills/`](skills/).
-- **69 sunt scrise de alții** și se descarcă de la autorii lor, la o versiune fixată și verificată. Lista, autorii și licențele: [THIRD_PARTY.md](THIRD_PARTY.md).
+- **70 sunt scrise de alții** și se descarcă de la autorii lor, la o versiune fixată și verificată. Lista, autorii și licențele: [THIRD_PARTY.md](THIRD_PARTY.md).
 - **9 sunt opționale** (jocuri, Web3, extensii de browser și altele) și se instalează doar dacă le ceri.
 
 ## Instalare
@@ -58,7 +58,7 @@ Deschizi terminalul în folderul site-ului, pornești `claude`, apoi scrii:
 /site vreau un site de prezentare pentru o cafenea, cu meniu și rezervări
 ```
 
-`/site` te trece prin opt blocuri și se oprește după fiecare, ca să hotărăști tu:
+`/site` te trece prin opt blocuri și se oprește după fiecare, ca să hotărăști tu. Skillurile și auditurile le pornește singur. În blocul de backend se oprește și înainte de cod, ca să aprobi designul. Tu scrii doar comenzile care atacă aplicația sau schimbă mult cod, de exemplu `/pentest` și `/refactor`.
 
 ```mermaid
 flowchart LR
@@ -91,7 +91,7 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 | Cerințe | `/spec-driven-development` | `project-analysis`, `feature-completeness-audit` | Markdown în docs/ | [primul-site](tutoriale/primul-site.md) |
 | Cercetare utilizatori și concurență | `/customer-research` | `competitor-profiling` | WebFetch, surse publice | [primul-site](tutoriale/primul-site.md) |
 | Arhitectură | `/planificare` | `backend-design` | Mermaid, ADR | [primul-site](tutoriale/primul-site.md) |
-| Alegerea stack-ului | `/planificare` | – | Next.js 16 + TypeScript + Tailwind + Supabase | [primul-site](tutoriale/primul-site.md) |
+| Alegerea stack-ului | `/planificare` | `supabase`, `firebase` | Next.js 16 + TypeScript + Tailwind + Supabase sau Firebase | [primul-site](tutoriale/primul-site.md) |
 | Estimare | `/planificare` | – | estimare pe trei valori | [primul-site](tutoriale/primul-site.md) |
 
 ### 2. Design
@@ -129,10 +129,10 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 | Logică server | `/backend-nextjs` | `backend-build`, `backend-audit` | Server Actions, Route Handlers | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | API REST | `/api-and-interface-design` | `backend-nextjs` | Route Handlers, OpenAPI | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | API GraphQL | `/graphql-schema` (opțional) | – | schemă GraphQL | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
-| Autentificare | `/supabase` | `backend-nextjs` | Supabase Auth | [autentificare-si-plati](tutoriale/autentificare-si-plati.md) |
-| Autorizare | `/backend-nextjs` | `supabase`, `backend-audit` | verificare pe server + RLS | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
-| Fișiere și media | `/supabase` | – | Supabase Storage | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
-| Timp real | `/supabase` | `backend-nextjs` | Supabase Realtime | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
+| Autentificare | `/supabase` | `backend-nextjs`, `firebase` | Supabase Auth sau Firebase Auth | [autentificare-si-plati](tutoriale/autentificare-si-plati.md) |
+| Autorizare | `/backend-nextjs` | `supabase`, `backend-audit`, `firebase` | verificare pe server + RLS sau reguli Firebase | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
+| Fișiere și media | `/supabase` | `firebase` | Supabase Storage sau Firebase Storage | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
+| Timp real | `/supabase` | `backend-nextjs`, `firebase` | Supabase Realtime sau Firestore | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | Joburi în fundal | `/backend-nextjs` | – | `after()`, Supabase Cron + Queues | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | Emailuri și notificări | `/resend` | `react-email`, `email-best-practices`, `pwa` | Resend, React Email | [autentificare-si-plati](tutoriale/autentificare-si-plati.md) |
 | Căutare | `/backend-nextjs` | – | Postgres full-text, pg_trgm | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
@@ -142,7 +142,7 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 | Element | Skill | Ajută și | Unealta | Tutorial |
 |---|---|---|---|---|
 | Modelare | `/design-postgres-tables` | – | Postgres | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
-| SQL și NoSQL | `/supabase-postgres-best-practices` | `design-postgres-tables` | Postgres, jsonb | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
+| SQL și NoSQL | `/supabase-postgres-best-practices` | `design-postgres-tables`, `firebase` | Postgres, jsonb; Firestore | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | Migrări | `/postgres-database-migration` | – | Drizzle Kit sau migrări Supabase | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | Optimizare | `/supabase-postgres-best-practices` | – | EXPLAIN, indexuri | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | Caching | `/backend-nextjs` | `next-cache-components-optimizer` | cache Next.js, Upstash Redis | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
@@ -158,7 +158,7 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 | API-uri externe | `/backend-nextjs` | – | fetch cu timp limită și reîncercare | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 | Webhooks | `/backend-nextjs` | `stripe-best-practices` | semnătură, idempotență | [autentificare-si-plati](tutoriale/autentificare-si-plati.md) |
 | Hărți | `/maplibre` | – | MapLibre GL, OpenFreeMap | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
-| Social login | `/supabase` | `backend-nextjs` | Supabase Auth (Google, GitHub) | [autentificare-si-plati](tutoriale/autentificare-si-plati.md) |
+| Social login | `/supabase` | `backend-nextjs`, `firebase` | Supabase Auth sau Firebase Auth (Google, GitHub) | [autentificare-si-plati](tutoriale/autentificare-si-plati.md) |
 | Funcții AI | `/ai-sdk` | – | AI SDK | [backend-si-baza-de-date](tutoriale/backend-si-baza-de-date.md) |
 
 ### 7. Calitate
@@ -189,7 +189,7 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 
 | Element | Skill | Ajută și | Unealta | Tutorial |
 |---|---|---|---|---|
-| Hosting | `/hosting-domenii` | `cloudflare` | Vercel Hobby (necomercial), Cloudflare Workers (comercial, static) | [publicare-si-domeniu](tutoriale/publicare-si-domeniu.md) |
+| Hosting | `/hosting-domenii` | `cloudflare`, `firebase` | Vercel Hobby (necomercial), Cloudflare Workers (comercial, static) | [publicare-si-domeniu](tutoriale/publicare-si-domeniu.md) |
 | Domenii și DNS | `/hosting-domenii` | – | Cloudflare DNS | [publicare-si-domeniu](tutoriale/publicare-si-domeniu.md) |
 | Docker | `/docker` | – | Docker, Compose | [publicare-si-domeniu](tutoriale/publicare-si-domeniu.md) |
 | CI/CD | `/ci-cd-and-automation` | – | GitHub Actions | [publicare-si-domeniu](tutoriale/publicare-si-domeniu.md) |
@@ -267,7 +267,8 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 - Auditurile găsesc multe probleme, nu pe toate. „Nicio problemă găsită” nu înseamnă „sigur”.
 - Textele legale făcute cu `/legal-ro` sunt ciorne. Le verifică un avocat.
 - Skillurile externe pot rula comenzi în proiectul tău. Claude Code cere voie înainte; citește ce aprobi.
-- Unelte și servicii externe (Supabase, Vercel, Stripe) au conturi, limite și prețuri proprii.
+- Pentru date și conturi, `/planificare` alege între Supabase și Firebase după proiect, iar tu confirmi.
+- Unelte și servicii externe (Supabase, Firebase, Vercel, Stripe) au conturi, limite și prețuri proprii.
 
 ## Pentru cine modifică stackul
 

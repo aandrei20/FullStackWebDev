@@ -43,15 +43,25 @@ for (const [f, t] of text) {
   for (const [, n] of t.matchAll(/(?:`|^)\/([a-z][a-z0-9-]+)(?=[ `\r\n])/gm)) cere(nume.has(n) || incorporate.has(n), `${f}: comandă necunoscută /${n}`);
 }
 
+// 3b. /site: ce pornește singur poate fi pornit de model și nu blochează Edit pentru pașii următori; ce scrie omul rămâne manual
+const site = text.get("skills/14-proces/site/SKILL.md");
+const antet = (n) => { const s = lock.skilluri.find((s) => s.nume === n); return s?.cale ? text.get(`${s.cale}/SKILL.md`).split(/^---$/m)[1] : ""; };
+const manuale = new Set([...site.matchAll(/✋ `\/([a-z0-9-]+)`/g)].map((m) => m[1]).concat("pentest", "refactor"));
+const automate = new Set([...site.matchAll(/▶ `([a-z0-9-]+)`/g)].map((m) => m[1]));
+for (const n of ["backend-design", "backend-build", "write-tests", "e2e-testing", "bug-hunt", "documentation"]) cere(automate.has(n), `/site nu pornește singur ${n}`);
+for (const n of manuale) cere(/^disable-model-invocation: true$/m.test(antet(n)), `${n}: trebuie să rămână manual (disable-model-invocation: true)`);
+for (const [, n] of site.matchAll(/`([a-z][a-z0-9-]+)`/g)) if (nume.has(n) && !manuale.has(n)) cere(!/^(disable-model-invocation: true|disallowed-tools:.*)$/m.test(antet(n)), `${n}: /site îl cheamă, dar antetul îl oprește sau blochează unelte pentru restul turei`);
+
 // 4. legături locale. La skillurile compuse, ghidurile apar abia la instalare: le verificăm față de lock
 const compuse = new Map(lock.skilluri.filter((s) => s.sablon).map((s) => [s.sablon, new Set([
   ...(s.comasate || []).map((c) => `references/${path.posix.basename(c)}/ghid.md`),
   ...(s.operatii || []).filter((o) => o.op === "cuprins").map((o) => o.fisier)])]));
+const dinCompus = (c) => [...compuse].some(([s, x]) => c.startsWith(`${s}/`) && x.has(c.slice(s.length + 1)));
 for (const p of md) {
   const f = rel(p); const t = text.get(f).replace(/```[\s\S]*?```/g, "");
   for (const [, l] of t.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
     if (/^[a-z]+:|^[<$]/i.test(l)) continue;
-    cere(fs.existsSync(path.join(path.dirname(p), l)) || compuse.get(path.posix.dirname(f))?.has(l), `${f}: legătură ruptă ${l}`);
+    cere(fs.existsSync(path.join(path.dirname(p), l)) || dinCompus(path.posix.join(path.posix.dirname(f), l)), `${f}: legătură ruptă ${l}`);
   }
 }
 
