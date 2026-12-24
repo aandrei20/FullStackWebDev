@@ -36,11 +36,13 @@ Fiecare comandă pornește ca proces separat, prin Bash, cu o listă de comenzi 
 
 ```bash
 mkdir -p docs/audit/run-block-logs
-claude -p "/frontend-audit" --permission-mode acceptEdits --output-format text \
+printf '%s' '/frontend-audit' | claude -p --permission-mode acceptEdits --output-format text \
   --allowedTools "Read,Glob,Grep,Write,Edit,Skill,Bash(npm ci),Bash(npm --version),Bash(npm run *),Bash(npm test *),Bash(npm audit *),Bash(npm ls *),Bash(npx tsc *),Bash(npx eslint *),Bash(npx playwright *),Bash(npx playwright-cli *),Bash(npx vitest *),Bash(npx lighthouse *),Bash(npx knip *),Bash(curl http://localhost*),Bash(curl -s http://localhost*),Bash(semgrep scan *),Bash(osv-scanner scan *),Bash(betterleaks git . --validate=false --analyze=false --redact *),Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git rev-parse *),Bash(ls *),Bash(mkdir -p docs/*),Bash(mkdir -p .security/*)" \
   --disallowedTools "Bash(git push *),Bash(git reset *),Bash(git commit *),Bash(rm -rf *),Bash(npx supabase db push *),Bash(npx supabase link *),Bash(npx supabase * --linked*)" \
   > docs/audit/run-block-logs/2026-01-31-frontend-frontend-audit-1.log 2>&1
 ```
+
+Comanda intră prin `printf … | claude -p`, nu ca argument: pe Windows, Git Bash transformă un argument care începe cu `/` în cale (`C:/Program Files/Git/frontend-audit`) și auditul nu mai pornește.
 
 La lista de bază adaugi doar ce cere blocul:
 
