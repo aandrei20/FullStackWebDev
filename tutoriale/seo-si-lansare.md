@@ -83,7 +83,7 @@ Primești un plan de marketing cu zile și mesaje. Lansezi marți sau miercuri d
 |---|---|
 | „Discovered, currently not indexed” | aștepți; adaugi legături spre pagină din restul site-ului |
 | imaginea greșită la distribuirea pe Facebook | https://developers.facebook.com/tools/debug → **Scrape Again** |
-| scor Lighthouse diferit la fiecare rulare | normal; rulezi de trei ori și iei valoarea din mijloc |
+| scor Lighthouse diferit la fiecare rulare | normal; rulezi de cinci ori și iei valoarea din mijloc |
 | zero vizite în Umami | blocantul de reclame te exclude pe tine; încerci de pe telefon |
 
 Mai departe: [Legal](legal.md) și [Mentenanță](mentenanta.md).

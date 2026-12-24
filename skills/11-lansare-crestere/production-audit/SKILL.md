@@ -11,18 +11,20 @@ description: "Verdict final înainte de lansare: reverifică build, teste, scan�
  1. **Rapoartele** din `docs/audit/`:
     - Stabilești ce blocuri se aplică. Un bloc sărit cu motiv în `docs/site.md` (de exemplu backend, la un site fără formulare și conturi) **nu** e o constatare. Verifici în cod că motivul e adevărat.
     - La blocurile care se aplică, un raport lipsă, `FAIL` sau `INCOMPLET` este High.
-    - Vechimea: un raport e depășit doar dacă s-a schimbat cod după el: `git diff --name-only <Commit> -- . ":(exclude)docs" ":(exclude)*.md"` arată fișiere sau `git status --short` arată fișiere noi, necomise. Un raport cu „fără git” sau cu un commit care nu mai există e depășit, pentru că nu ai cu ce compara. Commiturile care ating doar documentația nu contează.
+    - Vechimea: un raport e depășit doar dacă s-a schimbat cod după el: `git diff --name-only <Commit> -- . ":(exclude)docs" ":(exclude)*.md"` arată fișiere sau `git status --short` arată fișiere noi, necomise. Un raport cu un commit care nu mai există e depășit, pentru că nu ai cu ce compara. Commiturile care ating doar documentația nu contează.
+    - **Fără Git:** rulezi `node ~/.claude/skills/production-audit/scripts/amprenta.mjs` din folderul proiectului. Un raport e la zi doar dacă are aceeași amprentă; orice diferență, sau „fără git” fără amprentă, înseamnă raport depășit. Citești și lista „Sărite”: dacă lipsește de acolo cod al aplicației, spui asta în raport. Fără Git nu există istoric, deci nici cale de întoarcere: treci asta ca Medium la „Operare” și recomanzi `git init`.
     - La un raport depășit, rulezi din nou auditul acela acum (cele care nu modifică nimic pot porni de aici) sau, dacă fișierele schimbate țin de ele: pe `/pentest` îmi ceri mereu să îl pornesc eu; pe `/write-tests`, `/e2e-testing` și `/bug-hunt` le pornești tu când auditul rulează din `/site`, altfel îmi ceri să le pornesc eu. Rămâne High doar ce nu a fost reverificat.
  2. **Reverificare proaspătă**, pe codul curent:
     - instalare curată din lockfile (`npm ci` sau echivalent), build de producție, lint, verificare de tipuri;
     - toate testele, inclusiv e2e;
     - `npm audit --omit=dev` (sau echivalent) și `osv-scanner scan source -r .`;
-    - `betterleaks git . --validate=false --analyze=false --redact --silent`, pe tot istoricul;
-    - Lighthouse pe build-ul de producție, pe paginile principale.
- 3. **Configurare de producție**: fără moduri de depanare activate, fără endpoint-uri de test, CORS restrictiv, HTTPS și HSTS planificate, cookie-uri securizate, variabile de mediu documentate și fără valori implicite nesigure, pagini 404 și 500 proprii, erori fără detalii interne.
- 4. **Operare**: logging existent și fără date sensibile; strategie de backup și de restaurare a bazei de date (dacă nu există dovezi că a fost definită și testată, marchează INCOMPLET); plan de migrări și de revenire (rollback); configurația de deployment există și este documentată; monitorizare sau cel puțin alertare pe erori. Cerințe: skill-urile `operare` și `operare-date`.
- 5. **Date personale**: dacă aplicația colectează date personale, verifică existența politicii de confidențialitate și a consimțământului pentru cookie-uri unde e cazul. În textele legale nu există marcaje `[DE COMPLETAT]` sau `[DE VERIFICAT]` (skill-ul `legal-ro`). Aceasta e o listă de verificare tehnică, nu consultanță juridică.
- 6. Clasifică problemele: Blocker, Critical, High, Medium, Low.
+    - `betterleaks git . --validate=false --analyze=false --redact --silent`, pe tot istoricul (fără Git: comanda pentru folder din `security-audit`);
+    - Lighthouse pe build-ul de producție, pe paginile principale, cu 5 rulări și mediana, ca în `performance-audit`.
+ 3. **Aprobări lipsă**: dacă `docs/backend/design.md` nu începe cu `APROBAT: da` sau `docs/site.md` are decizii luate în modul nesupravegheat pe care utilizatorul nu le-a confirmat, le enumeri și treci fiecare ca High: publicarea le așteaptă.
+ 4. **Configurare de producție**: fără moduri de depanare activate, fără endpoint-uri de test, CORS restrictiv, HTTPS și HSTS planificate, cookie-uri securizate, variabile de mediu documentate și fără valori implicite nesigure, pagini 404 și 500 proprii, erori fără detalii interne.
+ 5. **Operare**: logging existent și fără date sensibile; strategie de backup și de restaurare a bazei de date (dacă nu există dovezi că a fost definită și testată, marchează INCOMPLET); plan de migrări și de revenire (rollback); configurația de deployment există și este documentată; monitorizare sau cel puțin alertare pe erori. Cerințe: skill-urile `operare` și `operare-date`.
+ 6. **Date personale**: dacă aplicația colectează date personale, verifică existența politicii de confidențialitate și a consimțământului pentru cookie-uri unde e cazul. În textele legale nu există marcaje `[DE COMPLETAT]` sau `[DE VERIFICAT]` (skill-ul `legal-ro`). Aceasta e o listă de verificare tehnică, nu consultanță juridică.
+ 7. Clasifică problemele: Blocker, Critical, High, Medium, Low.
 
  ## Verdict
  Scrie la început una dintre variantele:
@@ -43,7 +45,7 @@ Scrie raportul în `docs/audit/release/production-audit.md` (creează folderul d
 
 ```
 STATUS: PASS | FAIL | INCOMPLET
-Commit: <rezultatul `git rev-parse --short HEAD`, sau "fără git">
+Commit: <rezultatul `git rev-parse --short HEAD`; fără Git, rândul dat de `node ~/.claude/skills/production-audit/scripts/amprenta.mjs`>
 Data: <data de azi>
 Probleme deschise: Blocker N | Critical N | High N | Medium N | Low N
 Dovezi: <comenzile rulate și rezultatul fiecăreia, pe scurt>

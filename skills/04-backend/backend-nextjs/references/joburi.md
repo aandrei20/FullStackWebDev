@@ -69,7 +69,7 @@ export async function POST(req: Request) {
       await db.execute(sql`select pgmq.archive('emailuri', ${id}::bigint)`);
       facute++;
     } catch (e) {
-      console.error("job de reîncercat", { id, eroare: e instanceof Error ? e.message : "necunoscută" });
+      console.error("job de reîncercat", { id, eroare: pentruLog(e) }); // lib/jurnal.ts, din SKILL.md: mesajul poate conține date personale
     }
   }
   return Response.json({ facute });

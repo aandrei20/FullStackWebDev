@@ -36,7 +36,7 @@ Scrie raportul în `docs/audit/release/seo-audit.md` (creează folderul dacă nu
 
 ```
 STATUS: PASS | FAIL | INCOMPLET
-Commit: <rezultatul `git rev-parse --short HEAD`, sau "fără git">
+Commit: <rezultatul `git rev-parse --short HEAD`; fără Git, rândul dat de `node ~/.claude/skills/production-audit/scripts/amprenta.mjs`>
 Data: <data de azi>
 Probleme deschise: Blocker N | Critical N | High N | Medium N | Low N
 Dovezi: <comenzile rulate și rezultatul fiecăreia, pe scurt>

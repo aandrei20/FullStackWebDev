@@ -104,6 +104,7 @@ Propunerile se confirmă pe un telefon real, nu pe laptop.
 - **Decodoarele** Draco și Basis, fonturile 3D și fișierul `.wasm` de la dotLottie stau pe domeniul tău, nu pe un CDN: viteză și GDPR.
 - **Buclele se opresc** în afara ecranului și în tab ascuns: `useVizibil` din `nivel.ts`.
 - **Posterul e elementul LCP**, iar canvasul apare peste el după primul cadru.
+- **Verificarea plăcii grafice și scena pornesc la primul gest** (mișcare de mouse, atingere, derulare, tastă) sau după 6 secunde, nu la încărcare și nu când browserul e „liber”: pe un telefon simulat, verificarea singură a blocat pagina între 0,5 și 1,6 secunde. Fac asta `usePrimulGest` și `useNivel(acum)` din `nivel.ts`.
 
 ## 6. Mișcare redusă și accesibilitate, mereu
 
@@ -134,8 +135,9 @@ GSAP are licență proprie, gratuită și comercial. Demonstrațiile Codrops sun
 2. Consola e goală pe fiecare pagină cu mișcare.
 3. **Te uiți la capturi**, nu doar la teste verzi: o scenă neagră trece de orice test care verifică dacă există un canvas.
 4. Mișcare redusă pornită: conținut complet, nimic nu se mișcă singur.
-5. Chrome, Performance, „4x slowdown” și un telefon real: derularea rămâne fluidă.
-6. Intri și ieși de cinci ori din pagină: `ScrollTrigger.getAll().length` și `renderer.info.memory` nu cresc.
-7. La final, `review-animations`.
+5. Până la primul gest, în Performance nu apare niciun context WebGL și pachetul scenei nu e cerut din rețea.
+6. Chrome, Performance, „4x slowdown” și un telefon real: derularea rămâne fluidă.
+7. Intri și ieși de cinci ori din pagină: `ScrollTrigger.getAll().length` și `renderer.info.memory` nu cresc.
+8. La final, `review-animations`.
 
 Documentație: https://r3f.docs.pmnd.rs/advanced/scaling-performance · https://r3f.docs.pmnd.rs/advanced/pitfalls · https://gsap.com/docs/v3/Plugins/ScrollTrigger/ · https://motion.dev/docs/react-accessibility · https://react.dev/reference/react/ViewTransition · https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html

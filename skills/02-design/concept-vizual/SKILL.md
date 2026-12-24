@@ -67,7 +67,7 @@ Treci prin listă și rescrii ce pică:
 - [ ] Evită combinațiile care se văd peste tot: degradeu mov-albastru, carduri identice cu iconiță, sticlă mată peste tot, fundal crem cu serife și accent teracotă, fundal negru cu un singur neon? Oricare e permisă dacă vine din subiect, iar motivul e scris.
 - [ ] Funcționează pe un telefon de 360 px, fără hover?
 - [ ] Mesajul principal se înțelege cu mișcarea și imaginile oprite?
-- [ ] Imaginile există sau știm cine le face? Fără poze inventate cu „echipa” sau clienți.
+- [ ] Imaginile există sau știm cine le face? Fără poze inventate cu „echipa” sau clienți. De unde iei poze, sunete și modele libere și cum notezi licența: [references/resurse-libere.md](references/resurse-libere.md).
 
 ## Ce scrii
 

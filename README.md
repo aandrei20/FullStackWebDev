@@ -58,7 +58,7 @@ Deschizi terminalul în folderul site-ului, pornești `claude`, apoi scrii:
 /site vreau un site de prezentare pentru o cafenea, cu meniu și rezervări
 ```
 
-`/site` te trece prin opt blocuri și se oprește după fiecare, ca să hotărăști tu. Skillurile și auditurile le pornește singur. În blocul de backend se oprește și înainte de cod, ca să aprobi designul. Tu scrii doar comenzile care atacă aplicația sau schimbă mult cod, de exemplu `/pentest` și `/refactor`.
+`/site` te trece prin opt blocuri și se oprește după fiecare, ca să hotărăști tu. Skillurile și auditurile le pornește singur. În blocul de backend se oprește și înainte de cod, ca să aprobi designul. Dacă vrei să lucreze fără întrebări, îi ceri explicit [modul nesupravegheat](GHID.md#fără-întrebări-modul-nesupravegheat). Tu scrii doar comenzile care atacă aplicația sau schimbă mult cod, de exemplu `/pentest` și `/refactor`.
 
 ```mermaid
 flowchart LR

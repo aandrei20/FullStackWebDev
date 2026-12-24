@@ -35,7 +35,7 @@ Dacă `$ARGUMENTS` e un bloc, arată doar acel bloc. Nu modifica fișiere și nu
 
 ## Trei moduri de lucru
 
-- **Site nou, ghidat:** `/site` trece prin planificare, design, construcție, audit și lansare. Pornește singur `backend-design`, `backend-build`, `write-tests`, `e2e-testing`, `bug-hunt` și `documentation`; se oprește la aprobarea designului de backend și după fiecare bloc.
+- **Site nou, ghidat:** `/site` trece prin planificare, design, construcție, audit și lansare. Pornește singur `backend-design`, `backend-build`, `write-tests`, `e2e-testing`, `bug-hunt` și `documentation`; se oprește la aprobarea designului de backend și după fiecare bloc. Fără opriri doar dacă ceri explicit „mod nesupravegheat”; plățile, ștergerile, publicarea și testele de atac cer și atunci confirmarea ta.
 - **Manual:** rulezi tu fiecare comandă din tabel, preferabil auditul într-o sesiune nouă.
 - **Automat, pe bloc:** `/run-block <bloc>` face audit, reparare și audit din nou, cel mult 3 cicluri. Se oprește la aprobarea arhitecturii și nu rulează `/pentest`.
 
@@ -44,4 +44,4 @@ Dacă `$ARGUMENTS` e un bloc, arată doar acel bloc. Nu modifica fișiere și nu
 - Treci la blocul următor doar cu PASS. La FAIL: repararea blocului, apoi auditul din nou.
 - La INCOMPLET: rezolvi ce a lipsit, de obicei o unealtă, și reiei auditul.
 - Cel mult 3 cicluri. Dacă rămân probleme High, cauza e de design: oprește-te și discutăm.
-- Dacă s-a schimbat cod după raport (`git diff --name-only <Commit> -- . ":(exclude)docs" ":(exclude)*.md"`, plus fișierele noi din `git status --short`), recomandă reluarea. Commiturile cu documentație nu contează.
+- Dacă s-a schimbat cod după raport (`git diff --name-only <Commit> -- . ":(exclude)docs" ":(exclude)*.md"`, plus fișierele noi din `git status --short`; fără Git, altă amprentă la `node ~/.claude/skills/production-audit/scripts/amprenta.mjs`), recomandă reluarea. Commiturile cu documentație nu contează.

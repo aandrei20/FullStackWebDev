@@ -83,6 +83,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { anuleaza } from "@/date/comenzi";
 import { utilizatorCurent } from "@/date/sesiune";
+import { pentruLog } from "@/lib/jurnal";
 
 export type Rezultat = { ok: true } | { ok: false; mesaj: string };
 
@@ -94,11 +95,22 @@ export async function anuleazaComanda(idBrut: unknown): Promise<Rezultat> {
   try {
     if (!(await anuleaza(u, id.data))) return { ok: false, mesaj: "Comanda nu mai poate fi anulată." };
   } catch (e) {
-    console.error("anuleazaComanda", { comanda: id.data, eroare: e instanceof Error ? e.message : "necunoscută" });
+    console.error("anuleazaComanda", { comanda: id.data, eroare: pentruLog(e) });
     return { ok: false, mesaj: "Ceva nu a mers. Încearcă din nou." };
   }
   revalidatePath("/comenzi");
   return { ok: true };
+}
+```
+
+`lib/jurnal.ts`
+
+```ts
+/** Mesajul unei erori Drizzle cuprinde interogarea și valorile trimise: nume, email, telefon. În log ajung doar numele și codul. */
+export function pentruLog(e: unknown) {
+  if (!(e instanceof Error)) return "necunoscută";
+  const cod = (e as { code?: unknown }).code ?? (e.cause as { code?: unknown } | undefined)?.code;
+  return typeof cod === "string" ? `${e.name} ${cod}` : e.name;
 }
 ```
 
@@ -108,7 +120,7 @@ export async function anuleazaComanda(idBrut: unknown): Promise<Rezultat> {
 2. **Tot accesul la date** trece prin fișiere cu `import "server-only"`. Componentele nu importă `db`.
 3. **Secretele se citesc într-un singur loc**, validate la pornire. `NEXT_PUBLIC_` doar pentru ce poate vedea oricine.
 4. **Preț, rol, id de utilizator, reducere:** nu le iei niciodată din ce trimite browserul.
-5. **Erorile** au un singur format, fără detalii interne. În loguri nu intră parole, tokenuri, emailuri.
+5. **Erorile** au un singur format, fără detalii interne. În loguri nu intră parole, tokenuri, emailuri, nici `e.message` de la baza de date: conține valorile trimise. Nici erorile lăsate să treacă mai sus: pe acelea le scrie Next.js în log, cu tot cu mesaj.
 6. **Limitare de cereri** la login, formulare publice, trimitere de email și orice costă bani: `upstash-ratelimit-js`.
 7. **Banii sunt numere întregi**, în bani, nu în lei cu virgulă.
 
@@ -144,6 +156,10 @@ export const env = z.object({
 - **Exemplul Drizzle și Supabase cu `sql.raw`** pune conținutul tokenului direct în SQL. Tokenul poate conține text ales de utilizator. Folosești parametri.
 - **Poolerul în mod tranzacție** (portul 6543) cere `postgres(url, { prepare: false })`.
 - **`redirect()` într-un `try`** e prins de `catch`: îl chemi după bloc.
+- **`useActionState` pierde formularul când cade rețeaua:** cererea întreruptă aruncă o eroare și toată pagina e înlocuită. Soluția e în `stare-si-formulare`, „Când cade internetul”.
+- **Safari ignoră un cookie `Secure` pe `http://localhost`**, deci loginul local pare stricat. `secure` se oprește doar pentru `localhost`, calculat din adresa site-ului; pe orice altă adresă rămâne `true`, iar aplicația refuză să pornească dacă adresa publică nu e `https`.
+- **Serverul local se leagă de `localhost`** (`next dev -H localhost -p 3000`), pe portul din adresa site-ului. Altfel ascultă pe toată rețeaua, iar linkurile din emailuri și verificarea originii duc în altă parte.
+- **next-intl cu `127.0.0.1`** dă buclă de redirecționări când serverul e legat de `localhost`: în teste și linkuri folosești același nume peste tot.
 - **Emailurile implicite din Supabase Auth** sunt câteva pe oră, doar către echipă. Înainte de lansare pui SMTP propriu, vezi `resend`.
 
 ## Verificare

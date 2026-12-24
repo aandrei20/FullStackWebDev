@@ -138,6 +138,16 @@ Claude pornește singur ce ține de fiecare bloc, inclusiv `backend-design`, `ba
 
 Câteva comenzi le scrii tu: `/pentest` (atacă aplicația), `/refactor`, `/frontend-fix` și `/security-fix` (schimbă mult cod). Claude îți spune când e rândul lor.
 
+### Fără întrebări: modul nesupravegheat
+
+Dacă vrei să pleci de la calculator, adaugi la cerere: **„lucrează în modul nesupravegheat, fără întrebări”**. Pornește doar cu cuvintele tale și doar pentru conversația curentă.
+
+- **Ce se schimbă:** Claude alege singur varianta recomandată, continuă de la un bloc la altul și notează fiecare decizie în `docs/site.md`, ca să o poți schimba.
+- **Ce te întreabă și atunci:** plăți și conturi noi, ștergeri, publicare (inclusiv `git push`) și teste de atac.
+- **Ce rămâne la fel:** toate testele și auditurile. Designul de backend rămâne notat `APROBAT: nu` până îl citești, iar publicarea așteaptă confirmarea ta.
+
+`/site` se scrie de mână la începutul mesajului. Dacă lipești un text care conține `/site`, comanda nu pornește: e o protecție, ca un text luat de altundeva să nu poată porni nimic în locul tău.
+
 **Dacă ai nevoie de conturi sau de date salvate**, planul alege între **Supabase** și **Firebase** și îți spune de ce. Dacă ai deja cont la unul dintre ele, spune asta de la început.
 
 ## Pasul 7. Vezi site-ul pe calculatorul tău

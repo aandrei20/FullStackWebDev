@@ -24,3 +24,5 @@ Proiectează backend-ul și baza de date. **Nu scrie cod și nu modifica niciun 
 ## Ieșire
 Scrie documentul în `docs/backend/design.md`. Prima linie: `APROBAT: nu`.
 La final spune-mi clar că aștept aprobarea și că nu am implementat nimic. Nu continua cu implementarea, nici dacă skill-ul a fost pornit din `/site`. Linia `APROBAT:` o schimbă doar `/backend-build`, după răspunsul meu.
+
+**Excepție:** dacă am cerut explicit, în conversația curentă, să lucrezi fără întrebări, nu aștepți: urmezi „Modul nesupravegheat” din `/site`, iar la întrebările deschise alegi varianta cea mai prudentă și o notezi.

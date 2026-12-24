@@ -8,8 +8,8 @@ description: "Audit de performanță pe build de producție: Lighthouse, Core We
  Măsoară performanța. Nu modifica nimic în afară de raport.
 
  ## Pași
- 1. Construiește și pornește aplicația în modul **producție** (nu serverul de dezvoltare), apoi rulează Lighthouse (`npx lighthouse <URL> --output=json --output-path=<fișier>`), o dată pe profilul mobil (implicit) și o dată cu `--preset=desktop`, pe paginile principale. Dacă Lighthouse sau Chrome lipsesc, STATUS este INCOMPLET.
- 2. Notează: LCP, CLS, TBT (în laborator, în locul INP), FCP, Speed Index. Praguri „bune" pentru Core Web Vitals: LCP până la 2,5 s, INP până la 200 ms, CLS până la 0,1. O metrică în zona „slabă" este High; în „necesită îmbunătățiri" este Medium.
+ 1. Construiește și pornește aplicația în modul **producție** (nu serverul de dezvoltare), apoi rulează Lighthouse (`npx lighthouse <URL> --output=json --output-path=<fișier>`), pe profilul mobil (implicit) și cu `--preset=desktop`, pe paginile principale. **Câte 5 rulări pentru fiecare pagină și profil, una după alta**, fără alt program greu pornit: aceeași pagină poate primi 80 la o rulare și 100 la alta. Dacă Lighthouse sau Chrome lipsesc, STATUS este INCOMPLET.
+ 2. Notează, pentru fiecare metrică, **mediana și intervalul** (cea mai bună și cea mai slabă rulare), niciodată doar cea mai bună: LCP, CLS, TBT (în laborator, în locul INP), FCP, Speed Index. Praguri „bune" pentru Core Web Vitals: LCP până la 2,5 s, INP până la 200 ms, CLS până la 0,1. O mediană în zona „slabă" este High; în „necesită îmbunătățiri" este Medium. Dacă mediana e bună, dar cel puțin 2 din 5 rulări sunt în zona „slabă", problema e Medium, „rezultat instabil", și îi cauți cauza: mediana nu o ascunde.
  3. **Bundle**: dimensiunea JavaScript și CSS încărcate, pachete mari, cod încărcat pe pagini care nu îl folosesc, lipsa împărțirii pe rute.
  4. **Imagini și fonturi**: formate moderne, dimensiuni potrivite, `width`/`height` setate, încărcare leneșă sub pliu, fonturi cu `font-display`, fonturi nefolosite.
  5. **Caching și rețea**: headere de cache pentru resurse statice, compresie, cereri redundante, cereri în cascadă.
@@ -31,7 +31,7 @@ Scrie raportul în `docs/audit/release/performance-audit.md` (creează folderul 
 
 ```
 STATUS: PASS | FAIL | INCOMPLET
-Commit: <rezultatul `git rev-parse --short HEAD`, sau "fără git">
+Commit: <rezultatul `git rev-parse --short HEAD`; fără Git, rândul dat de `node ~/.claude/skills/production-audit/scripts/amprenta.mjs`>
 Data: <data de azi>
 Probleme deschise: Blocker N | Critical N | High N | Medium N | Low N
 Dovezi: <comenzile rulate și rezultatul fiecăreia, pe scurt>

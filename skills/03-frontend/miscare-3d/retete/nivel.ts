@@ -43,11 +43,35 @@ function masoara(): Nivel {
   return nivelMasurat;
 }
 
-/** minim = poster, fără WebGL; redus = scenă simplă; complet = tot. */
-export function useNivel(): Nivel {
+const minim = (): Nivel => "minim";
+/**
+ * minim = poster, fără WebGL; redus = scenă simplă; complet = tot.
+ * Măsurarea deschide un context WebGL: sute de milisecunde pe telefon, cu pagina blocată.
+ * De aceea, până la `acum` nivelul e „minim”. O scenă pornită deja prin 01b îl poate chema fără argument.
+ */
+export function useNivel(acum = true): Nivel {
   const redusa = useMiscareRedusa();
-  const nivel = useSyncExternalStore<Nivel>(() => () => {}, masoara, () => "minim");
+  const nivel = useSyncExternalStore<Nivel>(() => () => {}, acum && !redusa ? masoara : minim, minim);
   return redusa ? "minim" : nivel;
+}
+
+const GESTURI = ["pointermove", "touchstart", "wheel", "keydown", "scroll"] as const;
+/** Devine adevărat la primul gest al omului sau după `rezerva` ms. Atunci se măsoară și se descarcă scena, nu la încărcare. */
+export function usePrimulGest(rezerva = 6000) {
+  const [pornit, setPornit] = useState(false);
+  useEffect(() => {
+    let id = 0;
+    const opreste = () => { window.clearTimeout(id); for (const g of GESTURI) window.removeEventListener(g, laGest); };
+    const peste = (ms: number) => { opreste(); id = window.setTimeout(() => setPornit(true), ms); };
+    const laGest = () => peste(200); // întâi răspunde pagina la gest, apoi vine munca grea
+    if (window.scrollY > 0) peste(0); // pagina a fost redeschisă la mijloc
+    else {
+      for (const g of GESTURI) window.addEventListener(g, laGest, { passive: true });
+      id = window.setTimeout(() => peste(0), rezerva);
+    }
+    return opreste;
+  }, [rezerva]);
+  return pornit;
 }
 
 /** Adevărat cât elementul e pe ecran și tabul e activ. Oprește buclele când nu se văd. */

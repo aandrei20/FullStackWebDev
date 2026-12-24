@@ -17,6 +17,16 @@ npx create-next-app@latest . --yes
 
 `--yes` alege TypeScript, ESLint, Tailwind și App Router. Comanda **refuză** un folder în care găsește fișiere străine, cum ar fi `DESIGN.md`: muți temporar în `docs/` tot ce nu e `docs/`, `.claude/` sau `.git/`, creezi proiectul, apoi pui la loc. `docs/`, `.claude/` și `.git/` nu o deranjează.
 
+Ce verifici imediat după, pentru că `create-next-app` 16.5 alege altfel decât stackul:
+
+| Ce vine | Ce faci |
+|---|---|
+| TypeScript 5 | `npm i -D typescript@^6`, vezi „Versiunea” |
+| `cacheComponents: true` | îl păstrezi doar dacă planul prevede ce intră în cache (`next-cache-components-optimizer`); la pagini care citesc baza la fiecare cerere pui `false` |
+| `AGENTS.md`, refăcut și de `next dev` | dacă nu îl vrei în proiect: `agentRules: false` și `experimental: { agentUpgrade: false }` în `next.config.ts` |
+
+La altă versiune te uiți în `package.json` și `next.config.ts`, nu presupui.
+
 ## TypeScript
 
 ### Versiunea

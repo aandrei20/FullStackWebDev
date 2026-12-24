@@ -3,7 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { useNivel, useVizibil } from "./nivel";
+import { useNivel, usePrimulGest, useVizibil } from "./nivel";
 
 const VERTEX = `uniform float uProgres, uTimp, uPixel; attribute vec3 aImprastiat; attribute float aIntarziere; varying float vLumina;
 void main(){
@@ -60,7 +60,7 @@ function Nor({ numar }: { numar: number }) {
 export default function Particule() {
   const cutie = useRef<HTMLDivElement>(null);
   const vizibil = useVizibil(cutie);
-  const nivel = useNivel();
+  const nivel = useNivel(usePrimulGest());
   return (
     <div ref={cutie} aria-hidden="true" className="h-[70svh]">
       {nivel !== "minim" && <Canvas dpr={[1, 1.5]} frameloop={vizibil ? "always" : "never"} camera={{ position: [0, 0, 5] }}><Nor numar={nivel === "complet" ? 12000 : 3000} /></Canvas>}

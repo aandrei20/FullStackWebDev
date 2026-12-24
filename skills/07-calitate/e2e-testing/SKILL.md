@@ -21,7 +21,9 @@ description: "Teste end-to-end cu Playwright, ca un utilizator real: înregistra
     - dashboard și setările utilizatorului;
     - stări de eroare (server care nu răspunde, resursă inexistentă) și pagina 404.
  5. Scenarii negative pentru fiecare flux important, nu doar calea fericită.
- 6. Rulează suita cu `--repeat-each=3` ca să depistezi instabilitatea. Testele instabile se repară sau se raportează, nu se ignoră.
+ 6. Rulează suita cu `--repeat-each=3` ca să depistezi instabilitatea. Testele instabile se repară sau se raportează, nu se ignoră. Copiile aceluiași test rulează în paralel și se pot încurca între ele: fiecare își face date proprii, cu `testInfo.repeatEachIndex` și `testInfo.parallelIndex` în nume. Dacă totuși rulezi cu `--workers=1`, scrii în raport de ce.
+    - **Data și ora:** testul nu depinde de ziua în care rulează. Alegi momentul din ce oferă aplicația („prima zi liberă”), nu „mâine”, sau fixezi ceasul; încerci și o duminică, o sărbătoare legală și trecerea la ora de vară.
+    - **Blocuri care reîncearcă** (`expect(async () => { … }).toPass()`): fiecare clic dinăuntru are limita lui, `click({ timeout: 1000 })`. Altfel un singur clic blocat consumă tot timpul și blocul nu mai reîncearcă.
  7. Salvează raportul HTML Playwright și referă capturile și traces pentru fiecare eșec în raport.
  8. Un eșec de test este o constatare (aplicație defectă) sau o problemă a testului. Decide care și spune-o. Nu slăbi testul ca să treacă.
 
@@ -37,7 +39,7 @@ Scrie raportul în `docs/audit/testing/e2e-testing.md` (creează folderul dacă 
 
 ```
 STATUS: PASS | FAIL | INCOMPLET
-Commit: <rezultatul `git rev-parse --short HEAD`, sau "fără git">
+Commit: <rezultatul `git rev-parse --short HEAD`; fără Git, rândul dat de `node ~/.claude/skills/production-audit/scripts/amprenta.mjs`>
 Data: <data de azi>
 Probleme deschise: Blocker N | Critical N | High N | Medium N | Low N
 Dovezi: <comenzile rulate și rezultatul fiecăreia, pe scurt>

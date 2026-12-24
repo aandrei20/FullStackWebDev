@@ -64,6 +64,25 @@ export function aplicaOperatii(dir, s) {
       for (; j < l.length; j++) { if (/^\s*```/.test(l[j])) cod = !cod; const h = !cod && /^(#+)\s/.exec(l[j]); if (h && h[1].length <= niv) break; }
       l.splice(i, j - i, ...(op.cu ? [op.cu, ""] : [])); return l.join("\n");
     });
+    else if (op.op === "muta-sectiuni") { // mută secțiuni întregi, neschimbate, într-un fișier de referință; în locul lor rămâne trimiterea
+      const mutate = [];
+      const ancora = (x) => x.trim().toLowerCase().replace(/[`*]/g, "").replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+      editeaza(op.fisier, (t) => {
+        const l = t.split("\n");
+        op.titluri.forEach((titlu, nr) => {
+          const i = l.findIndex((x) => /^#+\s/.test(x) && x.replace(/^#+\s*/, "").trim() === titlu); cere(i >= 0, `lipsește secțiunea „${titlu}”`);
+          const niv = /^#+/.exec(l[i])[0].length; let j = i + 1, cod = false;
+          for (; j < l.length; j++) { if (/^\s*```/.test(l[j])) cod = !cod; const h = !cod && /^(#+)\s/.exec(l[j]); if (h && h[1].length <= niv) break; }
+          mutate.push(...l.splice(i, j - i, ...(nr ? [] : [l[i], "", op.cu, ""])));
+        });
+        // legăturile din textul mutat pornesc acum din folderul references/
+        const titluri = new Set(mutate.filter((x) => /^#+\s/.test(x)).map((x) => ancora(x.replace(/^#+\s*/, ""))));
+        const nou = mutate.join("\n").replace(/\]\(references\//g, "](").replace(/\]\(#([^)]+)\)/g, (m, a) => (titluri.has(a) ? m : `](../${op.fisier}#${a})`));
+        const p = path.join(dir, op.in); cere(!fs.existsSync(p), `${op.in} există deja`);
+        fs.writeFileSync(p, `# ${op.titlu}\n\n${nou.trim()}\n`);
+        return l.join("\n").replace(/\]\(#([^)]+)\)/g, (m, a) => (titluri.has(a) && ancora(op.titluri[0]) !== a ? `](${op.in}#${a})` : m));
+      });
+    }
     else if (op.op === "frontmatter-sterge") editeaza("SKILL.md", (t) => { const r = faraCheie(t, op.cheie); cere(r !== null, `lipsește ${op.cheie}`); return r; });
     else if (op.op === "frontmatter-pune") editeaza("SKILL.md", (t) => cuCheie(t, op.cheie, op.valoare));
     else if (op.op === "dupa-frontmatter") editeaza("SKILL.md", (t) => t.replace(/^(\uFEFF?---\n[\s\S]*?\n---\n)/, (a) => `${a}\n${op.text}\n`));

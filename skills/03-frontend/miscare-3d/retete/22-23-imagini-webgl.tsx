@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { Suspense, useRef, type RefObject } from "react";
 import * as THREE from "three";
-import { useNivel } from "./nivel";
+import { useNivel, usePrimulGest } from "./nivel";
 
 const VERTEX = `varying vec2 vUv; uniform float uViteza;
 void main(){ vUv = uv; vec3 p = position; p.y += sin(uv.x * 3.14159) * uViteza; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`;
@@ -49,7 +49,7 @@ function Plan({ src, cutie }: { src: string; cutie: RefObject<HTMLElement | null
 
 /** Pune-l o dată în pagină. `cutii` sunt ref-urile spre elementele care conțin <img>. */
 export default function ImaginiWebGL({ imagini }: { imagini: { src: string; cutie: RefObject<HTMLElement | null> }[] }) {
-  if (useNivel() !== "complet") return null; // rămân imaginile normale
+  if (useNivel(usePrimulGest()) !== "complet") return null; // rămân imaginile normale
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10">
       <Canvas orthographic dpr={[1, 1.5]} camera={{ position: [0, 0, 100], zoom: 1 }} gl={{ alpha: true }}>

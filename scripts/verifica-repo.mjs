@@ -52,6 +52,12 @@ for (const n of ["backend-design", "backend-build", "write-tests", "e2e-testing"
 for (const n of manuale) cere(/^disable-model-invocation: true$/m.test(antet(n)), `${n}: trebuie să rămână manual (disable-model-invocation: true)`);
 for (const [, n] of site.matchAll(/`([a-z][a-z0-9-]+)`/g)) if (nume.has(n) && !manuale.has(n)) cere(!/^(disable-model-invocation: true|disallowed-tools:.*)$/m.test(antet(n)), `${n}: /site îl cheamă, dar antetul îl oprește sau blochează unelte pentru restul turei`);
 
+// 3c. modul nesupravegheat: pornește doar la cerere, iar confirmările importante nu pot dispărea din text
+const nesupravegheat = site.split(/^## /m).find((x) => x.startsWith("Modul nesupravegheat")) ?? "";
+cere(/^disable-model-invocation: true$/m.test(antet("site")), "site: trebuie să rămână pornit doar de om");
+cere(/\*\*numai\*\* când utilizatorul cere explicit/.test(nesupravegheat), "/site: modul nesupravegheat trebuie să pornească doar la cerere explicită");
+for (const x of ["plăți", "ștergeri", "publicare", "teste de atac"]) cere(nesupravegheat.includes(`\n| ${x} |`), `/site: modul nesupravegheat nu mai cere confirmare pentru ${x}`);
+
 // 4. legături locale. La skillurile compuse, ghidurile apar abia la instalare: le verificăm față de lock
 const compuse = new Map(lock.skilluri.filter((s) => s.sablon).map((s) => [s.sablon, new Set([
   ...(s.comasate || []).map((c) => `references/${path.posix.basename(c)}/ghid.md`),

@@ -36,6 +36,14 @@ Cuprins peste 18 skilluri. În Next.js pornești mereu de la `threejs-react-thre
 4. **Canvasul se încarcă doar în browser:** `next/dynamic` cu `ssr: false`, dintr-o componentă client.
 5. **Bugetul pentru mobil și varianta fără mișcare** se stabilesc în `miscare-3d` înainte de cod.
 
+6. **Regulile React Compiler resping o parte din exemplele din ghiduri.** Nu pui `eslint-disable`; scrii altfel:
+
+| Ce semnalează ESLint | Ce scrii |
+|---|---|
+| `react-hooks/refs`: `ref.current` citit la randare | îl citești doar în `useFrame`, `useEffect` sau într-un eveniment |
+| `react-hooks/immutability`: modifici ce ai primit din `useThree()`, de exemplu `camera.position` sau `gl.toneMappingExposure` | iei obiectul din argumentul lui `useFrame(({ camera, gl }) => …)` sau îl setezi în `onCreated` |
+| modifici un `Vector3` făcut cu `useMemo` | o constantă în afara componentei sau un `useRef` folosit doar în `useFrame` |
+
 ## Verificare
 
 - `renderer.info.render.calls` și `.triangles` sunt sub bugetul ales.

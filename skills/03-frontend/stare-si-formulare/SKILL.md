@@ -37,6 +37,46 @@ Tema și limba nu au nevoie de Zustand: ajunge un Context.
 - [ ] Lipirea parolei e permisă.
 - [ ] Formularele publice au protecție: `turnstile-spin` și `upstash-ratelimit-js`.
 
+## Numere scrise românește
+
+Omul scrie `99.000`, `99 000`, `54,5` sau `1.180,5`. `Number("99.000")` dă 99, iar `z.coerce.number()` face la fel: prețul ajunge de o mie de ori mai mic, fără nicio eroare. Câmpul e `type="text"` cu `inputMode="decimal"`, iar serverul citește așa:
+
+```ts
+export function numarDin(v: string) {
+  const s = v.replace(/\s/g, ""); // \s prinde și spațiul care nu se rupe
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) return Number(s.replaceAll(".", "").replace(",", "."));
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) return Number(s.replaceAll(",", "")); // scris englezește
+  return Number(s.replace(",", "."));
+}
+const pret = z.string().trim().min(1).transform(numarDin).pipe(z.number().positive().max(50_000_000));
+```
+
+- `Number("")` e 0, deci câmpul gol se verifică înainte.
+- `45.642` poate fi și o coordonată: pentru latitudine și longitudine nu folosești funcția asta.
+- Afișarea: `new Intl.NumberFormat("ro-RO")`. Omul vede cum a fost înțeles numărul înainte să confirme.
+
+## Când cade internetul
+
+O Server Action întreruptă aruncă o eroare în `useActionState`, iar pagina de eroare înlocuiește formularul cu tot ce era scris. O îmbraci:
+
+```tsx
+const faraAbonare = () => () => {};
+export function useActiune(actiune: Actiune, mesajRetea: string) {
+  const inBrowser = useSyncExternalStore(faraAbonare, () => true, () => false);
+  const sigura: Actiune = async (stare, form) => {
+    try { return await actiune(stare, form); }
+    catch (e) {
+      unstable_rethrow(e); // din next/navigation: redirect() e tot o excepție și trebuie să treacă
+      console.warn("Trimiterea s-a întrerupt", e);
+      return { ok: false, mesaj: mesajRetea, valori: valoriDin(form) }; // fără parolă
+    }
+  };
+  return useActionState(inBrowser ? sigura : actiune, INITIAL); // fără JavaScript rămâne acțiunea de server
+}
+```
+
+Mesajul nu promite că „nu s-a trimis”: răspunsul s-a pierdut, poate cererea a ajuns. Dublurile le oprește serverul.
+
 ## Zustand
 
 ```ts
@@ -86,5 +126,7 @@ export const useIduri = () => useCos(useShallow((s) => Object.keys(s.linii)));
 3. Dai dublu clic pe buton: apare o singură înregistrare.
 4. Chemi acțiunea direct, fără sesiune: primești refuz, nu date.
 5. Reîncarci pagina cu filtre în URL: starea e aceeași.
+6. Scrii `99.000` și `54,5` în fiecare câmp numeric: în bază ajung 99000 și 54.5.
+7. Oprești rețeaua din uneltele browserului și trimiți: apare un mesaj, iar textul rămâne în câmpuri.
 
 Documentație: https://nextjs.org/docs/app/guides/forms · https://react-hook-form.com/docs · https://zod.dev/v4/changelog · https://zustand.docs.pmnd.rs/learn/guides/nextjs · https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr · https://nuqs.dev

@@ -38,7 +38,7 @@ Scrie raportul în `docs/audit/frontend/feature-completeness-audit.md` (creează
 
 ```
 STATUS: PASS | FAIL | INCOMPLET
-Commit: <rezultatul `git rev-parse --short HEAD`, sau "fără git">
+Commit: <rezultatul `git rev-parse --short HEAD`; fără Git, rândul dat de `node ~/.claude/skills/production-audit/scripts/amprenta.mjs`>
 Data: <data de azi>
 Probleme deschise: Blocker N | Critical N | High N | Medium N | Low N
 Dovezi: <ce pagini/componente ai verificat, pe scurt>

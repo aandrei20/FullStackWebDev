@@ -22,6 +22,8 @@ Caută mesajul tău cu Ctrl + F. Dacă nu e aici, copiază mesajul **întreg** �
 | Claude spune că nu poate porni singur `/frontend-fix` sau alt skill | normal: `/pentest`, `/refactor`, `/frontend-fix`, `/security-fix`, `/project-analysis`, `/run-block` și `/actualizeaza-stack` pornesc doar scrise de tine |
 | `/site` îmi cere să scriu `/backend-design`, `/write-tests` sau `/documentation` | ai o versiune veche; [actualizezi skillurile](actualizare.md#2-skillurile-la-versiunea-publicată-aici) |
 | `/site` s-a oprit după designul de backend | normal: așteaptă aprobarea ta. Răspunzi `da, îl aprob` sau spui ce schimbi |
+| am lipit un text cu `/site` și nu a pornit | normal: scrii `/site` de mână, apoi lipești restul după el |
+| vreau să lucreze fără să mă întrebe | îi ceri explicit [modul nesupravegheat](../GHID.md#fără-întrebări-modul-nesupravegheat); la plăți, ștergeri, publicare și teste de atac te întreabă și atunci |
 | Claude nu folosește skill-ul potrivit | îl ceri pe nume: „folosește `/better-layout`” |
 | un skill cere alt skill, care lipsește | e probabil opțional: `node scripts/stack.mjs instaleaza --doar nume` |
 | `Unknown command` | nume scris greșit; `node scripts/stack.mjs lista` |
@@ -59,6 +61,7 @@ Caută mesajul tău cu Ctrl + F. Dacă nu e aici, copiază mesajul **întreg** �
 | `STATUS: INCOMPLET` | lipsește o unealtă; raportul spune care și cum o pui |
 | `STATUS: FAIL` de trei ori la rând | problema e de design, nu de cod; discuți înainte să mai repari |
 | raport cu alt `Commit:` | contează doar dacă s-a schimbat cod de atunci; un commit cu documentație nu îl învechește |
+| raport cu „fără git, amprenta …” | proiectul nu are Git: raportul e bun cât timp codul are aceeași amprentă. Cu Git ai și istoric, deci merită un `git init` |
 | `/run-block` s-a oprit singur | lipsește o permisiune sau aprobarea arhitecturii; citești `docs/audit/run-block-logs/` |
 
 ## Costuri

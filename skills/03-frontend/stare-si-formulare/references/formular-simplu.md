@@ -38,7 +38,7 @@ export async function trimiteContact(_stare: StareContact, form: FormData): Prom
   try {
     await salveaza(rezultat.data);
   } catch (e) {
-    console.error("contact: salvarea a eșuat", e); // fără datele omului în log
+    console.error("contact: salvarea a eșuat", e instanceof Error ? e.name : "necunoscută"); // nu și mesajul: erorile bazei de date conțin valorile trimise
     return { ok: false, mesaj: "Nu am putut trimite mesajul. Încearcă din nou peste câteva minute.", valori };
   }
   return { ok: true, mesaj: "Am primit mesajul. Îți răspundem în cel mult o zi lucrătoare." };
