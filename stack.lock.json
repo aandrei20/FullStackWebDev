@@ -1,0 +1,2399 @@
+{
+ "versiune": "1.0.0",
+ "data": "2026-12-24",
+ "categorii": [
+  "Planificare",
+  "Design",
+  "Frontend",
+  "Backend",
+  "Date",
+  "Integrări",
+  "Calitate",
+  "Securitate",
+  "Infrastructură",
+  "Operare",
+  "Lansare și creștere",
+  "Conținut și business",
+  "Legal",
+  "Proces",
+  "Nișe"
+ ],
+ "skilluri": [
+  {
+   "nume": "competitor-profiling",
+   "categorie": 1,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Profil de concurent din URL: mesaj, ofertă, prețuri, puncte slabe. Doar surse publice gratuite.",
+   "caleSursa": "skills/competitor-profiling",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> **În acest stack se folosește numai varianta gratuită:** WebFetch și surse publice. Firecrawl, DataForSEO, Ahrefs și Semrush sunt servicii plătite; nu le cere și nu le propune. Metricile SEO pe care nu le poți afla gratuit se marchează „indisponibil”, niciodată estimate."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nVezi și `customer-research` (recenzii și forumuri), `seo` (site-ul propriu) și `product-marketing` (poziționare)."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "customer-research",
+   "categorie": 1,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Cercetare utilizatori: interviuri, recenzii, forumuri, sondaje, persona, limbajul clienților.",
+   "caleSursa": "skills/customer-research",
+   "operatii": [
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nRezultatele merg mai departe în `product-marketing` (contextul produsului), `copywriting` (texte) și `competitor-profiling` (concurență)."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "planificare",
+   "categorie": 1,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/01-planificare/planificare",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "spec-driven-development",
+   "categorie": 1,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Scrie specificația și cerințele înainte de cod: obiectiv, criterii de acceptare, limite. Pentru proiect sau funcție nouă.",
+   "caleSursa": "skills/spec-driven-development",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "Execute tasks one at a time following `skills/incremental-implementation/SKILL.md` (`incremental-implementation`) and `skills/test-driven-development/SKILL.md` (`test-driven-development`). Use `skills/context-engineering/SKILL.md` (`context-engineering`) to load",
+     "cu": "Execute tasks one at a time, with a test or a manual check for each. Load"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "- **Commit the spec** — The spec belongs in version control alongside the code.",
+     "cu": "- **Version the spec** — The spec belongs in version control alongside the code. Commit it only when the user asks."
+    },
+    {
+     "op": "regex",
+     "cauta": "\\btasks/",
+     "cu": "docs/sarcini/"
+    },
+    {
+     "op": "regex",
+     "cauta": "\\bSPEC((?:-[\\w-]+)?)\\.md",
+     "cu": "docs/spec$1.md"
+    }
+   ],
+   "interzis": [
+    "SPEC.md",
+    "`tasks/"
+   ]
+  },
+  {
+   "nume": "awwwards",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "juliobsz/skills",
+   "sha": "f8ffba28b94a5ca20c5c75821af1c5fce5557a27",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Site de prezentare la nivel Awwwards: direcție, scenă, ritm, capturi și critică.",
+   "caleSursa": "awwwards",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "- only if a section would have been an explainer figure and `anatomy` isn't installed: one\n  line naming the section, plus \"install /anatomy for an isometric explainer figure here:\n  `npx skills add wheresryan22/anatomy -g`\"\n",
+     "cu": ""
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/anatomy.md",
+     "cauta": "build the section without it,\nand add one line to the final message naming the section: \"For an isometric explainer figure\nhere, install /anatomy: `npx skills add wheresryan22/anatomy -g`\". Suggest it only when the\nsection passes the test below, never as a generic upsell.",
+     "cu": "build the section without it."
+    }
+   ],
+   "interzis": [
+    "npx skills add"
+   ]
+  },
+  {
+   "nume": "better-colors",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "jakubkrehel/skills",
+   "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-19",
+   "descriere": "Reguli măsurabile de culoare: palete OKLCH, contrast, temă deschisă și închisă.",
+   "caleSursa": "skills/better-colors",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": "`better-interface` replaces both when it orchestrates\\.",
+     "cu": ""
+    },
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": ", matching `better-interface`'s escalation triggers",
+     "cu": ""
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-ui`",
+     "cu": "`frontend-atlas`"
+    }
+   ],
+   "interzis": [
+    "better-interface",
+    "better-ui",
+    "better-motion",
+    "better-writing"
+   ]
+  },
+  {
+   "nume": "better-typography",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "jakubkrehel/skills",
+   "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-19",
+   "descriere": "Reguli măsurabile de tipografie web: scară, lungimea rândului, spațiere, fonturi, sublinieri.",
+   "caleSursa": "skills/better-typography",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": "`better-interface` replaces both when it orchestrates\\.",
+     "cu": ""
+    },
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": "The last two are `better-interface` escalation triggers, so they",
+     "cu": "The last two always escalate, so they"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-writing`",
+     "cu": "`copywriting`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-motion`",
+     "cu": "`miscare-3d`"
+    }
+   ],
+   "interzis": [
+    "better-interface",
+    "better-ui",
+    "better-motion",
+    "better-writing"
+   ]
+  },
+  {
+   "nume": "concept-vizual",
+   "categorie": 2,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/02-design/concept-vizual",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "frontend-design",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "anthropics/skills",
+   "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+   "licenta": "Apache-2.0 (LICENSE.txt în folder)",
+   "ultimCommit": "2026-12-22",
+   "caleSursa": "skills/frontend-design",
+   "operatii": []
+  },
+  {
+   "nume": "logo-design",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "kaankiziltug/logo-design-skill",
+   "sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-07",
+   "descriere": "Logo original în SVG: concept, construcție, variante, verificare la dimensiuni mici, planșă de prezentare.",
+   "caleSursa": "skills/logo-design",
+   "operatii": [
+    {
+     "op": "linii",
+     "fisier": "SKILL.md",
+     "contin": [
+      "| `search_library.py` |",
+      "| `build_catalog.py` |",
+      "references/library-guide.md"
+     ]
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "\n   `search_library.py --industry <closest> --summary` (and look at a few files). The library skews to tech; for\n   other sectors search by `--subject`/`--query` and lean on your own knowledge of the category.",
+     "cu": " search the web for the\n   logos of 8–12 real competitors and note shapes, colours and types."
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "- Before building, search the library for the same subject/technique to make sure you're not recreating an existing\n  mark (`search_library.py --subject <thing>`), and study 3–5 exemplary files that use your technique to see how the\n  geometry is built.",
+     "cu": "- Before building, search the web for the same subject and technique to make sure you're not recreating an existing\n  mark. An official trademark search (EUIPO eSearch, OSIM) is needed before the client registers it."
+    },
+    {
+     "op": "regex",
+     "cauta": " --refs-industry (<industry>|[a-z-]+)",
+     "cu": ""
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "put your mark next to 3–4 exemplary\n  library marks at the same size (`preview_sheet.py yours.svg --refs <files from search_library.py --exemplary --format paths>`);",
+     "cu": "put your mark next to 3–4 competitor\n  marks at the same size (`preview_sheet.py yours.svg --refs a.svg b.svg`, with files the user has the right to use);"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": " — including the library's. The library is for learning, never tracing.",
+     "cu": "."
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "complexity vs\\. the library",
+     "cu": "complexity"
+    },
+    {
+     "op": "linii",
+     "fisier": "references/color.md",
+     "contin": [
+      "search_library.py"
+     ]
+    },
+    {
+     "op": "linii",
+     "fisier": "references/discovery-brief.md",
+     "contin": [
+      "search_library.py"
+     ]
+    },
+    {
+     "op": "linii",
+     "fisier": "references/mark-types.md",
+     "contin": [
+      "search_library.py"
+     ]
+    },
+    {
+     "op": "regex",
+     "fisier": "references/principles.md",
+     "cauta": "\\(`scripts/search_library\\.py`\\) ",
+     "cu": ""
+    },
+    {
+     "op": "regex",
+     "fisier": "references/process.md",
+     "cauta": " \\(`scripts/search_library\\.py[^`]*`\\)",
+     "cu": "",
+     "steaguri": "gs"
+    },
+    {
+     "op": "regex",
+     "fisier": "references/testing-checklist.md",
+     "cauta": "\\n\\s*\\(`search_library\\.py --subject <thing>`\\);",
+     "cu": ";"
+    },
+    {
+     "op": "regex",
+     "cauta": "[Tt]he bundled library|[Bb]undled library",
+     "cu": "a set of collected references"
+    }
+   ],
+   "excluse": [
+    "skills/logo-design/assets",
+    "skills/logo-design/scripts/search_library.py",
+    "skills/logo-design/scripts/build_catalog.py",
+    "skills/logo-design/references/library-guide.md"
+   ]
+  },
+  {
+   "nume": "prototype",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "emilkowalski/skills",
+   "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-17",
+   "descriere": "Construiește mai multe variante reale ale unei interfețe, cu un selector ca să alegi una.",
+   "caleSursa": "skills/prototype",
+   "operatii": [
+    {
+     "op": "frontmatter-sterge",
+     "cheie": "disable-model-invocation"
+    }
+   ]
+  },
+  {
+   "nume": "shadcn",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "shadcn-ui/ui",
+   "sha": "b37b8de86abf8da35698ac8a0249118959330ed6",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-18",
+   "descriere": "shadcn/ui: adaugă, compune, stilizează și repară componente; registre, teme, components.json, formulare.",
+   "caleSursa": "skills/shadcn",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "```json\n!`npx shadcn@latest info --json`\n```\n\nThe JSON above contains the project config and installed components.",
+     "cu": "Run `npx shadcn@latest info --json` in the project when you need the config and the list of installed components. It is not run automatically."
+    },
+    {
+     "op": "regex",
+     "cauta": "shadcn@latest",
+     "cu": "shadcn@4.24.1"
+    },
+    {
+     "op": "frontmatter-sterge",
+     "cheie": "allowed-tools"
+    },
+    {
+     "op": "frontmatter-sterge",
+     "cheie": "user-invocable"
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    }
+   ],
+   "interzis": [
+    "shadcn@latest",
+    "!`npx"
+   ]
+  },
+  {
+   "nume": "ux-heuristics",
+   "categorie": 2,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "wondelai/skills",
+   "sha": "1fe0d9a7a3884fdedf04171d4fa483af27a6280a",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-24",
+   "descriere": "Găsește și ordonează problemele de utilizabilitate: navigare, formulare, confuzie, abandon (Nielsen, Krug).",
+   "caleSursa": "ux-heuristics",
+   "operatii": [
+    {
+     "op": "regex",
+     "cauta": "\\?tag=wondelai00-20",
+     "cu": ""
+    }
+   ],
+   "interzis": [
+    "wondelai00"
+   ]
+  },
+  {
+   "nume": "better-accessibility",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "jakubkrehel/skills",
+   "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-19",
+   "descriere": "Accesibilitate: tastatură, focus, semantică, ARIA, formulare, cititor de ecran, mișcare redusă.",
+   "caleSursa": "skills/better-accessibility",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": "`better-interface` replaces both when it orchestrates\\.",
+     "cu": ""
+    },
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": "This domain's share of `better-interface`'s escalation triggers is `HIGH` on sight\\. That is",
+     "cu": "Always `HIGH` on sight:"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-ui`",
+     "cu": "`frontend-atlas`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-writing`",
+     "cu": "`copywriting`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-motion`",
+     "cu": "`miscare-3d`"
+    },
+    {
+     "op": "regex",
+     "fisier": "motion-and-zoom.md",
+     "cauta": "`better-motion`",
+     "cu": "`miscare-3d`"
+    }
+   ],
+   "interzis": [
+    "better-interface",
+    "better-ui",
+    "better-motion",
+    "better-writing"
+   ]
+  },
+  {
+   "nume": "better-layout",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "jakubkrehel/skills",
+   "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-19",
+   "descriere": "Layout și responsive: spațiere, grile, aliniere, container queries, lățimi mici.",
+   "caleSursa": "skills/better-layout",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "reporting.md",
+     "cauta": "`better-interface` replaces both when it orchestrates\\.",
+     "cu": ""
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-ui`",
+     "cu": "`frontend-atlas`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-writing`",
+     "cu": "`copywriting`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`better-motion`",
+     "cu": "`miscare-3d`"
+    }
+   ],
+   "interzis": [
+    "better-interface",
+    "better-ui",
+    "better-motion",
+    "better-writing"
+   ]
+  },
+  {
+   "nume": "compatibilitate-browsere",
+   "categorie": 3,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/03-frontend/compatibilitate-browsere",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "frontend-atlas",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "flash-hero/GOATED-UI-SKILL",
+   "sha": "8c51536e2525797f0e5a0743bf68cf03b3bfaf61",
+   "licenta": "MIT",
+   "ultimCommit": "2026-09-30",
+   "descriere": "Peste 460 de rețete cu cod: animații GSAP, Motion și CSS, scroll, text, fundaluri, WebGL, tranziții, plus audit de mișcare.",
+   "caleSursa": "skills/frontend-atlas",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> **Lenis cu GSAP, în acest stack:** un singur motor de cadre. Implicit `<ReactLenis root />` (care are `autoRaf: true`) plus `useLenis(ScrollTrigger.update)`, fără `gsap.ticker` și fără `lagSmoothing(0)`, ca în `miscare-3d` și `lenis`. Rețetele de mai jos care pun Lenis în `gsap.ticker` cu `autoRaf: false` sunt o variantă corectă doar dacă o folosești în întregime; nu le amesteca. Dacă iei o rețetă de aici, păstrezi efectul și scoți partea de `gsap.ticker` pentru Lenis."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "1. Spotlight",
+     "cu": "### 1. Spotlight\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "2. Lamp effect",
+     "cu": "### 2. Lamp effect\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "3. Background beams",
+     "cu": "### 3. Background beams\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "20. Flip words / word rotate / text loop",
+     "cu": "### 20. Flip words / word rotate / text loop\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "35. Glowing effect",
+     "cu": "### 35. Glowing effect\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "46. Container scroll (tilted tablet)",
+     "cu": "### 46. Container scroll (tilted tablet)\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "50. Timeline",
+     "cu": "### 50. Timeline\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/component-recipes.md",
+     "titlu": "59. Animated tooltip (avatar stack)",
+     "cu": "### 59. Animated tooltip (avatar stack)\n\nRețeta nu e inclusă în acest stack, din motive de licență. Alternative: componenta echivalentă din [Magic UI](https://magicui.design/docs/components) (MIT) sau o variantă scrisă de la zero cu `miscare-3d`."
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "Sibling skills judge *whether* and *what*\n(`taste-skill` anti-slop rules, `impeccable` critique/audit/polish, `soft-skill`, `minimalist-skill`,\n`brutalist-skill`).",
+     "cu": "Direcția vizuală vine din `concept-vizual` și `DESIGN.md`; alegerea uneltei de mișcare, din `miscare-3d`."
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "Then run the `web-design-guidelines` skill over the changed files.",
+     "cu": "Then run `review-animations` over the changed files."
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "- `gsap-core`, `gsap-timeline`[\\s\\S]*?`impeccable` \\(`pbakaus/impeccable`\\)\\.\\n",
+     "cu": "- `gsap`: skillurile oficiale GSAP, comasate și corectate.\n- `threejs`, `lenis`, `react-view-transitions`, `react-best-practices`: documentație pe fiecare unealtă.\n- `review-animations`: verificarea finală a mișcării.\n\nVersiuni în acest stack: three 0.187, motion 15, next 16.5. Rețetele au fost verificate de autor pe versiuni puțin mai vechi; rulează `tsc` și uită-te în browser după ce adaptezi una.\n"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "Recommended alongside this skill \\(install commands in the repository README\\); when installed, use\\nthem as deep API references once the stack is chosen:",
+     "cu": "Folosește-le ca referință după ce ai ales unealta:"
+    },
+    {
+     "op": "regex",
+     "cauta": "npx @21st-dev/cli@latest [^`]*",
+     "cu": "(unealta 21st.dev cere cont; nu se folosește aici)"
+    },
+    {
+     "op": "regex",
+     "cauta": "npx shadcn@latest",
+     "cu": "npx shadcn@4.24.1"
+    },
+    {
+     "op": "linii",
+     "fisier": "references/component-recipes.md",
+     "contin": [
+      "@aceternity/"
+     ]
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "One smooth-scroll instance, one RAF loop (drive Lenis from `gsap.ticker` when GSAP is present).",
+     "cu": "One smooth-scroll instance, one RAF loop (setup: the note at the top of this file)."
+    }
+   ],
+   "interzis": [
+    "@21st-dev/cli@latest",
+    "impeccable` (`"
+   ]
+  },
+  {
+   "nume": "gsap",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "greensock/gsap-skills",
+   "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+   "licenta": "MIT",
+   "ultimCommit": "2026-04-21",
+   "descriere": "GSAP 3.15: timeline, ScrollTrigger, pluginuri, useGSAP în React, performanță. Alegerea uneltei o face miscare-3d.",
+   "comasate": [
+    "skills/gsap-core",
+    "skills/gsap-timeline",
+    "skills/gsap-scrolltrigger",
+    "skills/gsap-plugins",
+    "skills/gsap-react",
+    "skills/gsap-performance"
+   ],
+   "sablon": "skills/03-frontend/gsap",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "references/gsap-scrolltrigger/ghid.md",
+     "cauta": "Lower = refreshed first\\. Use when creating ScrollTriggers in non–top-to-bottom order: set so triggers refresh in page order \\(first on page = lower number\\)\\.",
+     "cu": "**Higher** = refreshed first (verificat în sursa GSAP 3.15). Use when creating ScrollTriggers in non–top-to-bottom order: first on page = higher number."
+    },
+    {
+     "op": "regex",
+     "fisier": "references/gsap-scrolltrigger/ghid.md",
+     "cauta": "\\(first section on page = lower number\\)",
+     "cu": "(first section on page = **higher** number)"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/gsap-scrolltrigger/ghid.md",
+     "cauta": "xPercent: () => Max.max(0, window.innerWidth - scrollingEl.offsetWidth), ",
+     "cu": "x: () => Math.min(0, window.innerWidth - scrollingEl.offsetWidth),"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/gsap-scrolltrigger/ghid.md",
+     "cauta": "start: \"top top\",\n    end: \"+=1000\"\n",
+     "cu": "start: \"top top\",\n    end: \"+=1000\",\n    scrub: true,\n    invalidateOnRefresh: true\n"
+    },
+    {
+     "op": "sectiune",
+     "fisier": "references/gsap-core/ghid.md",
+     "titlu": "When to recommend GSAP over other JavaScript animation libraries"
+    }
+   ],
+   "interzis": [
+    "Max.max",
+    "Lower = refreshed first"
+   ]
+  },
+  {
+   "nume": "lenis",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "darkroomengineering/lenis",
+   "sha": "49f9539f2974271aff4fff0acc03012150b52a1c",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Derulare lină cu Lenis: legătura cu GSAP fără două motoare de cadre, Next.js, modale, WebGL, mișcare redusă.",
+   "caleSursa": "skills/lenis",
+   "operatii": []
+  },
+  {
+   "nume": "miscare-3d",
+   "categorie": 3,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/03-frontend/miscare-3d",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "mobile-native",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "emilkowalski/skills",
+   "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-17",
+   "descriere": "Interfață web care se simte nativă pe telefon: gesturi, zone sigure, tastatură, apăsări, derulare.",
+   "caleSursa": "skills/mobile-native",
+   "operatii": []
+  },
+  {
+   "nume": "modern-web-guidance",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "GoogleChrome/modern-web-guidance",
+   "sha": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+   "licenta": "Apache-2.0 (cod); [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (ghiduri)",
+   "ultimCommit": "2026-12-14",
+   "descriere": "Ghiduri Chrome locale pentru HTML/CSS/JS modern: dialog, popover, container queries, formulare, INP, compatibilitate Baseline.",
+   "caleSursa": "skills/modern-web-guidance",
+   "operatii": [
+    {
+     "op": "regex",
+     "cauta": "\\(via `npx -y modern-web-guidance@latest retrieve \"([^\"]+)\"`\\)",
+     "cu": "(ghidul local `$1.md`, vezi INDEX.md)"
+    },
+    {
+     "op": "cuprins",
+     "folder": "guides",
+     "fisier": "INDEX.md",
+     "titlu": "Cuprinsul ghidurilor"
+    }
+   ],
+   "sablon": "skills/03-frontend/modern-web-guidance",
+   "interzis": [
+    "npx -y modern-web-guidance",
+    "modern-web-guidance@latest"
+   ]
+  },
+  {
+   "nume": "next-bundle-optimizer",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "vercel/next.js",
+   "sha": "f4e2a0146342763467ae273d4413cf6896e30f71",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Micșorează JavaScriptul trimis în browser de o aplicație Next.js: măsurare, cauze, o schimbare odată.",
+   "caleSursa": "skills/next-bundle-optimizer",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "use \\[`next-cache-components-optimizer`\\]\\([^)]*\\); if it is unavailable, ask before installing it \\([^)]*\\), or install it without asking only when[^.]*\\.",
+     "cu": "use `next-cache-components-optimizer` if installed, otherwise the Next.js docs in `node_modules/next/dist/docs/`."
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "For navigation prefetch work, use \\[`next-partial-prefetching-optimizer`\\]\\([^)]*\\), installed the same way \\([^)]*\\)\\.",
+     "cu": "For navigation prefetch work, read the prefetching guide in the same docs folder."
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "use \\[`next-dev-loop`\\]\\([^)]*\\) when verifying the edit in the running app, and if it is unavailable, ask before installing it \\([^)]*\\), or install it without asking only when[^.]*\\. Otherwise, drive a browser with a tool that\\'s already installed \\(installing one needs the same consent\\)",
+     "cu": "verify the edit in the running app with `playwright-cli`"
+    }
+   ],
+   "interzis": [
+    "npx skills"
+   ]
+  },
+  {
+   "nume": "next-cache-components-optimizer",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "vercel/next.js",
+   "sha": "f4e2a0146342763467ae273d4413cf6896e30f71",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Cache Components în Next.js 16: ce se pune în `use cache`, ce rămâne dinamic. Nu se combină cu vinext.",
+   "caleSursa": "skills/next-cache-components-optimizer",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "\\[`next-partial-prefetching-adoption`\\]\\([^)]*\\)",
+     "cu": "ghidul de prefetching din `node_modules/next/dist/docs/`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "`next-partial-prefetching-optimizer`",
+     "cu": "ghidul de prefetching din `node_modules/next/dist/docs/`"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "\\[`next-cache-components-adoption`\\]\\([^)]*\\)\\nskill drives that adoption",
+     "cu": "ghidul Cache Components din `node_modules/next/dist/docs/`\nexplains that adoption"
+    }
+   ]
+  },
+  {
+   "nume": "next-dev-loop",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "vercel/next.js",
+   "sha": "f4e2a0146342763467ae273d4413cf6896e30f71",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "caleSursa": "skills/next-dev-loop",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "`npm i -g agent-browser@latest`.\n  This is a global npm install, so ask the user first, or install it\n  without asking only when the run's instructions or policy allow installing\n  tooling.",
+     "cu": "`npm i -g agent-browser@0.45.1`.\n  This is a global npm install with a postinstall script: always ask the\n  user first."
+    },
+    {
+     "op": "dupa-frontmatter",
+     "text": "> Opțional. Cere `agent-browser`, a doua unealtă de browser pe lângă `playwright-cli`. Folosește-l doar dacă utilizatorul îl vrea explicit."
+    }
+   ],
+   "interzis": [
+    "agent-browser@latest"
+   ]
+  },
+  {
+   "nume": "next-performance",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "vercel/next.js",
+   "sha": "f4e2a0146342763467ae273d4413cf6896e30f71",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Diagnostic pentru pagini Next.js lente: server, cache sau browser. Pornește de la o măsurătoare.",
+   "caleSursa": "skills/next-performance",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "in audit mode. If unavailable, ask before installing it:\n\n  ```bash\n  npx skills add vercel/next.js --skill next-bundle-optimizer\n  ```",
+     "cu": "in audit mode."
+    }
+   ],
+   "interzis": [
+    "npx skills"
+   ]
+  },
+  {
+   "nume": "pwa",
+   "categorie": 3,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/03-frontend/pwa",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "react-best-practices",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "vercel-labs/agent-skills",
+   "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+   "licenta": "MIT (doar README + frontmatter, fără fișier LICENSE)",
+   "ultimCommit": "2026-12-11",
+   "descriere": "React și Next.js App Router: Server Components, cascade de cereri, bundle, re-randări. La scriere și refactorizare.",
+   "caleSursa": "skills/react-best-practices",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> În acest stack cererile din browser se fac cu TanStack Query, nu cu SWR: principiul de deduplicare din regula `client-swr-dedup` e același. Cu React Compiler pornit, `memo` și `useMemo` manuale sunt rareori necesare."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "README.md"
+     ]
+    },
+    {
+     "op": "regex",
+     "fisier": "REFERENCE.md",
+     "cauta": "\\]\\(\\./([a-z-]+)\\.md",
+     "cu": "](rules/$1.md"
+    }
+   ]
+  },
+  {
+   "nume": "react-view-transitions",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "vercel-labs/agent-skills",
+   "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+   "licenta": "MIT (doar README + frontmatter, fără fișier LICENSE)",
+   "ultimCommit": "2026-12-11",
+   "descriere": "Tranziții între pagini și elemente comune cu <ViewTransition> în React și Next.js App Router.",
+   "caleSursa": "skills/react-view-transitions",
+   "operatii": [
+    {
+     "op": "sterge",
+     "cai": [
+      "README.md"
+     ]
+    },
+    {
+     "op": "regex",
+     "fisier": "REFERENCE.md",
+     "cauta": "\\]\\((css-recipes|patterns|troubleshooting|nextjs|implementation)\\.md",
+     "cu": "](references/$1.md"
+    },
+    {
+     "op": "regex",
+     "fisier": "REFERENCE.md",
+     "cauta": "\\]\\(\\.\\./SKILL\\.md",
+     "cu": "](SKILL.md"
+    }
+   ]
+  },
+  {
+   "nume": "review-animations",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "emilkowalski/skills",
+   "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-17",
+   "descriere": "Verifică animațiile din cod: durată, easing, mișcare redusă, sacadări. Dă verdict, nu scrie animații.",
+   "caleSursa": "skills/review-animations",
+   "operatii": [
+    {
+     "op": "frontmatter-sterge",
+     "cheie": "disable-model-invocation"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "; see `\\.\\./choreograph/SKILL\\.md`\\)",
+     "cu": ")"
+    },
+    {
+     "op": "regex",
+     "fisier": "STANDARDS.md",
+     "cauta": " For group entrances, follow `\\.\\./choreograph/SKILL\\.md` \\(one entrance per container, non-uniform delays\\)\\.",
+     "cu": " One entrance per container, non-uniform delays."
+    },
+    {
+     "op": "dupa-frontmatter",
+     "text": "> Pragul de 300 ms e pentru interfață (butoane, meniuri, ferestre). Nu se aplică la secvențe de hero și la povești pe scroll, unde bugetul vine din `miscare-3d`."
+    }
+   ]
+  },
+  {
+   "nume": "stare-si-formulare",
+   "categorie": 3,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/03-frontend/stare-si-formulare",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "threejs",
+   "categorie": 3,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "CloudAI-X/threejs-skills",
+   "sha": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Three.js și React Three Fiber: scenă, lumini, materiale, shadere, modele, fizică, postprocesare, performanță.",
+   "comasate": [
+    "skills/threejs-animation",
+    "skills/threejs-asset-pipeline",
+    "skills/threejs-audio",
+    "skills/threejs-exporters",
+    "skills/threejs-fundamentals",
+    "skills/threejs-geometry",
+    "skills/threejs-interaction",
+    "skills/threejs-labels",
+    "skills/threejs-lighting",
+    "skills/threejs-loaders",
+    "skills/threejs-materials",
+    "skills/threejs-performance",
+    "skills/threejs-physics",
+    "skills/threejs-postprocessing",
+    "skills/threejs-react-three-fiber",
+    "skills/threejs-shaders",
+    "skills/threejs-textures",
+    "skills/threejs-webxr"
+   ],
+   "sablon": "skills/03-frontend/threejs",
+   "operatii": [
+    {
+     "op": "regex",
+     "cauta": "three@0\\.188\\.0",
+     "cu": "three@0.187.0"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/threejs-performance/ghid.md",
+     "cauta": "- `THREE.GPUTimer` measures",
+     "cu": "- **Doar de la three 0.188 (stackul e pe 0.187):** `THREE.GPUTimer` measures"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/threejs-performance/ghid.md",
+     "cauta": "- `lod.transition = true` crossfades",
+     "cu": "- **Doar de la three 0.188:** `lod.transition = true` crossfades"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/threejs-performance/ghid.md",
+     "cauta": "- `const ms = await renderer.resolveTimestampsAsync()`",
+     "cu": "- **Doar de la three 0.188:** `const ms = await renderer.resolveTimestampsAsync()`"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "references/threejs-performance/ghid.md",
+     "cauta": "- `THREE.Object3D.DEFAULT_MATRIX_AUTO_UPDATE = false`",
+     "cu": "- **Depreciat de la three 0.188:** `THREE.Object3D.DEFAULT_MATRIX_AUTO_UPDATE = false`"
+    }
+   ],
+   "interzis": [
+    "three@0.188.0"
+   ]
+  },
+  {
+   "nume": "typescript-tailwind",
+   "categorie": 3,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/03-frontend/typescript-tailwind",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "api-and-interface-design",
+   "categorie": 4,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Proiectează API-uri REST și interfețe între module: contract, erori, paginare, versiuni, idempotență.",
+   "caleSursa": "skills/api-and-interface-design",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": " See `deprecation-and-migration` for how to safely remove things users depend on.",
+     "cu": " Mark the old version, announce a removal date, and remove it only after usage drops to zero."
+    }
+   ]
+  },
+  {
+   "nume": "backend-audit",
+   "categorie": 4,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/04-backend/backend-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "backend-build",
+   "categorie": 4,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/04-backend/backend-build",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "backend-design",
+   "categorie": 4,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/04-backend/backend-design",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "backend-nextjs",
+   "categorie": 4,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/04-backend/backend-nextjs",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "email-best-practices",
+   "categorie": 4,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "resend/resend-skills",
+   "sha": "293d255481a8fb8133f8c7b5365f67088d419097",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Livrabilitate și conformitate email: SPF, DKIM, DMARC, consimțământ, dezabonare, respingeri.",
+   "caleSursa": "skills/email-best-practices",
+   "operatii": []
+  },
+  {
+   "nume": "graphql-schema",
+   "categorie": 4,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "apollographql/skills",
+   "sha": "7bb6475737811c4e20d6cee177d582b091ad44e0",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-14",
+   "descriere": "Proiectează scheme GraphQL: tipuri, nullabilitate, paginare, mutații, erori, securitate.",
+   "caleSursa": "skills/graphql-schema",
+   "operatii": [
+    {
+     "op": "frontmatter-pune",
+     "cheie": "allowed-tools",
+     "valoare": "Read Write Edit Glob Grep"
+    }
+   ]
+  },
+  {
+   "nume": "react-email",
+   "categorie": 4,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "resend/resend-skills",
+   "sha": "293d255481a8fb8133f8c7b5365f67088d419097",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Șabloane de email în React: componente, stil, previzualizare, compatibilitate cu clienții de email.",
+   "caleSursa": "skills/react-email",
+   "operatii": []
+  },
+  {
+   "nume": "resend",
+   "categorie": 4,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "resend/resend-skills",
+   "sha": "293d255481a8fb8133f8c7b5365f67088d419097",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Trimite și primește emailuri cu Resend: API, domeniu, webhooks, șabloane, erori.",
+   "caleSursa": "skills/resend",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "references/sending/overview.md",
+     "cauta": "install the email-best-practices skill with `npx skills add resend/email-best-practices`.",
+     "cu": "use the `email-best-practices` skill (already in this stack)."
+    }
+   ]
+  },
+  {
+   "nume": "supabase",
+   "categorie": 4,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "supabase/agent-skills",
+   "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+   "licenta": "MIT",
+   "ultimCommit": "2026-10-02",
+   "descriere": "Supabase: RLS, chei, Storage, Realtime, Auth, Edge Functions, CLI. Codul pentru conturi în Next.js: backend-nextjs.",
+   "caleSursa": "skills/supabase",
+   "operatii": [
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Reference Guides"
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "references/skill-feedback.md"
+     ]
+    },
+    {
+     "op": "dupa-frontmatter",
+     "text": "> **În acest stack:** codul pentru conturi, login social și timp real în Next.js este în `backend-nextjs`, `references/conturi-si-timp-real.md`. Dacă proiectul folosește Drizzle, schema se schimbă doar în Drizzle, iar migrarea urmează pașii din `operare-date`; secțiunea „Making and Committing Schema Changes” de mai jos se aplică numai proiectelor fără Drizzle."
+    }
+   ]
+  },
+  {
+   "nume": "design-postgres-tables",
+   "categorie": 5,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "timescale/pg-aiguide",
+   "sha": "973ba41773a676669857252c3d84e650e66fcf4b",
+   "licenta": "Apache-2.0 (are NOTICE)",
+   "ultimCommit": "2026-12-10",
+   "descriere": "Modelare Postgres: tipuri de date, chei, constrângeri, indexuri, normalizare, jsonb.",
+   "caleSursa": "skills/design-postgres-tables",
+   "operatii": []
+  },
+  {
+   "nume": "operare-date",
+   "categorie": 5,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/05-date/operare-date",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "postgres-database-migration",
+   "categorie": 5,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "timescale/pg-aiguide",
+   "sha": "973ba41773a676669857252c3d84e650e66fcf4b",
+   "licenta": "Apache-2.0 (are NOTICE)",
+   "ultimCommit": "2026-12-10",
+   "descriere": "Migrări Postgres sigure: ce blochează fiecare ALTER, schimbări fără oprire, umplere pe loturi, revenire.",
+   "caleSursa": "skills/postgres-database-migration",
+   "operatii": []
+  },
+  {
+   "nume": "supabase-postgres-best-practices",
+   "categorie": 5,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "supabase/agent-skills",
+   "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+   "licenta": "MIT",
+   "ultimCommit": "2026-10-02",
+   "descriere": "Postgres rapid și sigur: indexuri, interogări lente, conexiuni, RLS eficient, blocări.",
+   "caleSursa": "skills/supabase-postgres-best-practices",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> **Postgres sau NoSQL?** Implicit Postgres. Datele fără formă fixă (atribute de produs, răspunsuri de la alte servicii, setări) stau într-o coloană `jsonb`, cu index GIN dacă se caută în ele. Ce filtrezi des, ce are legături sau reguli devine coloană normală. O bază de documente separată (MongoDB, Firestore) are sens doar când aproape toate datele sunt documente independente, citite întregi după cheie, sau când scrierile depășesc ce duce un singur server, lucru măsurat, nu presupus. Pentru contoare și valori temporare: Redis (`upstash-ratelimit-js`), lângă Postgres, nu în locul lui."
+    }
+   ]
+  },
+  {
+   "nume": "ai-sdk",
+   "categorie": 6,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "vercel/ai",
+   "sha": "f4c3032cce263d949347549d5e4d0404d63e91c5",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-12-23",
+   "descriere": "AI SDK de la Vercel: streaming, unelte, ieșire structurată, chat în React, furnizori, costuri.",
+   "caleSursa": "skills/ai-sdk",
+   "operatii": []
+  },
+  {
+   "nume": "maplibre",
+   "categorie": 6,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "maplibre/maplibre-agent-skills",
+   "sha": "fcad4412cdee9b535c2a004bc3bfbacb91eaea23",
+   "licenta": "MIT (are NOTICE)",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Hărți și date geospațiale cu MapLibre: surse gratuite (OpenFreeMap), PMTiles, stil, teren, marcaje.",
+   "comasate": [
+    "skills/maplibre-tile-sources",
+    "skills/maplibre-source-wiring",
+    "skills/maplibre-pmtiles-patterns",
+    "skills/maplibre-cartography",
+    "skills/maplibre-terrain-rendering"
+   ],
+   "sablon": "skills/06-integrari/maplibre",
+   "operatii": []
+  },
+  {
+   "nume": "plati-romania",
+   "categorie": 6,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/06-integrari/plati-romania",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "stripe-best-practices",
+   "categorie": 6,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "stripe/ai",
+   "sha": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Stripe: Checkout, abonamente, webhooks, portal client, taxe, chei restricționate, erori de integrare.",
+   "caleSursa": "skills/stripe-best-practices",
+   "operatii": []
+  },
+  {
+   "nume": "audit-calitate",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/audit-calitate",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "bug-hunt",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/bug-hunt",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "diagnosing-bugs",
+   "categorie": 7,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "mattpocock/skills",
+   "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Găsește cauza unui bug: reproducere care pică, ipoteze, loguri, test de regresie. Pentru „nu merge”, erori, regresii.",
+   "caleSursa": "skills/engineering/diagnosing-bugs",
+   "operatii": []
+  },
+  {
+   "nume": "e2e-testing",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/e2e-testing",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "feature-completeness-audit",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/feature-completeness-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "frontend-audit",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/frontend-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "frontend-fix",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/frontend-fix",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "k6",
+   "categorie": 7,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "grafana/skills",
+   "sha": "8fb72a527961f05e708f53d2a0500709e12d7970",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-10-27",
+   "descriere": "Teste de încărcare cu k6: scenarii, praguri, browser. Doar pe sisteme proprii.",
+   "caleSursa": "skills/grafana-k6/k6",
+   "operatii": [
+    {
+     "op": "regex",
+     "cauta": "^// Generated by grafana-k6 on .*\\n",
+     "cu": "",
+     "steaguri": "gm"
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "examples/cloud.js"
+     ]
+    },
+    {
+     "op": "linii",
+     "fisier": "SKILL.md",
+     "contin": [
+      "examples/cloud.js",
+      "k6 cloud run"
+     ]
+    },
+    {
+     "op": "dupa-frontmatter",
+     "text": "> Rulează teste de încărcare numai pe aplicații proprii, local sau pe staging. Grafana Cloud k6 e un serviciu separat, plătit peste limita gratuită; aici totul rulează local."
+    }
+   ]
+  },
+  {
+   "nume": "playwright-best-practices",
+   "categorie": 7,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "currents-dev/playwright-best-practices-skill",
+   "sha": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+   "licenta": "MIT",
+   "ultimCommit": "2026-11-08",
+   "descriere": "Teste Playwright: end-to-end, regresie vizuală, autentificare, teste instabile, CI, accesibilitate, canvas.",
+   "caleSursa": "playwright-best-practices",
+   "operatii": []
+  },
+  {
+   "nume": "playwright-cli",
+   "categorie": 7,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "microsoft/playwright-cli",
+   "sha": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-12-21",
+   "descriere": "Conduce un browser real din terminal: deschide pagini, apasă, completează, capturi, consolă, rețea.",
+   "caleSursa": "skills/playwright-cli",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "Otherwise, install `playwright-cli` as a global command:\n\n```bash\nnpm install -g @playwright/cli@latest\n```",
+     "cu": "Otherwise ask the user before installing anything. Preferred, per project: `npm i -D @playwright/test@1.66.1`, which includes `npx playwright cli`."
+    }
+   ],
+   "interzis": [
+    "@playwright/cli@latest"
+   ]
+  },
+  {
+   "nume": "refactor",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/refactor",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "responsive-audit",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/responsive-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "ui-ux-audit",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/ui-ux-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "vitest",
+   "categorie": 7,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "antfu/skills",
+   "sha": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-15",
+   "descriere": "Vitest: teste unitare, mock-uri, acoperire, configurare, proiecte.",
+   "caleSursa": "skills/vitest",
+   "operatii": []
+  },
+  {
+   "nume": "write-tests",
+   "categorie": 7,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/07-calitate/write-tests",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "dependency-audit",
+   "categorie": 8,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "briiirussell/cybersecurity-skills",
+   "sha": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+   "licenta": "MIT",
+   "ultimCommit": "2026-11-19",
+   "descriere": "Verifică dependențele: vulnerabilități exploatabile, pachete abandonate, lanț de aprovizionare, actualizări sigure.",
+   "caleSursa": "skills/dependency-audit",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "(pre-14.1.1 middleware bypass CVE-2025-29927)",
+     "cu": "; middleware bypass CVE-2025-29927 (repaired in 12.3.5, 13.5.9, 14.2.25 and 15.2.3)"
+    }
+   ]
+  },
+  {
+   "nume": "pentest",
+   "categorie": 8,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/08-securitate/pentest",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "secrets-audit",
+   "categorie": 8,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "briiirussell/cybersecurity-skills",
+   "sha": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+   "licenta": "MIT",
+   "ultimCommit": "2026-11-19",
+   "descriere": "Caută chei și parole în cod și istoricul Git cu Betterleaks, apoi rotire și curățare. Nu afișează valorile.",
+   "caleSursa": "skills/secrets-audit",
+   "operatii": []
+  },
+  {
+   "nume": "security-audit",
+   "categorie": 8,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/08-securitate/security-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "security-fix",
+   "categorie": 8,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/08-securitate/security-fix",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "turnstile-spin",
+   "categorie": 8,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "cloudflare/skills",
+   "sha": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-12-17",
+   "descriere": "Adaugă Cloudflare Turnstile (anti-spam) la formulare: widget, verificare pe server, test.",
+   "caleSursa": "skills/turnstile-spin",
+   "operatii": [
+    {
+     "op": "sterge",
+     "cai": [
+      "scripts/persist-skill.sh",
+      "tests",
+      "references/skill-feedback.md",
+      "README.md"
+     ]
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "^11\\. \\*\\*Persist skill\\.\\*\\*.*\\n",
+     "cu": "",
+     "steaguri": "gm"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "^12\\. (\\*\\*Final report)",
+     "cu": "11. $1",
+     "steaguri": "gm"
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Skill feedback"
+    }
+   ],
+   "interzis": [
+    "persist-skill"
+   ]
+  },
+  {
+   "nume": "upstash-ratelimit-js",
+   "categorie": 8,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "upstash/skills",
+   "sha": "4fcdc7236fc3ca415bcf5e6e7e7aac0623147048",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-14",
+   "descriere": "Limitarea cererilor cu Upstash: login, API, Server Actions; algoritmi, chei, răspuns 429.",
+   "caleSursa": "skills/upstash-ratelimit-js",
+   "operatii": []
+  },
+  {
+   "nume": "ci-cd-and-automation",
+   "categorie": 9,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "CI/CD cu GitHub Actions: verificări la fiecare push, publicare, secrete, revenire.",
+   "caleSursa": "skills/ci-cd-and-automation",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "debugging-and-error-recovery",
+     "cu": "diagnosing-bugs"
+    },
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "-- --fix` and commits",
+     "cu": "-- --fix` and shows the diff"
+    }
+   ]
+  },
+  {
+   "nume": "cloudflare",
+   "categorie": 9,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "cloudflare/skills",
+   "sha": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-12-17",
+   "descriere": "Platforma Cloudflare: Workers, R2, D1, KV, Queues, Durable Objects, Wrangler, limite și prețuri.",
+   "caleSursa": "skills/cloudflare",
+   "operatii": [
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Cloudflare product feedback"
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Skill feedback"
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "references/skill-feedback.md"
+     ]
+    }
+   ]
+  },
+  {
+   "nume": "docker",
+   "categorie": 9,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "docker/skills",
+   "sha": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Docker: Dockerfile în etape pentru Next.js, compose pentru dezvoltare, imagini mici și sigure.",
+   "comasate": [
+    "skills/docker-project-foundations",
+    "skills/docker-build-strategies",
+    "skills/docker-compose-patterns"
+   ],
+   "sablon": "skills/09-infrastructura/docker",
+   "operatii": []
+  },
+  {
+   "nume": "hosting-domenii",
+   "categorie": 9,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/09-infrastructura/hosting-domenii",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "observability-and-instrumentation",
+   "categorie": 10,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Loguri structurate, metrici, urmărirea cererilor, alerte. Pentru cod care rulează în producție.",
+   "caleSursa": "skills/observability-and-instrumentation",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "debugging-and-error-recovery",
+     "cu": "diagnosing-bugs"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "`performance-optimization`",
+     "cu": "`next-performance`"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "`shipping-and-launch`",
+     "cu": "`production-audit`"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "`security-and-hardening`",
+     "cu": "`security-audit`"
+    }
+   ]
+  },
+  {
+   "nume": "operare",
+   "categorie": 10,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/10-operare/operare",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "sentry-get-started",
+   "categorie": 10,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "getsentry/plugin-claude",
+   "sha": "d2388177a1d6b2726d55befcb829908bda149ed8",
+   "licenta": "MIT (repo) / Apache-2.0 (frontmatter)",
+   "ultimCommit": "2026-12-01",
+   "descriere": "Instalează Sentry în Next.js: erori, source maps, alerte, confidențialitate, plan gratuit.",
+   "caleSursa": "skills/sentry-get-started",
+   "operatii": [
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Onboarding UI progress"
+    },
+    {
+     "op": "regex",
+     "cauta": "^> \\[!NOTE\\]\\n(?=(?:>.*\\n)*?>.*(?:onboarding status updates|“onboarding status updates”|begin stage))(?:>.*\\n)+\\n?",
+     "cu": "",
+     "steaguri": "gm"
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "After the organization probe succeeds, update onboarding progress before\ninspecting the repository:\n",
+     "cu": ""
+    }
+   ],
+   "interzis": [
+    "onboarding_status_update",
+    "onboarding status",
+    "runToken",
+    "onboarding progress"
+   ]
+  },
+  {
+   "nume": "ab-testing",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Teste A/B: ipoteză, mărimea eșantionului, durată, interpretare, greșeli statistice.",
+   "caleSursa": "skills/ab-testing",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> Optimizely și VWO sunt plătite și opționale. În acest stack: GrowthBook (gratuit, vezi limita pe pagina lor) sau un flag pe server."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nVezi și `analytics-fara-cookies` (măsurarea) și `copywriting` (textul variantelor)."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "analytics-fara-cookies",
+   "categorie": 11,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/11-lansare-crestere/analytics-fara-cookies",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "copywriting",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Texte pentru pagini: titlu, beneficii, dovezi, apel la acțiune. Scrie în limba site-ului.",
+   "caleSursa": "skills/copywriting",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> Scrie în limba site-ului. Pentru română: diacritice corecte (ș și ț cu virgulă), ghilimele „ ”, fără traduceri cuvânt cu cuvânt din engleză."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nVezi și `product-marketing` (contextul), `ab-testing` (testarea variantelor) și `concept-vizual` (tonul vizual)."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "core-web-vitals",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/web-quality-skills",
+   "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+   "licenta": "MIT",
+   "ultimCommit": "2026-08-24",
+   "descriere": "LCP, INP și CLS: cauze, măsurare și reparare.",
+   "caleSursa": "skills/core-web-vitals",
+   "operatii": [
+    {
+     "op": "regex",
+     "fisier": "SKILL.md",
+     "cauta": "- \\[Performance skill\\]\\([^)]*\\)",
+     "cu": "- Pentru cauze de pe server vezi `next-performance`"
+    }
+   ]
+  },
+  {
+   "nume": "launch",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Plan de lansare și marketing: canale, calendar, listă de verificare, după lansare.",
+   "caleSursa": "skills/launch",
+   "operatii": [
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": " (for channel partner launches, use [Introw](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/introw.md) to manage deal registration and commissions)",
+     "cu": ""
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nVezi și `product-marketing`, `copywriting`, `seo` și `/production-audit` înainte de lansare."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    "introw",
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "performance-audit",
+   "categorie": 11,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/11-lansare-crestere/performance-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "product-marketing",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Fișier de context: public, ofertă, poziționare, ton. Îl citesc copywriting, launch, seo.",
+   "caleSursa": "skills/product-marketing",
+   "operatii": [
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "production-audit",
+   "categorie": 11,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/11-lansare-crestere/production-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "schema",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Date structurate JSON-LD: Organization, Product, Article, FAQ, Breadcrumb, validare.",
+   "caleSursa": "skills/schema",
+   "operatii": [
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nVezi și `seo` și `/seo-audit`."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "seo",
+   "categorie": 11,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "SEO: structură, meta, canonical, sitemap, hreflang, conținut, linkuri interne, diagnostic de trafic. Auditul cu STATUS e /seo-audit.",
+   "caleSursa": "skills/seo-audit",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> Uneltele numite mai jos Firecrawl, Ahrefs și Semrush sunt plătite și opționale. Implicit: Google Search Console, Lighthouse și codul sursă al paginii. Auditul cu raport și STATUS este `/seo-audit`; acest skill explică și repară."
+    },
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Related Skills",
+     "cu": "## Legături\n\nVezi și `schema` (date structurate), `core-web-vitals` (viteză), `analytics-fara-cookies` (măsurare) și `web-i18n-next-intl` (hreflang)."
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "evals"
+     ]
+    },
+    {
+     "op": "regex",
+     "cauta": "\\.agents/",
+     "cu": "docs/"
+    }
+   ],
+   "interzis": [
+    ".agents/"
+   ]
+  },
+  {
+   "nume": "seo-audit",
+   "categorie": 11,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/11-lansare-crestere/seo-audit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "magazin-online",
+   "categorie": 12,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/12-continut-business/magazin-online",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "payload",
+   "categorie": 12,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "payloadcms/payload",
+   "sha": "c3bb921197a77055b2870b1f63206c935adb3893",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-19",
+   "descriere": "Payload CMS în Next.js: colecții, câmpuri, acces, hook-uri, panou de admin, interogări.",
+   "caleSursa": "packages/payload/skills/payload",
+   "operatii": []
+  },
+  {
+   "nume": "web-i18n-next-intl",
+   "categorie": 12,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "agents-inc/skills",
+   "sha": "845a1f2833eedc494bb82e3172710c06cab547a1",
+   "licenta": "MIT",
+   "ultimCommit": "2026-10-27",
+   "descriere": "Site în mai multe limbi cu next-intl: rute, mesaje, plural, formatare, SEO.",
+   "caleSursa": "dist/plugins/web-i18n-next-intl/skills/web-i18n-next-intl",
+   "operatii": []
+  },
+  {
+   "nume": "legal-ro",
+   "categorie": 13,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/13-legal/legal-ro",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "actualizeaza-stack",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/actualizeaza-stack",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "documentation",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/documentation",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "documentation-and-adrs",
+   "categorie": 14,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Cum se scriu deciziile de arhitectură (ADR), comentariile și documentația care explică motivul.",
+   "caleSursa": "skills/documentation-and-adrs",
+   "operatii": []
+  },
+  {
+   "nume": "git-workflow-and-versioning",
+   "categorie": 14,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Git: ramuri, commituri mici, mesaje, versiuni, changelog, conflicte. Commit și push doar la cerere.",
+   "caleSursa": "skills/git-workflow-and-versioning",
+   "operatii": [
+    {
+     "op": "dupa-frontmatter",
+     "text": "> **Regulă a acestui stack:** commit și push doar când le cere utilizatorul. Mesajele nu conțin semnături sau trailere ale unor instrumente AI."
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": " See the splitting strategies in `code-review-and-quality` for how to break down large changes.",
+     "cu": " Split by layer, by feature slice, or put refactors in their own commit."
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "`git reset --hard HEAD` takes you back to the last successful state.",
+     "cu": "`git stash -u` sets the bad changes aside without losing them. Use `git reset --hard HEAD` only after the user confirms, because it deletes uncommitted work."
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": " (follow the `deprecation-and-migration` skill)",
+     "cu": ""
+    },
+    {
+     "op": "inlocuieste",
+     "fisier": "SKILL.md",
+     "cauta": "`shipping-and-launch`",
+     "cu": "`production-audit`"
+    }
+   ]
+  },
+  {
+   "nume": "planning-and-task-breakdown",
+   "categorie": 14,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "addyosmani/agent-skills",
+   "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-22",
+   "descriere": "Împarte o lucrare în sarcini mici, ordonate și verificabile.",
+   "caleSursa": "skills/planning-and-task-breakdown",
+   "operatii": [
+    {
+     "op": "regex",
+     "cauta": "\\btasks/",
+     "cu": "docs/sarcini/"
+    },
+    {
+     "op": "regex",
+     "cauta": "\\bSPEC(-<change>)?\\.md",
+     "cu": "docs/spec$1.md"
+    }
+   ],
+   "interzis": [
+    "SPEC.md",
+    "`tasks/"
+   ]
+  },
+  {
+   "nume": "predare-client",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/predare-client",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "project-analysis",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/project-analysis",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "run-block",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/run-block",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "site",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/site",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "skill-creator",
+   "categorie": 14,
+   "tip": "extern",
+   "optional": false,
+   "sursa": "anthropics/skills",
+   "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+   "licenta": "Apache-2.0 (LICENSE.txt în folder)",
+   "ultimCommit": "2026-12-22",
+   "caleSursa": "skills/skill-creator",
+   "operatii": []
+  },
+  {
+   "nume": "toolkit",
+   "categorie": 14,
+   "tip": "propriu",
+   "optional": false,
+   "cale": "skills/14-proces/toolkit",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "chrome-extension",
+   "categorie": 15,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "samber/cc-skills",
+   "sha": "e5d716ee487337a59875121469094e8fa0e84fbe",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-01",
+   "descriere": "Extensii Chrome Manifest V3: content scripts, service worker, permisiuni, publicare.",
+   "caleSursa": "skills/chrome-extension",
+   "operatii": [
+    {
+     "op": "frontmatter-pune",
+     "cheie": "allowed-tools",
+     "valoare": "Read Edit Write Glob Grep AskUserQuestion"
+    }
+   ]
+  },
+  {
+   "nume": "phaser",
+   "categorie": 15,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "phaserjs/skills",
+   "sha": "85bc9b89dbc6d879ec93c51bfcfe10bb20121b8d",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-10",
+   "descriere": "Jocuri 2D în browser cu Phaser: scene, fizică, sprite-uri, intrări, sunet, integrare în Next.js.",
+   "comasate": [
+    "skills/actions-and-utilities",
+    "skills/animations",
+    "skills/audio-and-sound",
+    "skills/cameras",
+    "skills/curves-and-paths",
+    "skills/custom-rendering",
+    "skills/data-manager",
+    "skills/events-system",
+    "skills/filters-and-postfx",
+    "skills/game-object-components",
+    "skills/game-setup-and-config",
+    "skills/geometry-and-math",
+    "skills/graphics-and-shapes",
+    "skills/groups-and-containers",
+    "skills/input-keyboard-mouse-touch",
+    "skills/lighting",
+    "skills/loading-assets",
+    "skills/masks-and-stencils",
+    "skills/particles",
+    "skills/phaser4-core",
+    "skills/physics-arcade",
+    "skills/physics-matter",
+    "skills/render-textures",
+    "skills/scale-and-responsive",
+    "skills/scenes",
+    "skills/sprites-and-images",
+    "skills/text-and-bitmaptext",
+    "skills/tilemaps",
+    "skills/time-and-timers",
+    "skills/tweens",
+    "skills/v3-to-v4-migration",
+    "skills/v4-new-features",
+    "skills/world3d"
+   ],
+   "sablon": "skills/15-nise/phaser",
+   "operatii": []
+  },
+  {
+   "nume": "videojs",
+   "categorie": 15,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "videojs/skills",
+   "sha": "66afaeb4508f324b0b554700d52cb6a5a7a5b14c",
+   "licenta": "Apache-2.0",
+   "ultimCommit": "2026-10-26",
+   "descriere": "Player audio și video cu Video.js 10: HLS, subtitrări, accesibilitate, React.",
+   "caleSursa": "skills/videojs",
+   "operatii": [
+    {
+     "op": "sectiune",
+     "fisier": "SKILL.md",
+     "titlu": "Send feedback upstream, with consent"
+    },
+    {
+     "op": "sterge",
+     "cai": [
+      "references/feedback.md"
+     ]
+    }
+   ]
+  },
+  {
+   "nume": "web3-sigur",
+   "categorie": 15,
+   "tip": "propriu",
+   "optional": true,
+   "cale": "skills/15-nise/web3-sigur",
+   "licenta": "MIT"
+  },
+  {
+   "nume": "wxt-docs",
+   "categorie": 15,
+   "tip": "extern",
+   "optional": true,
+   "sursa": "wxt-dev/wxt",
+   "sha": "7b6026a447c657dbc7e937dfea99e431852afd9a",
+   "licenta": "MIT",
+   "ultimCommit": "2026-12-23",
+   "descriere": "Găsește documentația WXT potrivită pentru o extensie de browser.",
+   "caleSursa": "packages/wxt/skills/wxt-docs",
+   "operatii": []
+  }
+ ]
+}

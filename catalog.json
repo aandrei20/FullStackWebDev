@@ -1,0 +1,1702 @@
+{
+ "blocuri": [
+  "Oricând",
+  "Plan",
+  "Design",
+  "Frontend",
+  "Backend și date",
+  "Teste și calitate",
+  "Securitate",
+  "Lansare",
+  "După lansare"
+ ],
+ "skilluri": [
+  {
+   "nume": "site",
+   "bloc": 0,
+   "ce": "Construiește un site cap-coadă, pe blocuri, cu audit la finalul fiecăruia.",
+   "cand": "Vrei un site de la zero și să fii condus pas cu pas"
+  },
+  {
+   "nume": "toolkit",
+   "bloc": 0,
+   "ce": "Arată ce rapoarte există, ce stare au și ce comandă urmează. Doar citește.",
+   "cand": "Nu mai știi unde ai rămas"
+  },
+  {
+   "nume": "project-analysis",
+   "bloc": 0,
+   "ce": "Analizează un proiect existent: tehnologii, funcții, lipsuri, build și teste. Nu modifică nimic.",
+   "cand": "Ai deja un proiect și vrei să știi în ce stare e"
+  },
+  {
+   "nume": "run-block",
+   "bloc": 0,
+   "ce": "Rulează audit, reparare și audit din nou, cel mult 3 cicluri.",
+   "cand": "Vrei ca un bloc de audituri să meargă singur"
+  },
+  {
+   "nume": "spec-driven-development",
+   "bloc": 1,
+   "ce": "Scrie specificația și cerințele înainte de cod: obiectiv, criterii de acceptare, limite. Pentru proiect sau funcție nouă.",
+   "cand": "La începutul oricărui proiect sau al unei funcții noi"
+  },
+  {
+   "nume": "customer-research",
+   "bloc": 1,
+   "ce": "Cercetare utilizatori: interviuri, recenzii, forumuri, sondaje, persona, limbajul clienților.",
+   "cand": "Nu ești sigur cine sunt clienții și ce vor"
+  },
+  {
+   "nume": "competitor-profiling",
+   "bloc": 1,
+   "ce": "Profil de concurent din URL: mesaj, ofertă, prețuri, puncte slabe. Doar surse publice gratuite.",
+   "cand": "Vrei să știi ce fac concurenții"
+  },
+  {
+   "nume": "product-marketing",
+   "bloc": 1,
+   "ce": "Fișier de context: public, ofertă, poziționare, ton. Îl citesc copywriting, launch, seo.",
+   "cand": "Înainte de primele texte"
+  },
+  {
+   "nume": "planificare",
+   "bloc": 1,
+   "ce": "Planificare: arhitectură, alegerea stack-ului, estimare de timp și cost, riscuri. Scrie docs/plan.md înainte de cod.",
+   "cand": "Trebuie alese tehnologiile, costurile și termenele"
+  },
+  {
+   "nume": "planning-and-task-breakdown",
+   "bloc": 1,
+   "ce": "Împarte planul în sarcini mici, în ordine, fiecare cu un mod de verificare.",
+   "cand": "Planul e gata și trebuie împărțit în sarcini"
+  },
+  {
+   "nume": "git-workflow-and-versioning",
+   "bloc": 1,
+   "ce": "Git: ramuri, commituri mici, mesaje, versiuni, changelog, conflicte. Commit și push doar la cerere.",
+   "cand": "Pornești un repo sau ai un conflict în Git"
+  },
+  {
+   "nume": "documentation-and-adrs",
+   "bloc": 1,
+   "ce": "Cum se scriu deciziile de arhitectură (ADR), comentariile și documentația care explică motivul.",
+   "cand": "Iei o decizie greu de schimbat mai târziu"
+  },
+  {
+   "nume": "concept-vizual",
+   "bloc": 2,
+   "ce": "Pas obligatoriu înainte de orice cod de interfață: concept vizual original, referințe, semnătură, paletă, tipografie, mișcare.",
+   "cand": "Mereu, înainte de orice cod de interfață"
+  },
+  {
+   "nume": "ux-heuristics",
+   "bloc": 2,
+   "ce": "Găsește și ordonează problemele de utilizabilitate: navigare, formulare, confuzie, abandon (Nielsen, Krug).",
+   "cand": "Desenezi pagini sau oamenii se încurcă în site"
+  },
+  {
+   "nume": "logo-design",
+   "bloc": 2,
+   "ce": "Logo original în SVG: concept, construcție, variante, verificare la dimensiuni mici, planșă de prezentare.",
+   "cand": "Nu ai logo"
+  },
+  {
+   "nume": "better-typography",
+   "bloc": 2,
+   "ce": "Reguli măsurabile de tipografie web: scară, lungimea rândului, spațiere, fonturi, sublinieri.",
+   "cand": "Alegi fonturi sau textul se citește greu"
+  },
+  {
+   "nume": "better-colors",
+   "bloc": 2,
+   "ce": "Reguli măsurabile de culoare: palete OKLCH, contrast, temă deschisă și închisă.",
+   "cand": "Alegi paleta sau tema închisă"
+  },
+  {
+   "nume": "frontend-design",
+   "bloc": 2,
+   "ce": "Transformă direcția aleasă în interfață, fără aspect de șablon generat.",
+   "cand": "Construiești interfața din conceptul ales"
+  },
+  {
+   "nume": "prototype",
+   "bloc": 2,
+   "ce": "Construiește variante care diferă printr-un singur lucru, ca să alegi una.",
+   "cand": "Vrei să compari două sau trei variante reale"
+  },
+  {
+   "nume": "awwwards",
+   "bloc": 2,
+   "ce": "Site de prezentare la nivel Awwwards: direcție, scenă, ritm, capturi și critică.",
+   "cand": "Vrei un site de prezentare spectaculos"
+  },
+  {
+   "nume": "copywriting",
+   "bloc": 2,
+   "ce": "Texte pentru pagini: titlu, beneficii, dovezi, apel la acțiune. Scrie în limba site-ului.",
+   "cand": "Scrii textele paginilor"
+  },
+  {
+   "nume": "typescript-tailwind",
+   "bloc": 3,
+   "ce": "TypeScript strict și Tailwind v4: tipuri la granițe, tsconfig, tokeni @theme, variante, greșeli frecvente.",
+   "cand": "Pornești proiectul sau ai erori de tipuri și stil"
+  },
+  {
+   "nume": "shadcn",
+   "bloc": 3,
+   "ce": "shadcn/ui: adaugă, compune, stilizează și repară componente; registre, teme, components.json, formulare.",
+   "cand": "Ai nevoie de butoane, ferestre, meniuri, tabele"
+  },
+  {
+   "nume": "react-best-practices",
+   "bloc": 3,
+   "ce": "React și Next.js App Router: Server Components, cascade de cereri, bundle, re-randări. La scriere și refactorizare.",
+   "cand": "Scrii sau rescrii componente React"
+  },
+  {
+   "nume": "modern-web-guidance",
+   "bloc": 3,
+   "ce": "Ghiduri Chrome locale pentru HTML/CSS/JS modern: dialog, popover, container queries, formulare, INP, compatibilitate Baseline.",
+   "cand": "Vrei soluția nativă a browserului pentru un element"
+  },
+  {
+   "nume": "stare-si-formulare",
+   "bloc": 3,
+   "ce": "Stare și formulare în React: URL, server, client, Zustand; react-hook-form + Zod, Server Actions, erori accesibile.",
+   "cand": "Ai un formular, un filtru sau un coș"
+  },
+  {
+   "nume": "better-layout",
+   "bloc": 3,
+   "ce": "Layout și responsive: spațiere, grile, aliniere, container queries, lățimi mici.",
+   "cand": "La fiecare pagină: spațiere, grile, ecrane mici"
+  },
+  {
+   "nume": "better-accessibility",
+   "bloc": 3,
+   "ce": "Accesibilitate: tastatură, focus, semantică, ARIA, formulare, cititor de ecran, mișcare redusă.",
+   "cand": "La fiecare pagină: tastatură, focus, cititor de ecran"
+  },
+  {
+   "nume": "mobile-native",
+   "bloc": 3,
+   "ce": "Interfață web care se simte nativă pe telefon: gesturi, zone sigure, tastatură, apăsări, derulare.",
+   "cand": "Site-ul trebuie să se simtă bine pe telefon"
+  },
+  {
+   "nume": "miscare-3d",
+   "bloc": 3,
+   "ce": "Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie), bugete pe mobil, mișcare redusă, postprocessing în R3F.",
+   "cand": "Înainte de orice animație sau scenă 3D"
+  },
+  {
+   "nume": "frontend-atlas",
+   "bloc": 3,
+   "ce": "Peste 460 de rețete cu cod: animații GSAP, Motion și CSS, scroll, text, fundaluri, WebGL, tranziții, plus audit de mișcare.",
+   "cand": "Cauți un efect și vrei codul lui"
+  },
+  {
+   "nume": "gsap",
+   "bloc": 3,
+   "ce": "GSAP 3.15: timeline, ScrollTrigger, pluginuri, useGSAP în React, performanță. Alegerea uneltei o face miscare-3d.",
+   "cand": "Faci o animație legată de derulare sau o secvență"
+  },
+  {
+   "nume": "lenis",
+   "bloc": 3,
+   "ce": "Derulare lină cu Lenis: legătura cu GSAP fără două motoare de cadre, Next.js, modale, WebGL, mișcare redusă.",
+   "cand": "Vrei derulare lină"
+  },
+  {
+   "nume": "react-view-transitions",
+   "bloc": 3,
+   "ce": "Tranziții între pagini și elemente comune cu <ViewTransition> în React și Next.js App Router.",
+   "cand": "Vrei tranziții între pagini"
+  },
+  {
+   "nume": "threejs",
+   "bloc": 3,
+   "ce": "Three.js și React Three Fiber: scenă, lumini, materiale, shadere, modele, fizică, postprocesare, performanță.",
+   "cand": "Construiești o scenă 3D"
+  },
+  {
+   "nume": "review-animations",
+   "bloc": 3,
+   "ce": "Verifică animațiile din cod: durată, ritm, întrerupere, mișcare redusă.",
+   "cand": "Ai terminat animațiile și vrei o a doua părere"
+  },
+  {
+   "nume": "compatibilitate-browsere",
+   "bloc": 3,
+   "ce": "Compatibilitate între browsere: Baseline, browserslist, Safari și iOS, alternative, test pe Chromium, Firefox, WebKit.",
+   "cand": "Ceva merge în Chrome, dar nu în Safari"
+  },
+  {
+   "nume": "pwa",
+   "bloc": 3,
+   "ce": "PWA în Next.js: manifest, service worker, offline, instalare, notificări push, limite iOS.",
+   "cand": "Site-ul trebuie instalat pe telefon sau să trimită notificări"
+  },
+  {
+   "nume": "web-i18n-next-intl",
+   "bloc": 3,
+   "ce": "Site în mai multe limbi cu next-intl: rute, mesaje, date, monedă, plural.",
+   "cand": "Site-ul are mai multe limbi"
+  },
+  {
+   "nume": "maplibre",
+   "bloc": 3,
+   "ce": "Hărți și date geospațiale cu MapLibre: surse gratuite (OpenFreeMap), PMTiles, stil, teren, marcaje.",
+   "cand": "Ai nevoie de o hartă sau de date geografice"
+  },
+  {
+   "nume": "next-dev-loop",
+   "bloc": 3,
+   "ce": "Verifică în aplicația pornită fiecare modificare, cu uneltele Next.js.",
+   "cand": "Lucrezi mult la o aplicație Next.js și vrei verificare continuă"
+  },
+  {
+   "nume": "next-cache-components-optimizer",
+   "bloc": 3,
+   "ce": "Cache Components în Next.js 16: ce se pune în `use cache`, ce rămâne dinamic. Nu se combină cu vinext.",
+   "cand": "Paginile Next.js se încarcă greu din cauza datelor"
+  },
+  {
+   "nume": "videojs",
+   "bloc": 3,
+   "ce": "Player audio și video cu Video.js 10: HLS, subtitrări, accesibilitate, React.",
+   "cand": "Ai player video sau audio"
+  },
+  {
+   "nume": "phaser",
+   "bloc": 3,
+   "ce": "Jocuri 2D în browser cu Phaser: scene, fizică, sprite-uri, intrări, sunet, integrare în Next.js.",
+   "cand": "Faci un joc în browser"
+  },
+  {
+   "nume": "web3-sigur",
+   "bloc": 3,
+   "ce": "Web3: conectare portofel, semnături, tranzacții pe rețea de test, riscuri. Fără chei private în cod.",
+   "cand": "Ai nevoie de portofel cripto"
+  },
+  {
+   "nume": "chrome-extension",
+   "bloc": 3,
+   "ce": "Extensii Chrome Manifest V3: content scripts, service worker, permisiuni, publicare.",
+   "cand": "Faci o extensie pentru Chrome"
+  },
+  {
+   "nume": "wxt-docs",
+   "bloc": 3,
+   "ce": "Documentația WXT pentru extensii: proiect, scripturi, mesaje, publicare.",
+   "cand": "Faci extensia cu WXT, pentru mai multe browsere"
+  },
+  {
+   "nume": "backend-design",
+   "bloc": 4,
+   "ce": "Proiectează backendul și baza de date, fără cod. Așteaptă aprobarea ta.",
+   "cand": "Aplicația are conturi, comenzi sau alte date"
+  },
+  {
+   "nume": "design-postgres-tables",
+   "bloc": 4,
+   "ce": "Reguli pentru tabele Postgres: tipuri, chei, constrângeri, indexuri.",
+   "cand": "Definești tabelele"
+  },
+  {
+   "nume": "api-and-interface-design",
+   "bloc": 4,
+   "ce": "Proiectează API-uri clare: contract, erori, paginare, versiuni.",
+   "cand": "Definești un API"
+  },
+  {
+   "nume": "graphql-schema",
+   "bloc": 4,
+   "ce": "Proiectează scheme GraphQL: tipuri, nullabilitate, paginare, mutații, erori, securitate.",
+   "cand": "Ai ales GraphQL în loc de REST"
+  },
+  {
+   "nume": "backend-build",
+   "bloc": 4,
+   "ce": "Construiește backendul aprobat, cu teste, sau repară ce au găsit auditurile.",
+   "cand": "Designul e aprobat sau backendul are probleme de reparat"
+  },
+  {
+   "nume": "backend-nextjs",
+   "bloc": 4,
+   "ce": "Backend în Next.js: Server Actions, Route Handlers, joburi, căutare Postgres, cache, API-uri externe, webhooks idempotente.",
+   "cand": "Scrii logică de server"
+  },
+  {
+   "nume": "supabase",
+   "bloc": 4,
+   "ce": "Supabase: RLS, chei, Storage, Realtime, Auth, Edge Functions, CLI. Codul pentru conturi în Next.js: backend-nextjs.",
+   "cand": "Ai nevoie de conturi, login cu Google, fișiere, timp real"
+  },
+  {
+   "nume": "supabase-postgres-best-practices",
+   "bloc": 4,
+   "ce": "Postgres rapid și sigur: indexuri, interogări lente, conexiuni, RLS eficient, blocări.",
+   "cand": "O interogare e lentă"
+  },
+  {
+   "nume": "postgres-database-migration",
+   "bloc": 4,
+   "ce": "Migrări Postgres fără oprire și fără pierderi de date.",
+   "cand": "Schimbi structura unei baze care are deja date"
+  },
+  {
+   "nume": "operare-date",
+   "bloc": 4,
+   "ce": "Backup și restaurare testată pentru Supabase, import și export CSV/Excel, rapoarte SQL.",
+   "cand": "Vrei copii de siguranță, import, export sau rapoarte"
+  },
+  {
+   "nume": "payload",
+   "bloc": 4,
+   "ce": "CMS și panou de administrare cu Payload: colecții, acces, câmpuri, hook-uri.",
+   "cand": "Clientul vrea să schimbe singur textele și produsele"
+  },
+  {
+   "nume": "stripe-best-practices",
+   "bloc": 4,
+   "ce": "Stripe: Checkout, abonamente, webhooks, portal client, taxe, chei restricționate, erori de integrare.",
+   "cand": "Încasezi cu cardul sau ai abonamente"
+  },
+  {
+   "nume": "plati-romania",
+   "bloc": 4,
+   "ce": "Plăți în România: Stripe față de Netopia, lei, facturare și e-Factura, TVA, rambursări, SCA.",
+   "cand": "Încasezi în lei sau emiți facturi în România"
+  },
+  {
+   "nume": "magazin-online",
+   "bloc": 4,
+   "ce": "Magazin online: produse, coș, stoc, comenzi, livrare în România, retur 14 zile, SEO de produs.",
+   "cand": "Vinzi produse"
+  },
+  {
+   "nume": "resend",
+   "bloc": 4,
+   "ce": "Trimite și primește emailuri cu Resend: API, domeniu, webhooks, șabloane, erori.",
+   "cand": "Site-ul trimite emailuri"
+  },
+  {
+   "nume": "react-email",
+   "bloc": 4,
+   "ce": "Șabloane de email în React: componente, stil, previzualizare, compatibilitate cu clienții de email.",
+   "cand": "Desenezi emailurile"
+  },
+  {
+   "nume": "email-best-practices",
+   "bloc": 4,
+   "ce": "Livrabilitate și conformitate email: SPF, DKIM, DMARC, consimțământ, dezabonare, respingeri.",
+   "cand": "Emailurile ajung în spam"
+  },
+  {
+   "nume": "ai-sdk",
+   "bloc": 4,
+   "ce": "AI SDK de la Vercel: streaming, unelte, ieșire structurată, chat în React, furnizori, costuri.",
+   "cand": "Vrei chat sau alte funcții AI în site"
+  },
+  {
+   "nume": "upstash-ratelimit-js",
+   "bloc": 4,
+   "ce": "Limitarea cererilor cu Upstash: login, API, Server Actions; algoritmi, chei, răspuns 429.",
+   "cand": "Ai login, formulare publice sau ceva ce costă la fiecare cerere"
+  },
+  {
+   "nume": "turnstile-spin",
+   "bloc": 4,
+   "ce": "Adaugă Cloudflare Turnstile (anti-spam) la formulare: widget, verificare pe server, test.",
+   "cand": "Primești spam prin formulare"
+  },
+  {
+   "nume": "frontend-audit",
+   "bloc": 5,
+   "ce": "Audit funcțional frontend: pagini, componente, formulare, navigare, build, lint. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Blocul de frontend e gata"
+  },
+  {
+   "nume": "ui-ux-audit",
+   "bloc": 5,
+   "ce": "Audit UI/UX cu dovezi: ierarhie, stări, contrast, ținte tactile, axe-core. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Blocul de frontend e gata"
+  },
+  {
+   "nume": "responsive-audit",
+   "bloc": 5,
+   "ce": "Verifică toate paginile la 9 lățimi, cu capturi: overflow, text tăiat, meniuri. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Blocul de frontend e gata"
+  },
+  {
+   "nume": "feature-completeness-audit",
+   "bloc": 5,
+   "ce": "Caută funcții lipsă sau promise: acțiuni fără pereche, butoane moarte, stări fără ieșire. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Blocul de frontend e gata"
+  },
+  {
+   "nume": "frontend-fix",
+   "bloc": 5,
+   "ce": "Repară problemele de frontend găsite de audituri. Nu atinge backendul.",
+   "cand": "Un audit de frontend a dat FAIL"
+  },
+  {
+   "nume": "backend-audit",
+   "bloc": 5,
+   "ce": "Verifică backendul: endpointuri, validare, acces între conturi, RLS, migrări, teste. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Blocul de backend e gata"
+  },
+  {
+   "nume": "vitest",
+   "bloc": 5,
+   "ce": "Vitest: configurare, teste, înlocuiri, acoperire.",
+   "cand": "Scrii teste pentru funcții și componente"
+  },
+  {
+   "nume": "write-tests",
+   "bloc": 5,
+   "ce": "Scrie teste unitare și de integrare pentru zonele importante.",
+   "cand": "Vrei teste pentru codul existent"
+  },
+  {
+   "nume": "playwright-best-practices",
+   "bloc": 5,
+   "ce": "Teste Playwright: end-to-end, regresie vizuală, autentificare, teste instabile, CI, accesibilitate, canvas.",
+   "cand": "Scrii teste în browser"
+  },
+  {
+   "nume": "playwright-cli",
+   "bloc": 5,
+   "ce": "Conduce un browser din terminal: deschide, apasă, completează, fotografiază.",
+   "cand": "Claude trebuie să deschidă site-ul și să se uite la el"
+  },
+  {
+   "nume": "e2e-testing",
+   "bloc": 5,
+   "ce": "Scrie și rulează teste cap-coadă cu Playwright.",
+   "cand": "Vrei să testezi site-ul ca un vizitator"
+  },
+  {
+   "nume": "bug-hunt",
+   "bloc": 5,
+   "ce": "Caută bug-uri reproductibile: cazuri-limită, dublu-click, rețea lentă.",
+   "cand": "Vrei să găsești bug-uri înaintea clienților"
+  },
+  {
+   "nume": "diagnosing-bugs",
+   "bloc": 5,
+   "ce": "Găsește cauza unui bug: reproducere, ipoteze, dovadă, test.",
+   "cand": "Ai un bug și nu știi de unde vine"
+  },
+  {
+   "nume": "k6",
+   "bloc": 5,
+   "ce": "Teste de încărcare cu k6: scenarii, praguri, browser. Doar pe sisteme proprii.",
+   "cand": "Aștepți mult trafic"
+  },
+  {
+   "nume": "audit-calitate",
+   "bloc": 5,
+   "ce": "Audit de calitate pe tot codul: complexitate, duplicare, cod mort, tipuri, erori. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Blocul de teste e gata"
+  },
+  {
+   "nume": "refactor",
+   "bloc": 5,
+   "ce": "Îmbunătățește structura codului fără să schimbe ce face.",
+   "cand": "Codul merge, dar e greu de schimbat"
+  },
+  {
+   "nume": "security-audit",
+   "bloc": 6,
+   "ce": "Audit de securitate pe cod: Semgrep, dependențe, secrete, OWASP, verificarea falsurilor. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Înainte de lansare și după schimbări la login sau plăți"
+  },
+  {
+   "nume": "dependency-audit",
+   "bloc": 6,
+   "ce": "Verifică dependențele: vulnerabilități exploatabile, pachete abandonate, lanț de aprovizionare, actualizări sigure.",
+   "cand": "Lunar și înainte de lansare"
+  },
+  {
+   "nume": "secrets-audit",
+   "bloc": 6,
+   "ce": "Caută chei și parole în cod și istoricul Git cu Betterleaks, apoi rotire și curățare. Nu afișează valorile.",
+   "cand": "Înainte de primul push și înainte de lansare"
+  },
+  {
+   "nume": "pentest",
+   "bloc": 6,
+   "ce": "Încearcă să spargă aplicația ta, doar local sau pe staging.",
+   "cand": "Aplicația rulează local sau pe staging"
+  },
+  {
+   "nume": "security-fix",
+   "bloc": 6,
+   "ce": "Repară vulnerabilitățile confirmate, cu test pentru fiecare.",
+   "cand": "Un audit de securitate a dat FAIL"
+  },
+  {
+   "nume": "hosting-domenii",
+   "bloc": 7,
+   "ce": "Alege hostingul gratuit sau plătit, domenii și DNS, scalare, costuri. Pași pentru Vercel și Cloudflare.",
+   "cand": "Alegi unde stă site-ul și ce domeniu are"
+  },
+  {
+   "nume": "cloudflare",
+   "bloc": 7,
+   "ce": "Platforma Cloudflare: Workers, R2, D1, KV, Queues, Durable Objects, Wrangler, limite și prețuri.",
+   "cand": "Găzduiești pe Cloudflare"
+  },
+  {
+   "nume": "docker",
+   "bloc": 7,
+   "ce": "Docker: Dockerfile în etape pentru Next.js, compose pentru dezvoltare, imagini mici și sigure.",
+   "cand": "Ai server propriu sau vrei același mediu peste tot"
+  },
+  {
+   "nume": "ci-cd-and-automation",
+   "bloc": 7,
+   "ce": "Verificări și publicare automate cu GitHub Actions.",
+   "cand": "Vrei ca testele să ruleze singure la fiecare modificare"
+  },
+  {
+   "nume": "observability-and-instrumentation",
+   "bloc": 7,
+   "ce": "Loguri structurate, măsurători și alerte utile.",
+   "cand": "Vrei să știi ce se întâmplă în producție"
+  },
+  {
+   "nume": "sentry-get-started",
+   "bloc": 7,
+   "ce": "Instalează Sentry în Next.js: erori, source maps, alerte, confidențialitate, plan gratuit.",
+   "cand": "Vrei să afli de erori înaintea clienților"
+  },
+  {
+   "nume": "seo",
+   "bloc": 7,
+   "ce": "SEO: structură, meta, canonical, sitemap, hreflang, conținut, linkuri interne, diagnostic de trafic. Auditul cu STATUS e /seo-audit.",
+   "cand": "Vrei să apari în Google"
+  },
+  {
+   "nume": "schema",
+   "bloc": 7,
+   "ce": "Date structurate JSON-LD: Organization, Product, Article, FAQ, Breadcrumb, validare.",
+   "cand": "Vrei rezultate bogate în Google: preț, stele, întrebări"
+  },
+  {
+   "nume": "core-web-vitals",
+   "bloc": 7,
+   "ce": "Repară LCP, INP și CLS, cele trei măsurători de viteză ale Google.",
+   "cand": "Lighthouse arată roșu sau portocaliu"
+  },
+  {
+   "nume": "next-performance",
+   "bloc": 7,
+   "ce": "Diagnostic pentru pagini Next.js lente: server, cache sau browser. Pornește de la o măsurătoare.",
+   "cand": "O pagină Next.js e lentă"
+  },
+  {
+   "nume": "next-bundle-optimizer",
+   "bloc": 7,
+   "ce": "Găsește și micșorează JavaScriptul trimis în browser.",
+   "cand": "Site-ul descarcă prea mult JavaScript"
+  },
+  {
+   "nume": "legal-ro",
+   "bloc": 7,
+   "ce": "Legal în România: GDPR, cookie-uri, termeni, politici, ANPC, licențe de cod, fonturi și imagini. Nu înlocuiește un avocat.",
+   "cand": "Înainte de lansare"
+  },
+  {
+   "nume": "analytics-fara-cookies",
+   "bloc": 7,
+   "ce": "Analytics fără cookie-uri cu Umami: evenimente, obiective, pâlnii, legătura cu GDPR.",
+   "cand": "Vrei să vezi câți oameni intră"
+  },
+  {
+   "nume": "documentation",
+   "bloc": 7,
+   "ce": "Scrie README și documentația, verificând fiecare comandă.",
+   "cand": "Proiectul e aproape gata"
+  },
+  {
+   "nume": "performance-audit",
+   "bloc": 7,
+   "ce": "Audit de performanță pe build de producție: Lighthouse, Core Web Vitals, bundle, API, DB. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Înainte de lansare"
+  },
+  {
+   "nume": "seo-audit",
+   "bloc": 7,
+   "ce": "Audit SEO tehnic cu dovezi: meta, sitemap, robots, date structurate, indexare. Raport cu STATUS. Nu modifică codul.",
+   "cand": "Înainte de lansare"
+  },
+  {
+   "nume": "production-audit",
+   "bloc": 7,
+   "ce": "Verdict final înainte de lansare: reverifică build, teste, scanări, Lighthouse și toate rapoartele. Nu modifică codul.",
+   "cand": "Ultimul pas înainte de publicare"
+  },
+  {
+   "nume": "operare",
+   "bloc": 8,
+   "ce": "Incidente, mentenanță și actualizări: runbook, postmortem, uptime, revenire, calendar lunar.",
+   "cand": "Site-ul e publicat"
+  },
+  {
+   "nume": "launch",
+   "bloc": 8,
+   "ce": "Plan de lansare și marketing: canale, calendar, listă de verificare, după lansare.",
+   "cand": "Anunți site-ul"
+  },
+  {
+   "nume": "ab-testing",
+   "bloc": 8,
+   "ce": "Teste A/B: ipoteză, mărimea eșantionului, durată, interpretare, greșeli statistice.",
+   "cand": "Ai destui vizitatori ca să compari două variante"
+  },
+  {
+   "nume": "predare-client",
+   "bloc": 8,
+   "ce": "Predare către client: conturi, acces, documente, instruire, garanție, facturare, listă finală.",
+   "cand": "Site-ul e pentru altcineva"
+  },
+  {
+   "nume": "skill-creator",
+   "bloc": 8,
+   "ce": "Creează și testează skilluri noi pentru Claude Code.",
+   "cand": "Vrei un skill al tău"
+  },
+  {
+   "nume": "actualizeaza-stack",
+   "bloc": 8,
+   "ce": "Caută versiuni și skilluri mai bune, propune schimbări, aplică după confirmare.",
+   "cand": "O dată la 2-3 luni"
+  }
+ ],
+ "elemente": [
+  {
+   "id": "1.1",
+   "categorie": "Planificare",
+   "element": "Cerințe",
+   "skill": "spec-driven-development",
+   "altele": [
+    "project-analysis",
+    "feature-completeness-audit"
+   ],
+   "unealta": "Markdown în docs/",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "1.2",
+   "categorie": "Planificare",
+   "element": "Cercetare utilizatori și concurență",
+   "skill": "customer-research",
+   "altele": [
+    "competitor-profiling"
+   ],
+   "unealta": "WebFetch, surse publice",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "1.3",
+   "categorie": "Planificare",
+   "element": "Arhitectură",
+   "skill": "planificare",
+   "altele": [
+    "backend-design"
+   ],
+   "unealta": "Mermaid, ADR",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "1.4",
+   "categorie": "Planificare",
+   "element": "Alegerea stack-ului",
+   "skill": "planificare",
+   "altele": [],
+   "unealta": "Next.js 16 + TypeScript + Tailwind + Supabase",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "1.5",
+   "categorie": "Planificare",
+   "element": "Estimare",
+   "skill": "planificare",
+   "altele": [],
+   "unealta": "estimare pe trei valori",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "2.1",
+   "categorie": "Design",
+   "element": "UI",
+   "skill": "frontend-design",
+   "altele": [
+    "concept-vizual",
+    "ui-ux-audit"
+   ],
+   "unealta": "Tailwind 4, shadcn/ui",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "2.2",
+   "categorie": "Design",
+   "element": "UX",
+   "skill": "ux-heuristics",
+   "altele": [
+    "ui-ux-audit"
+   ],
+   "unealta": "euristici Nielsen și Krug",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "2.3",
+   "categorie": "Design",
+   "element": "Design system",
+   "skill": "shadcn",
+   "altele": [
+    "better-colors",
+    "better-typography"
+   ],
+   "unealta": "shadcn/ui, tokeni @theme",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "2.4",
+   "categorie": "Design",
+   "element": "Tipografie și culori",
+   "skill": "better-typography",
+   "altele": [
+    "better-colors"
+   ],
+   "unealta": "next/font, OKLCH",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "2.5",
+   "categorie": "Design",
+   "element": "Branding",
+   "skill": "logo-design",
+   "altele": [],
+   "unealta": "SVG",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "2.6",
+   "categorie": "Design",
+   "element": "Prototipare",
+   "skill": "prototype",
+   "altele": [
+    "awwwards"
+   ],
+   "unealta": "variante direct în cod",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "3.1",
+   "categorie": "Frontend",
+   "element": "HTML/CSS",
+   "skill": "modern-web-guidance",
+   "altele": [],
+   "unealta": "platforma web, Baseline",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "3.2",
+   "categorie": "Frontend",
+   "element": "JavaScript/TypeScript",
+   "skill": "typescript-tailwind",
+   "altele": [],
+   "unealta": "TypeScript 6, Tailwind 4",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "3.3",
+   "categorie": "Frontend",
+   "element": "Framework-uri",
+   "skill": "react-best-practices",
+   "altele": [
+    "next-performance",
+    "next-bundle-optimizer",
+    "next-dev-loop",
+    "next-cache-components-optimizer",
+    "frontend-audit",
+    "frontend-fix"
+   ],
+   "unealta": "Next.js 16.5, React 19.3",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "3.4",
+   "categorie": "Frontend",
+   "element": "Componente",
+   "skill": "shadcn",
+   "altele": [
+    "frontend-atlas"
+   ],
+   "unealta": "shadcn/ui, Magic UI, React Bits",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "3.5",
+   "categorie": "Frontend",
+   "element": "State management",
+   "skill": "stare-si-formulare",
+   "altele": [],
+   "unealta": "nuqs (URL), TanStack Query (date de pe server), Zustand (restul)",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "3.6",
+   "categorie": "Frontend",
+   "element": "Formulare",
+   "skill": "stare-si-formulare",
+   "altele": [],
+   "unealta": "react-hook-form, Zod",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "3.7",
+   "categorie": "Frontend",
+   "element": "Responsive",
+   "skill": "better-layout",
+   "altele": [
+    "mobile-native",
+    "responsive-audit"
+   ],
+   "unealta": "container queries",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "3.8",
+   "categorie": "Frontend",
+   "element": "Animații",
+   "skill": "frontend-atlas",
+   "altele": [
+    "miscare-3d",
+    "gsap",
+    "lenis",
+    "react-view-transitions",
+    "review-animations"
+   ],
+   "unealta": "CSS, Motion 15, GSAP 3.15, Lenis, dotLottie",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "3.9",
+   "categorie": "Frontend",
+   "element": "3D/WebGL",
+   "skill": "threejs",
+   "altele": [
+    "miscare-3d",
+    "frontend-atlas"
+   ],
+   "unealta": "three 0.187.0, R3F 9.8, drei 10.7, postprocessing 6.39",
+   "tutorial": "3d"
+  },
+  {
+   "id": "3.10",
+   "categorie": "Frontend",
+   "element": "Accesibilitate",
+   "skill": "better-accessibility",
+   "altele": [
+    "ui-ux-audit"
+   ],
+   "unealta": "axe-core",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "3.11",
+   "categorie": "Frontend",
+   "element": "Compatibilitate între browsere",
+   "skill": "compatibilitate-browsere",
+   "altele": [
+    "modern-web-guidance"
+   ],
+   "unealta": "browserslist, Playwright pe 3 motoare",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "3.12",
+   "categorie": "Frontend",
+   "element": "PWA",
+   "skill": "pwa",
+   "altele": [],
+   "unealta": "manifest, service worker",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "4.1",
+   "categorie": "Backend",
+   "element": "Logică server",
+   "skill": "backend-nextjs",
+   "altele": [
+    "backend-build",
+    "backend-audit"
+   ],
+   "unealta": "Server Actions, Route Handlers",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.2a",
+   "categorie": "Backend",
+   "element": "API REST",
+   "skill": "api-and-interface-design",
+   "altele": [
+    "backend-nextjs"
+   ],
+   "unealta": "Route Handlers, OpenAPI",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.2b",
+   "categorie": "Backend",
+   "element": "API GraphQL",
+   "skill": "graphql-schema",
+   "altele": [],
+   "unealta": "schemă GraphQL",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.3",
+   "categorie": "Backend",
+   "element": "Autentificare",
+   "skill": "supabase",
+   "altele": [
+    "backend-nextjs"
+   ],
+   "unealta": "Supabase Auth",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "4.4",
+   "categorie": "Backend",
+   "element": "Autorizare",
+   "skill": "backend-nextjs",
+   "altele": [
+    "supabase",
+    "backend-audit"
+   ],
+   "unealta": "verificare pe server + RLS",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.5",
+   "categorie": "Backend",
+   "element": "Fișiere și media",
+   "skill": "supabase",
+   "altele": [],
+   "unealta": "Supabase Storage",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.6",
+   "categorie": "Backend",
+   "element": "Timp real",
+   "skill": "supabase",
+   "altele": [
+    "backend-nextjs"
+   ],
+   "unealta": "Supabase Realtime",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.7",
+   "categorie": "Backend",
+   "element": "Joburi în fundal",
+   "skill": "backend-nextjs",
+   "altele": [],
+   "unealta": "`after()`, Supabase Cron + Queues",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "4.8",
+   "categorie": "Backend",
+   "element": "Emailuri și notificări",
+   "skill": "resend",
+   "altele": [
+    "react-email",
+    "email-best-practices",
+    "pwa"
+   ],
+   "unealta": "Resend, React Email",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "4.9",
+   "categorie": "Backend",
+   "element": "Căutare",
+   "skill": "backend-nextjs",
+   "altele": [],
+   "unealta": "Postgres full-text, pg_trgm",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.1",
+   "categorie": "Date",
+   "element": "Modelare",
+   "skill": "design-postgres-tables",
+   "altele": [],
+   "unealta": "Postgres",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.2",
+   "categorie": "Date",
+   "element": "SQL și NoSQL",
+   "skill": "supabase-postgres-best-practices",
+   "altele": [
+    "design-postgres-tables"
+   ],
+   "unealta": "Postgres, jsonb",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.3",
+   "categorie": "Date",
+   "element": "Migrări",
+   "skill": "postgres-database-migration",
+   "altele": [],
+   "unealta": "Drizzle Kit sau migrări Supabase",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.4",
+   "categorie": "Date",
+   "element": "Optimizare",
+   "skill": "supabase-postgres-best-practices",
+   "altele": [],
+   "unealta": "EXPLAIN, indexuri",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.5",
+   "categorie": "Date",
+   "element": "Caching",
+   "skill": "backend-nextjs",
+   "altele": [
+    "next-cache-components-optimizer"
+   ],
+   "unealta": "cache Next.js, Upstash Redis",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.6",
+   "categorie": "Date",
+   "element": "Backup și recuperare",
+   "skill": "operare-date",
+   "altele": [],
+   "unealta": "supabase db dump, pg_dump",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.7",
+   "categorie": "Date",
+   "element": "Import/export",
+   "skill": "operare-date",
+   "altele": [],
+   "unealta": "CSV, Excel",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "5.8",
+   "categorie": "Date",
+   "element": "Rapoarte",
+   "skill": "operare-date",
+   "altele": [],
+   "unealta": "vederi SQL",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "6.1",
+   "categorie": "Integrări",
+   "element": "Plăți",
+   "skill": "stripe-best-practices",
+   "altele": [
+    "plati-romania"
+   ],
+   "unealta": "Stripe Checkout",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "6.2",
+   "categorie": "Integrări",
+   "element": "API-uri externe",
+   "skill": "backend-nextjs",
+   "altele": [],
+   "unealta": "fetch cu timp limită și reîncercare",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "6.3",
+   "categorie": "Integrări",
+   "element": "Webhooks",
+   "skill": "backend-nextjs",
+   "altele": [
+    "stripe-best-practices"
+   ],
+   "unealta": "semnătură, idempotență",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "6.4",
+   "categorie": "Integrări",
+   "element": "Hărți",
+   "skill": "maplibre",
+   "altele": [],
+   "unealta": "MapLibre GL, OpenFreeMap",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "6.5",
+   "categorie": "Integrări",
+   "element": "Social login",
+   "skill": "supabase",
+   "altele": [
+    "backend-nextjs"
+   ],
+   "unealta": "Supabase Auth (Google, GitHub)",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "6.6",
+   "categorie": "Integrări",
+   "element": "Funcții AI",
+   "skill": "ai-sdk",
+   "altele": [],
+   "unealta": "AI SDK",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "7.1",
+   "categorie": "Calitate",
+   "element": "Testare unitară",
+   "skill": "vitest",
+   "altele": [
+    "write-tests"
+   ],
+   "unealta": "Vitest 5, Testing Library",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.2",
+   "categorie": "Calitate",
+   "element": "Testare de integrare",
+   "skill": "write-tests",
+   "altele": [
+    "vitest"
+   ],
+   "unealta": "Vitest, MSW, PGlite (fără Docker)",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.3",
+   "categorie": "Calitate",
+   "element": "Testare end-to-end",
+   "skill": "playwright-best-practices",
+   "altele": [
+    "e2e-testing",
+    "playwright-cli"
+   ],
+   "unealta": "Playwright",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.4",
+   "categorie": "Calitate",
+   "element": "Testare vizuală",
+   "skill": "playwright-best-practices",
+   "altele": [
+    "responsive-audit"
+   ],
+   "unealta": "toHaveScreenshot",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.5",
+   "categorie": "Calitate",
+   "element": "Testare de încărcare",
+   "skill": "k6",
+   "altele": [],
+   "unealta": "k6",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.6",
+   "categorie": "Calitate",
+   "element": "Debugging",
+   "skill": "diagnosing-bugs",
+   "altele": [
+    "bug-hunt"
+   ],
+   "unealta": "Next DevTools, source maps",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.7",
+   "categorie": "Calitate",
+   "element": "Code review",
+   "skill": "audit-calitate",
+   "altele": [],
+   "unealta": "ESLint, tsc, Knip, jscpd",
+   "tutorial": "testare"
+  },
+  {
+   "id": "7.8",
+   "categorie": "Calitate",
+   "element": "Refactorizare",
+   "skill": "refactor",
+   "altele": [],
+   "unealta": "teste de caracterizare",
+   "tutorial": "testare"
+  },
+  {
+   "id": "8.1",
+   "categorie": "Securitate",
+   "element": "Audit de cod",
+   "skill": "security-audit",
+   "altele": [
+    "security-fix"
+   ],
+   "unealta": "Semgrep CE, OSV-Scanner, Betterleaks",
+   "tutorial": "securitate"
+  },
+  {
+   "id": "8.2",
+   "categorie": "Securitate",
+   "element": "Penetration testing",
+   "skill": "pentest",
+   "altele": [],
+   "unealta": "OWASP ZAP (cere Java 17+ sau Docker)",
+   "tutorial": "securitate"
+  },
+  {
+   "id": "8.3",
+   "categorie": "Securitate",
+   "element": "Dependențe",
+   "skill": "dependency-audit",
+   "altele": [],
+   "unealta": "npm audit, OSV-Scanner",
+   "tutorial": "securitate"
+  },
+  {
+   "id": "8.4",
+   "categorie": "Securitate",
+   "element": "Secrete",
+   "skill": "secrets-audit",
+   "altele": [],
+   "unealta": "Betterleaks",
+   "tutorial": "securitate"
+  },
+  {
+   "id": "8.5",
+   "categorie": "Securitate",
+   "element": "Rate limiting",
+   "skill": "upstash-ratelimit-js",
+   "altele": [],
+   "unealta": "Upstash Ratelimit; fără cont: rate-limiter-flexible",
+   "tutorial": "securitate"
+  },
+  {
+   "id": "8.6",
+   "categorie": "Securitate",
+   "element": "Anti-spam",
+   "skill": "turnstile-spin",
+   "altele": [],
+   "unealta": "Cloudflare Turnstile",
+   "tutorial": "securitate"
+  },
+  {
+   "id": "9.1",
+   "categorie": "Infrastructură",
+   "element": "Hosting",
+   "skill": "hosting-domenii",
+   "altele": [
+    "cloudflare"
+   ],
+   "unealta": "Vercel Hobby (necomercial), Cloudflare Workers (comercial, static)",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "9.2",
+   "categorie": "Infrastructură",
+   "element": "Domenii și DNS",
+   "skill": "hosting-domenii",
+   "altele": [],
+   "unealta": "Cloudflare DNS",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "9.3",
+   "categorie": "Infrastructură",
+   "element": "Docker",
+   "skill": "docker",
+   "altele": [],
+   "unealta": "Docker, Compose",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "9.4",
+   "categorie": "Infrastructură",
+   "element": "CI/CD",
+   "skill": "ci-cd-and-automation",
+   "altele": [],
+   "unealta": "GitHub Actions",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "9.5",
+   "categorie": "Infrastructură",
+   "element": "Cloud",
+   "skill": "cloudflare",
+   "altele": [],
+   "unealta": "Workers, R2, Queues",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "9.6",
+   "categorie": "Infrastructură",
+   "element": "Scalare",
+   "skill": "hosting-domenii",
+   "altele": [],
+   "unealta": "CDN, cache, replici",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "9.7",
+   "categorie": "Infrastructură",
+   "element": "Costuri",
+   "skill": "hosting-domenii",
+   "altele": [],
+   "unealta": "praguri și alerte",
+   "tutorial": "publicare-si-domeniu"
+  },
+  {
+   "id": "10.1",
+   "categorie": "Operare",
+   "element": "Loguri",
+   "skill": "observability-and-instrumentation",
+   "altele": [],
+   "unealta": "Pino",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "10.2",
+   "categorie": "Operare",
+   "element": "Monitorizare",
+   "skill": "observability-and-instrumentation",
+   "altele": [
+    "operare"
+   ],
+   "unealta": "UptimeRobot gratuit",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "10.3",
+   "categorie": "Operare",
+   "element": "Erori",
+   "skill": "sentry-get-started",
+   "altele": [],
+   "unealta": "Sentry",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "10.4",
+   "categorie": "Operare",
+   "element": "Incidente",
+   "skill": "operare",
+   "altele": [],
+   "unealta": "runbook, postmortem",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "10.5",
+   "categorie": "Operare",
+   "element": "Mentenanță",
+   "skill": "operare",
+   "altele": [],
+   "unealta": "calendar",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "10.6",
+   "categorie": "Operare",
+   "element": "Actualizări",
+   "skill": "operare",
+   "altele": [
+    "dependency-audit"
+   ],
+   "unealta": "Dependabot, npm-check-updates",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "11.1",
+   "categorie": "Lansare și creștere",
+   "element": "Performanță",
+   "skill": "core-web-vitals",
+   "altele": [
+    "performance-audit",
+    "next-performance",
+    "production-audit"
+   ],
+   "unealta": "Lighthouse",
+   "tutorial": "seo-si-lansare"
+  },
+  {
+   "id": "11.2",
+   "categorie": "Lansare și creștere",
+   "element": "SEO",
+   "skill": "seo",
+   "altele": [
+    "schema",
+    "seo-audit"
+   ],
+   "unealta": "Search Console",
+   "tutorial": "seo-si-lansare"
+  },
+  {
+   "id": "11.3",
+   "categorie": "Lansare și creștere",
+   "element": "Analytics",
+   "skill": "analytics-fara-cookies",
+   "altele": [],
+   "unealta": "Umami",
+   "tutorial": "seo-si-lansare"
+  },
+  {
+   "id": "11.4",
+   "categorie": "Lansare și creștere",
+   "element": "Teste A/B",
+   "skill": "ab-testing",
+   "altele": [],
+   "unealta": "GrowthBook",
+   "tutorial": "seo-si-lansare"
+  },
+  {
+   "id": "11.5",
+   "categorie": "Lansare și creștere",
+   "element": "Copywriting",
+   "skill": "copywriting",
+   "altele": [
+    "product-marketing"
+   ],
+   "unealta": "–",
+   "tutorial": "seo-si-lansare"
+  },
+  {
+   "id": "11.6",
+   "categorie": "Lansare și creștere",
+   "element": "Marketing",
+   "skill": "launch",
+   "altele": [
+    "product-marketing"
+   ],
+   "unealta": "–",
+   "tutorial": "seo-si-lansare"
+  },
+  {
+   "id": "12.1",
+   "categorie": "Conținut și business",
+   "element": "CMS",
+   "skill": "payload",
+   "altele": [],
+   "unealta": "Payload 3",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "12.2",
+   "categorie": "Conținut și business",
+   "element": "Panou de admin",
+   "skill": "payload",
+   "altele": [],
+   "unealta": "Payload Admin",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "12.3",
+   "categorie": "Conținut și business",
+   "element": "E-commerce",
+   "skill": "magazin-online",
+   "altele": [
+    "stripe-best-practices",
+    "plati-romania"
+   ],
+   "unealta": "Stripe, Payload (pluginul de magazin e Beta)",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "12.4",
+   "categorie": "Conținut și business",
+   "element": "Abonamente",
+   "skill": "stripe-best-practices",
+   "altele": [
+    "plati-romania"
+   ],
+   "unealta": "Stripe Billing",
+   "tutorial": "autentificare-si-plati"
+  },
+  {
+   "id": "12.5",
+   "categorie": "Conținut și business",
+   "element": "Internaționalizare",
+   "skill": "web-i18n-next-intl",
+   "altele": [],
+   "unealta": "next-intl",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "13.1",
+   "categorie": "Legal",
+   "element": "GDPR",
+   "skill": "legal-ro",
+   "altele": [],
+   "unealta": "registru de prelucrări în Markdown",
+   "tutorial": "legal"
+  },
+  {
+   "id": "13.2",
+   "categorie": "Legal",
+   "element": "Cookie-uri",
+   "skill": "legal-ro",
+   "altele": [
+    "analytics-fara-cookies"
+   ],
+   "unealta": "vanilla-cookieconsent",
+   "tutorial": "legal"
+  },
+  {
+   "id": "13.3",
+   "categorie": "Legal",
+   "element": "Termeni",
+   "skill": "legal-ro",
+   "altele": [],
+   "unealta": "șablon propriu",
+   "tutorial": "legal"
+  },
+  {
+   "id": "13.4",
+   "categorie": "Legal",
+   "element": "Politici",
+   "skill": "legal-ro",
+   "altele": [],
+   "unealta": "șablon propriu",
+   "tutorial": "legal"
+  },
+  {
+   "id": "13.5",
+   "categorie": "Legal",
+   "element": "Licențe",
+   "skill": "legal-ro",
+   "altele": [],
+   "unealta": "license-checker, THIRD_PARTY.md",
+   "tutorial": "legal"
+  },
+  {
+   "id": "14.1",
+   "categorie": "Proces",
+   "element": "Git",
+   "skill": "git-workflow-and-versioning",
+   "altele": [],
+   "unealta": "Git, GitHub",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "14.2",
+   "categorie": "Proces",
+   "element": "Documentație",
+   "skill": "documentation-and-adrs",
+   "altele": [
+    "documentation"
+   ],
+   "unealta": "Markdown",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "14.3",
+   "categorie": "Proces",
+   "element": "Management de proiect",
+   "skill": "planning-and-task-breakdown",
+   "altele": [
+    "site",
+    "toolkit",
+    "run-block"
+   ],
+   "unealta": "listă de sarcini în docs/",
+   "tutorial": "primul-site"
+  },
+  {
+   "id": "14.4",
+   "categorie": "Proces",
+   "element": "Predare către client",
+   "skill": "predare-client",
+   "altele": [
+    "documentation"
+   ],
+   "unealta": "listă de predare în Markdown",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "14.5",
+   "categorie": "Proces",
+   "element": "Creare de skilluri",
+   "skill": "skill-creator",
+   "altele": [
+    "actualizeaza-stack"
+   ],
+   "unealta": "–",
+   "tutorial": "mentenanta"
+  },
+  {
+   "id": "15.1",
+   "categorie": "Nișe",
+   "element": "Jocuri în browser",
+   "skill": "phaser",
+   "altele": [],
+   "unealta": "Phaser",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "15.2",
+   "categorie": "Nișe",
+   "element": "Web3",
+   "skill": "web3-sigur",
+   "altele": [],
+   "unealta": "viem, wagmi",
+   "tutorial": "backend-si-baza-de-date"
+  },
+  {
+   "id": "15.3",
+   "categorie": "Nișe",
+   "element": "Streaming audio/video",
+   "skill": "videojs",
+   "altele": [],
+   "unealta": "Video.js 10, HLS",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "15.4",
+   "categorie": "Nișe",
+   "element": "Extensii de browser",
+   "skill": "chrome-extension",
+   "altele": [
+    "wxt-docs"
+   ],
+   "unealta": "WXT",
+   "tutorial": "frontend-si-animatii"
+  },
+  {
+   "id": "15.5",
+   "categorie": "Nișe",
+   "element": "Date geospațiale",
+   "skill": "maplibre",
+   "altele": [],
+   "unealta": "MapLibre, PMTiles, PostGIS",
+   "tutorial": "backend-si-baza-de-date"
+  }
+ ]
+}
