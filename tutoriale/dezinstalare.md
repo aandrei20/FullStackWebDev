@@ -31,6 +31,15 @@ Numerele categoriilor le vezi cu `node scripts/stack.mjs lista`.
 
 După dezinstalare poți șterge folderul `FullStackWebDev`, ca pe orice folder. Dacă îl ștergi **înainte**, clonezi repo-ul din nou și rulezi comanda de mai sus: lista celor instalate se păstrează în `~/.claude/webstack-manifest.json`.
 
+## Legătura cu Blender
+
+```
+claude mcp remove blender -s user
+uv tool uninstall blender-mcp
+```
+
+În Blender: Edit → Preferences → Get Extensions → `MCP` → săgeata din dreapta → **Uninstall**. Fișierele `.blend` rămân. Dacă nu folosești alte extensii de pe internet, poți debifa și System → Network → **Allow Online Access**.
+
 ## Programele
 
 Le scoți doar dacă nu le folosești la altceva.
@@ -42,5 +51,7 @@ Le scoți doar dacă nu le folosești la altceva.
 | GitHub CLI | `winget uninstall GitHub.cli` | `brew uninstall gh` |
 | Node.js | `winget uninstall OpenJS.NodeJS.LTS` | `brew uninstall node` |
 | Git | `winget uninstall Git.Git` | rămâne, vine cu uneltele Apple |
+| Blender | `winget uninstall BlenderFoundation.Blender` | muți Blender din Applications la gunoi |
+| uv | `winget uninstall astral-sh.uv` | `brew uninstall uv` |
 
 Site-urile făcute continuă să meargă: nu depind de skilluri.

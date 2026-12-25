@@ -58,6 +58,7 @@ Mulțumim autorilor. Problemele apărute din corecturile noastre se raportează 
 - **Apache-2.0** cere păstrarea licenței, a fișierului NOTICE și marcarea modificărilor. Instalatorul copiază licența și NOTICE, iar modificările sunt marcate în \`PROVENIENTA.md\`.
 - **vercel-labs/agent-skills** declară licența MIT în README și în fiecare skill, dar nu are un fișier LICENSE.
 - Regulile folosite de Semgrep au licența lor (Semgrep Rules License) și nu sunt incluse aici. Citește-o înainte să scanezi codul unui client: https://semgrep.dev/legal/rules-license/
+- **Serverul MCP Blender Lab** (GPL-3.0-or-later, https://projects.blender.org/lab/blender_mcp) nu e inclus: îl instalezi separat, după tutorialul 3D. Scripturile din \`skills/03-frontend/miscare-3d/retete/blender/\` sunt scrise aici.
 - Bibliotecile recomandate (React, Three.js, GSAP și altele) se instalează cu npm în proiectul tău și au licențele lor. Skill-ul \`legal-ro\` arată cum le verifici.
 
 ## Ce e scris aici

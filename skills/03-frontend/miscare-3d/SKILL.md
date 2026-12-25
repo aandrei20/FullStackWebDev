@@ -1,6 +1,6 @@
 ---
 name: miscare-3d
-description: "Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie), bugete pe mobil, mișcare redusă, postprocessing în R3F."
+description: "Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie, Blender), bugete pe mobil, mișcare redusă, modele și randări din Blender pentru web."
 ---
 
 # Mișcare și 3D
@@ -21,6 +21,8 @@ Te oprești la **primul** rând care face efectul:
 | 6 | ilustrație animată de un designer | dotLottie |
 | 7 | un singur shader pe un fundal | WebGL2 simplu, fără three.js |
 | 8 | scenă cu obiecte, lumini, modele | React Three Fiber și drei |
+
+**De unde vine modelul:** geometrie din cod, apoi un model CC0, apoi Blender. Dacă obiectul se vede dintr-un singur unghi sau doar se rotește la derulare, îl randezi în Blender ca imagini și nu mai ai nevoie de WebGL. Tabelul complet: [references/blender.md](references/blender.md).
 
 Detalii pe unealtă: `gsap`, `threejs`, `lenis`, `react-view-transitions`. Alte 470 de rețete: `frontend-atlas`.
 
@@ -82,6 +84,9 @@ Fișierele din `retete/` au fost compilate, trecute prin ESLint cu regulile Reac
 | finisaj de film (strălucire, granulație) | [30-postprocesare.tsx](retete/30-postprocesare.tsx) | fără efecte | fără efecte |
 | ilustrație Lottie | [31-lottie.tsx](retete/31-lottie.tsx) | cadru oprit | la fel |
 | listă cu intrare și ieșire | [32-iesire-si-aranjare.tsx](retete/32-iesire-si-aranjare.tsx) | fără deplasare | la fel |
+| model GLB pe care îl învârți | [33-model-glb.tsx](retete/33-model-glb.tsx) | rămâne (se mișcă doar la gest) | poster |
+
+Pentru Blender, trei scripturi rulate cu 5.3.1: [coace.py](retete/blender/coace.py) (materiale procedurale în texturi), [export-web.py](retete/blender/export-web.py) (verifică bugetul și scrie GLB), [randeaza.py](retete/blender/randeaza.py) (poster sau cadre WebP).
 
 Surse de inspirație și demonstrații cu licență verificată: [references/surse.md](references/surse.md).
 
@@ -106,7 +111,17 @@ Propunerile se confirmă pe un telefon real, nu pe laptop.
 - **Posterul e elementul LCP**, iar canvasul apare peste el după primul cadru.
 - **Verificarea plăcii grafice și scena pornesc la primul gest** (mișcare de mouse, atingere, derulare, tastă) sau după 6 secunde, nu la încărcare și nu când browserul e „liber”: pe un telefon simulat, verificarea singură a blocat pagina între 0,5 și 1,6 secunde. Fac asta `usePrimulGest` și `useNivel(acum)` din `nivel.ts`.
 
-## 6. Mișcare redusă și accesibilitate, mereu
+## 6. Blender
+
+Citești [references/blender.md](references/blender.md) **înainte** de prima comandă către Blender. Pe scurt:
+
+1. `get_objects_summary` întâi. Munca omului nu se atinge fără întrebare; lucrezi în colecția `Web` și salvezi în fișier nou.
+2. Modelezi pe etape, cu o captură după fiecare.
+3. Coci → exporți → comprimi cu `gltf-transform` → te uiți în pagină.
+4. Fără uneltele `*_for_cli` pe Windows: se blochează. Lucrările de fundal merg din terminal.
+5. Dacă uneltele `blender` lipsesc sau nu răspund, spui ce trebuie pornit și propui varianta fără Blender. Nu instalezi un pachet comunitar în loc.
+
+## 7. Mișcare redusă și accesibilitate, mereu
 
 - Fără JavaScript și cu mișcare redusă, tot conținutul e vizibil. Nu porni niciodată de la `opacity: 0` scris în HTML.
 - Ce se mișcă singur peste 5 secunde are buton de pauză (WCAG 2.2.2).
@@ -114,7 +129,7 @@ Propunerile se confirmă pe un telefon real, nu pe laptop.
 - Canvasul decorativ are `aria-hidden="true"`. Dacă transmite informație, informația există și ca text.
 - Mișcare redusă nu înseamnă „fără nimic”: schimbările scurte de opacitate rămân.
 
-## 7. Capcane găsite la rularea rețetelor
+## 8. Capcane găsite la rularea rețetelor
 
 - **Sticla iese neagră** când scena e goală și transparentă: materialul refractă ce e în spate. Îi trebuie fundal și ceva cu contrast.
 - **`#include <colorspace_fragment>`** într-un shader trebuie să stea singur pe rând, altfel shaderul nu compilează.
@@ -125,7 +140,7 @@ Propunerile se confirmă pe un telefon real, nu pe laptop.
 - **Avertismentul `THREE.Clock` depreciat** vine din interiorul React Three Fiber 9. E inofensiv.
 - **`refreshPriority`** în ScrollTrigger: valoarea mai mare se recalculează prima.
 
-## 8. Licențe
+## 9. Licențe
 
 GSAP are licență proprie, gratuită și comercial. Demonstrațiile Codrops sunt de obicei MIT, dar imaginile și fonturile din ele nu. Shaderele de pe Shadertoy sunt implicit necomerciale (CC BY-NC-SA). Modelele 3D au fiecare licența lor: o notezi în `THIRD_PARTY.md`.
 

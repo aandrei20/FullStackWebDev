@@ -28,7 +28,7 @@ Același skill se ocupă de **stare**: filtrele stau în adresa paginii (le poț
 /miscare-3d vreau ca imaginile din galerie să apară pe rând la derulare, discret
 ```
 
-`/miscare-3d` alege unealta cea mai ușoară. Are 32 de fișiere cu rețete rulate în browser. Dacă vrei să răsfoiești mai multe efecte, `/frontend-atlas` are peste 460.
+`/miscare-3d` alege unealta cea mai ușoară. Are 33 de fișiere cu rețete rulate în browser. Dacă vrei să răsfoiești mai multe efecte, `/frontend-atlas` are peste 460.
 
 | Vreau | Ce se folosește de obicei |
 |---|---|

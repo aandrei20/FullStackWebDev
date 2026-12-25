@@ -12,6 +12,7 @@ Nu trebuie să știi programare. Trebuie să copiezi comenzi, să citești ce ap
 | **Git** | ține istoricul proiectului | gratuit |
 | **GitHub CLI** (`gh`) și un cont pe https://github.com | păstrează codul online | gratuit |
 | un cont pe https://vercel.com | publică site-ul | gratuit doar pentru proiecte **necomerciale** |
+| **Blender** (opțional) | modele 3D și imagini randate, făcute de Claude | gratuit |
 
 ## Cum deschizi terminalul
 
@@ -147,6 +148,17 @@ Dacă vrei să pleci de la calculator, adaugi la cerere: **„lucrează în modu
 - **Ce rămâne la fel:** toate testele și auditurile. Designul de backend rămâne notat `APROBAT: nu` până îl citești, iar publicarea așteaptă confirmarea ta.
 
 `/site` se scrie de mână la începutul mesajului. Dacă lipești un text care conține `/site`, comanda nu pornește: e o protecție, ca un text luat de altundeva să nu poată porni nimic în locul tău.
+
+### Obiecte 3D făcute în Blender (opțional)
+
+Dacă vrei în site un obiect care nu există în poze, Claude îl poate construi în Blender, apoi îl pune în pagină ca model pe care îl învârți sau ca imagine.
+
+1. Instalezi legătura o singură dată: [3D, secțiunea 5](tutoriale/3d.md#5-blender-modele-și-imagini-făcute-de-claude).
+2. **Deschizi Blender înainte să ceri ceva.** Se conectează singur.
+3. Scrii, de exemplu: `/miscare-3d fă în Blender o sticlă de ulei cu etichetă și pune-o în primul ecran`.
+
+**Ce trebuie să vezi:** obiectul apare treptat în fereastra Blender, apoi în site.
+**Dacă apare „Cannot connect to Blender”:** programul e închis sau legătura e oprită. În Blender: Edit → Preferences → Add-ons → MCP → **Start MCP Bridge Server**.
 
 **Dacă ai nevoie de conturi sau de date salvate**, planul alege între **Supabase** și **Firebase** și îți spune de ce. Dacă ai deja cont la unul dintre ele, spune asta de la început.
 
@@ -286,7 +298,7 @@ Sunt în ordinea în care le folosești. Nu trebuie să le ții minte: `/site` l
 | 27 | `/better-layout` | Layout și responsive: spațiere, grile, aliniere, container queries, lățimi mici. | La fiecare pagină: spațiere, grile, ecrane mici |
 | 28 | `/better-accessibility` | Accesibilitate: tastatură, focus, semantică, ARIA, formulare, cititor de ecran, mișcare redusă. | La fiecare pagină: tastatură, focus, cititor de ecran |
 | 29 | `/mobile-native` | Interfață web care se simte nativă pe telefon: gesturi, zone sigure, tastatură, apăsări, derulare. | Site-ul trebuie să se simtă bine pe telefon |
-| 30 | `/miscare-3d` | Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie), bugete pe mobil, mișcare redusă, postprocessing în R3F. | Înainte de orice animație sau scenă 3D |
+| 30 | `/miscare-3d` | Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie, Blender), bugete pe mobil, mișcare redusă, modele și randări din Blender pentru web. | Înainte de orice animație sau scenă 3D |
 | 31 | `/frontend-atlas` | Peste 460 de rețete cu cod: animații GSAP, Motion și CSS, scroll, text, fundaluri, WebGL, tranziții, plus audit de mișcare. | Cauți un efect și vrei codul lui |
 | 32 | `/gsap` | GSAP 3.15: timeline, ScrollTrigger, pluginuri, useGSAP în React, performanță. Alegerea uneltei o face miscare-3d. | Faci o animație legată de derulare sau o secvență |
 | 33 | `/lenis` | Derulare lină cu Lenis: legătura cu GSAP fără două motoare de cadre, Next.js, modale, WebGL, mișcare redusă. | Vrei derulare lină |

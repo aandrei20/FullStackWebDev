@@ -188,7 +188,7 @@
   {
    "nume": "miscare-3d",
    "bloc": 3,
-   "ce": "Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie), bugete pe mobil, mișcare redusă, postprocessing în R3F.",
+   "ce": "Alege unealta de mișcare sau 3D (CSS, Motion, GSAP, R3F, dotLottie, Blender), bugete pe mobil, mișcare redusă, modele și randări din Blender pentru web.",
    "cand": "Înainte de orice animație sau scenă 3D"
   },
   {
@@ -905,7 +905,7 @@
     "miscare-3d",
     "frontend-atlas"
    ],
-   "unealta": "three 0.187.0, R3F 9.8, drei 10.7, postprocessing 6.39",
+   "unealta": "three 0.187.0, R3F 9.8, drei 10.7, postprocessing 6.39; Blender 5.1+ prin MCP (opțional)",
    "tutorial": "3d"
   },
   {

@@ -41,6 +41,8 @@ Instalatorul pune skillurile în `~/.claude/skills`. **Nu șterge și nu suprasc
 | doar anumite skilluri | `--doar site,gsap` |
 | să văd ce ar face, fără să facă | `--simulare` |
 
+**Blender (opțional).** Claude poate modela, randa și exporta obiecte 3D pentru site prin serverul MCP oficial Blender Lab. Se instalează separat, în câteva minute: [tutorialul 3D](tutoriale/3d.md#5-blender-modele-și-imagini-făcute-de-claude).
+
 Alte comenzi:
 
 ```bash
@@ -117,7 +119,7 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 | Formulare | `/stare-si-formulare` | – | react-hook-form, Zod | [frontend-si-animatii](tutoriale/frontend-si-animatii.md) |
 | Responsive | `/better-layout` | `mobile-native`, `responsive-audit` | container queries | [frontend-si-animatii](tutoriale/frontend-si-animatii.md) |
 | Animații | `/frontend-atlas` | `miscare-3d`, `gsap`, `lenis`, `react-view-transitions`, `review-animations` | CSS, Motion 15, GSAP 3.15, Lenis, dotLottie | [frontend-si-animatii](tutoriale/frontend-si-animatii.md) |
-| 3D/WebGL | `/threejs` | `miscare-3d`, `frontend-atlas` | three 0.187.0, R3F 9.8, drei 10.7, postprocessing 6.39 | [3d](tutoriale/3d.md) |
+| 3D/WebGL | `/threejs` | `miscare-3d`, `frontend-atlas` | three 0.187.0, R3F 9.8, drei 10.7, postprocessing 6.39; Blender 5.1+ prin MCP (opțional) | [3d](tutoriale/3d.md) |
 | Accesibilitate | `/better-accessibility` | `ui-ux-audit` | axe-core | [frontend-si-animatii](tutoriale/frontend-si-animatii.md) |
 | Compatibilitate între browsere | `/compatibilitate-browsere` | `modern-web-guidance` | browserslist, Playwright pe 3 motoare | [frontend-si-animatii](tutoriale/frontend-si-animatii.md) |
 | PWA | `/pwa` | – | manifest, service worker | [frontend-si-animatii](tutoriale/frontend-si-animatii.md) |
@@ -268,6 +270,7 @@ Fiecare subiect are un skill principal și un tutorial. Tabelul cu **toate comen
 - Textele legale făcute cu `/legal-ro` sunt ciorne. Le verifică un avocat.
 - Skillurile externe pot rula comenzi în proiectul tău. Claude Code cere voie înainte; citește ce aprobi.
 - Pentru date și conturi, `/planificare` alege între Supabase și Firebase după proiect, iar tu confirmi.
+- Serverul MCP pentru Blender rulează cod Python fără izolare. Salvezi munca înainte și citești ce aprobi.
 - Unelte și servicii externe (Supabase, Firebase, Vercel, Stripe) au conturi, limite și prețuri proprii.
 
 ## Pentru cine modifică stackul

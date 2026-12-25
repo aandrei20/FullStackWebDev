@@ -1,6 +1,6 @@
 # Actualizarea stackului
 
-Sunt trei lucruri diferite de actualizat. Nu le face pe toate în aceeași zi.
+Sunt trei lucruri diferite de actualizat, plus [Blender](#blender), dacă îl folosești. Nu le face pe toate în aceeași zi.
 
 ## 1. Claude Code
 
@@ -81,3 +81,13 @@ node scripts/stack.mjs actualizari
 **De ce nu e automat:** un skill e un set de instrucțiuni pe care Claude le urmează. O versiune nouă, necitită, poate face altceva decât te aștepți. De aceea fiecare e fixată la un commit și se schimbă doar după ce cineva o citește.
 
 Cât de des: la două sau trei luni.
+
+## Blender
+
+Add-on-ul și serverul se actualizează **împreună**, la aceeași versiune:
+
+1. În Blender: Edit → Preferences → Get Extensions → **Install Available Updates**.
+2. Întrebi Claude: „ce versiune de add-on MCP am în Blender și care e commitul aceleiași versiuni la https://projects.blender.org/lab/blender_mcp?”
+3. Rulezi din nou comanda `uv tool install` din [tutorialul 3D](3d.md#instalare-o-singură-dată), cu `--force` și commitul nou.
+
+Dacă actualizezi Blender și se schimbă folderul lui, reiei și legătura cu Claude Code: calea e scrisă în ea.
